@@ -53,10 +53,17 @@ class TenantScopedRepository[ModelT: TenantScopedModel]:
     async def list(
         self,
         *,
+        where: ColumnExpressionArgument[bool] | None = None,
         order_by: ColumnExpressionArgument[object] | UnaryExpression[object] | None = None,
         limit: int | None = None,
     ) -> list[ModelT]:
+        """`where` adds an extra filter (e.g. a parent foreign key, for the
+        common "list children of a resource" pattern) -- tenant_id is always
+        applied regardless, so this can never widen a query past the
+        repository's own tenant scope."""
         stmt = select(self._model).where(self._model.tenant_id == self._tenant_id)
+        if where is not None:
+            stmt = stmt.where(where)
         if order_by is not None:
             stmt = stmt.order_by(order_by)
         if limit is not None:

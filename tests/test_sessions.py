@@ -40,6 +40,13 @@ def test_created_cannot_go_completed_directly() -> None:
         s.transition(SessionStatus.COMPLETED)
 
 
+def test_created_can_go_processing_directly() -> None:
+    # Batch-upload path: no live "active" phase for an already-complete file.
+    s = _new_session("t1")
+    s.transition(SessionStatus.PROCESSING)
+    assert s.status == SessionStatus.PROCESSING.value
+
+
 def test_active_can_go_processing() -> None:
     s = _new_session("t1", SessionStatus.ACTIVE)
     s.transition(SessionStatus.PROCESSING)

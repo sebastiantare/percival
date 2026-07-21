@@ -7,6 +7,12 @@ import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from percival.db.session import get_session_factory
+from percival.ingestion.storage import ensure_bucket_exists
+
+
+@pytest.fixture(scope="session", autouse=True)
+async def _s3_bucket() -> None:
+    await ensure_bucket_exists()
 
 # percival.db.session caches a single global AsyncEngine (correct for
 # production: one engine per process, uvicorn owns the loop). For that to be

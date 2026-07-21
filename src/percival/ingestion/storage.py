@@ -1,0 +1,91 @@
+"""S3-compatible object storage (MinIO locally, same API in production) --
+design.md D7: audio handling honors non-retention by architecture.
+
+Object keys are tenant-prefixed (design.md D6): `transient/{tenant_id}/
+{session_id}/audio.{ext}`. The `transient/` prefix is what task 2.5's TTL
+lifecycle rule targets for the default `discard` retention policy.
+
+boto3's S3 client is synchronous; calls here are wrapped with
+anyio.to_thread so they don't block the event loop, since request handlers
+that upload audio (potentially tens of MB) shouldn't stall other requests.
+"""
+
+from typing import Any, BinaryIO
+
+import anyio
+import boto3
+from botocore.client import Config as BotoConfig
+from botocore.exceptions import ClientError
+
+from percival.config import get_settings
+
+_client: Any = None
+
+
+def get_s3_client() -> Any:
+    global _client
+    if _client is None:
+        settings = get_settings()
+        _client = boto3.client(
+            "s3",
+            endpoint_url=settings.s3_endpoint,
+            aws_access_key_id=settings.s3_access_key,
+            aws_secret_access_key=settings.s3_secret_key,
+            config=BotoConfig(signature_version="s3v4"),
+            region_name="us-east-1",
+        )
+    return _client
+
+
+def transient_audio_key(tenant_id: str, session_id: str, extension: str) -> str:
+    ext = extension.lstrip(".")
+    return f"transient/{tenant_id}/{session_id}/audio.{ext}"
+
+
+async def ensure_bucket_exists() -> None:
+    settings = get_settings()
+    client = get_s3_client()
+
+    def _ensure() -> None:
+        existing = {b["Name"] for b in client.list_buckets().get("Buckets", [])}
+        if settings.s3_bucket_audio not in existing:
+            client.create_bucket(Bucket=settings.s3_bucket_audio)
+
+    await anyio.to_thread.run_sync(_ensure)
+
+
+async def upload_audio(key: str, data: bytes | BinaryIO, *, content_type: str) -> None:
+    settings = get_settings()
+    client = get_s3_client()
+    body = data if isinstance(data, bytes) else data.read()
+
+    def _upload() -> None:
+        client.put_object(
+            Bucket=settings.s3_bucket_audio, Key=key, Body=body, ContentType=content_type
+        )
+
+    await anyio.to_thread.run_sync(_upload)
+
+
+async def delete_audio(key: str) -> None:
+    settings = get_settings()
+    client = get_s3_client()
+
+    def _delete() -> None:
+        client.delete_object(Bucket=settings.s3_bucket_audio, Key=key)
+
+    await anyio.to_thread.run_sync(_delete)
+
+
+async def audio_exists(key: str) -> bool:
+    settings = get_settings()
+    client = get_s3_client()
+
+    def _head() -> bool:
+        try:
+            client.head_object(Bucket=settings.s3_bucket_audio, Key=key)
+            return True
+        except ClientError:
+            return False
+
+    return await anyio.to_thread.run_sync(_head)

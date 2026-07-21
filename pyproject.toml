@@ -19,6 +19,8 @@ dependencies = [
     "arq>=0.26",
     "python-ulid>=2.7",
     "httpx>=0.27",
+    "boto3>=1.34",
+    "python-multipart>=0.0.9",
 ]
 
 [project.optional-dependencies]
@@ -53,6 +55,10 @@ packages = ["percival"]
 
 [[tool.mypy.overrides]]
 module = ["arq.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["boto3.*", "botocore.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

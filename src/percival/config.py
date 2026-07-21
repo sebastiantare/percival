@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     # Auth
     api_key_prefix: str = "pcv"
 
+    # Audio ingestion (specs/audio-ingestion: Batch audio upload)
+    max_audio_upload_bytes: int = 500 * 1024 * 1024  # 500 MB; see storage.py note
+    # on why this is a size proxy rather than a true duration check.
+
     @property
     def is_dev(self) -> bool:
         return self.env == "dev"

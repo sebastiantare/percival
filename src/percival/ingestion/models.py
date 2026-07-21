@@ -24,10 +24,19 @@ TERMINAL_STATUSES = frozenset(
 
 # Every non-terminal status can move to failed/cancelled at any time (specs/
 # audio-ingestion: failed/cancelled reachable from any non-terminal state),
-# plus its own forward progression.
+# plus its own forward progression. CREATED -> PROCESSING (skipping ACTIVE)
+# is the batch-upload path: there's no live "in progress" phase once a
+# complete file has been uploaded, unlike WebSocket streaming, which passes
+# through ACTIVE while audio is arriving live (specs/audio-ingestion:
+# Batch audio upload vs. Real-time audio streaming).
 ALLOWED_TRANSITIONS: dict[SessionStatus, frozenset[SessionStatus]] = {
     SessionStatus.CREATED: frozenset(
-        {SessionStatus.ACTIVE, SessionStatus.FAILED, SessionStatus.CANCELLED}
+        {
+            SessionStatus.ACTIVE,
+            SessionStatus.PROCESSING,
+            SessionStatus.FAILED,
+            SessionStatus.CANCELLED,
+        }
     ),
     SessionStatus.ACTIVE: frozenset(
         {SessionStatus.PROCESSING, SessionStatus.FAILED, SessionStatus.CANCELLED}

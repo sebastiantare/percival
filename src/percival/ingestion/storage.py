@@ -63,6 +63,32 @@ async def ensure_bucket_exists() -> None:
     await anyio.to_thread.run_sync(_ensure)
 
 
+async def configure_transient_lifecycle() -> None:
+    """Backstop TTL on everything under transient/ -- see the
+    transient_audio_ttl_days docstring in config.py for why this is a
+    backstop, not the primary deletion mechanism. Idempotent: re-applying
+    the same rule set is a no-op overwrite, safe to call on every startup."""
+    settings = get_settings()
+    client = get_s3_client()
+
+    def _configure() -> None:
+        client.put_bucket_lifecycle_configuration(
+            Bucket=settings.s3_bucket_audio,
+            LifecycleConfiguration={
+                "Rules": [
+                    {
+                        "ID": "expire-transient-audio",
+                        "Filter": {"Prefix": "transient/"},
+                        "Status": "Enabled",
+                        "Expiration": {"Days": settings.transient_audio_ttl_days},
+                    }
+                ]
+            },
+        )
+
+    await anyio.to_thread.run_sync(_configure)
+
+
 async def upload_audio(key: str, data: bytes | BinaryIO, *, content_type: str) -> None:
     settings = get_settings()
     client = get_s3_client()
@@ -84,6 +110,38 @@ async def delete_audio(key: str) -> None:
         client.delete_object(Bucket=settings.s3_bucket_audio, Key=key)
 
     await anyio.to_thread.run_sync(_delete)
+
+
+def _session_prefix(tenant_id: str, session_id: str) -> str:
+    return f"transient/{tenant_id}/{session_id}/"
+
+
+async def delete_session_audio(tenant_id: str, session_id: str) -> int:
+    """Deletes everything under a session's audio prefix -- the batch-upload
+    object and/or every streamed chunk, whichever exist. This is the
+    explicit `discard` deletion path (specs/compliance-security: audio
+    deleted immediately after transcript finalization);
+    configure_transient_lifecycle's TTL is the backstop for when this call
+    is missed, not a substitute for it. Returns the number of objects
+    deleted."""
+    settings = get_settings()
+    client = get_s3_client()
+    prefix = _session_prefix(tenant_id, session_id)
+
+    def _delete_all() -> int:
+        deleted = 0
+        paginator = client.get_paginator("list_objects_v2")
+        for page in paginator.paginate(Bucket=settings.s3_bucket_audio, Prefix=prefix):
+            objects = [{"Key": obj["Key"]} for obj in page.get("Contents", [])]
+            if not objects:
+                continue
+            client.delete_objects(
+                Bucket=settings.s3_bucket_audio, Delete={"Objects": objects}
+            )
+            deleted += len(objects)
+        return deleted
+
+    return await anyio.to_thread.run_sync(_delete_all)
 
 
 async def audio_exists(key: str) -> bool:

@@ -30,6 +30,14 @@ class Settings(BaseSettings):
     # Real-time streaming (specs/audio-ingestion: Disconnect resilience)
     stream_idle_timeout_seconds: float = 15 * 60  # spec default: 15 minutes
 
+    # Audio retention (specs/compliance-security: Configurable audio
+    # non-retention). This TTL is a *backstop*, not the primary deletion
+    # path -- under the default `discard` policy, audio is explicitly
+    # deleted as soon as a transcript finalizes (M1/M2's job to wire once
+    # transcription exists); this lifecycle rule guarantees deletion within
+    # N days regardless, in case explicit deletion is ever missed.
+    transient_audio_ttl_days: int = 2
+
     @property
     def is_dev(self) -> bool:
         return self.env == "dev"

@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     max_audio_upload_bytes: int = 500 * 1024 * 1024  # 500 MB; see storage.py note
     # on why this is a size proxy rather than a true duration check.
 
+    # Real-time streaming (specs/audio-ingestion: Disconnect resilience)
+    stream_idle_timeout_seconds: float = 15 * 60  # spec default: 15 minutes
+
     @property
     def is_dev(self) -> bool:
         return self.env == "dev"

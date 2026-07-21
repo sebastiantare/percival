@@ -2,8 +2,9 @@
 
 from datetime import datetime
 from enum import StrEnum
+from typing import Any
 
-from sqlalchemy import Boolean, DateTime, String
+from sqlalchemy import JSON, Boolean, DateTime, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from percival.db.base import Base, TenantScopedModel, TimestampMixin
@@ -82,6 +83,20 @@ class Session(Base, TenantScopedModel, TimestampMixin):
     consent_attested_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
+
+    # Real-time streaming state -- specs/audio-ingestion: Real-time audio
+    # streaming, Disconnect resilience, Session control commands.
+    # last_ack_seq lives on the row (not in any per-connection object) so a
+    # reconnect is just a fresh WebSocket that reads it back from the DB --
+    # no separate "resume token" bookkeeping needed.
+    stream_codec: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    stream_sample_rate: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    last_ack_seq: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    last_chunk_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    paused_intervals: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSON, default=list, nullable=False
+    )
+    stream_interrupted: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
     def status_enum(self) -> SessionStatus:
         return SessionStatus(self.status)

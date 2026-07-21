@@ -42,6 +42,15 @@ def transient_audio_key(tenant_id: str, session_id: str, extension: str) -> str:
     return f"transient/{tenant_id}/{session_id}/audio.{ext}"
 
 
+def chunk_key(tenant_id: str, session_id: str, seq: int) -> str:
+    """One S3 object per streamed chunk (not appended into a single growing
+    object -- S3/MinIO has no cheap append, and per-chunk objects are
+    naturally idempotent: re-uploading the same seq after a reconnect is
+    just an overwrite, not a duplicate). A later processing stage
+    concatenates them in sequence order."""
+    return f"transient/{tenant_id}/{session_id}/chunks/{seq:010d}.bin"
+
+
 async def ensure_bucket_exists() -> None:
     settings = get_settings()
     client = get_s3_client()

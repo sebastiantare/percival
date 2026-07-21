@@ -6,11 +6,18 @@ from ulid import ULID
 from percival.api.v1.router import v1_router
 from percival.config import get_settings
 from percival.errors import install_error_handlers
+from percival.platform.idempotency import install_idempotency_middleware
 
 
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(title=settings.api_title, version=settings.api_version)
+
+    # Starlette runs the *last-registered* http middleware first (outermost).
+    # request_id_middleware must run before idempotency middleware so
+    # request.state.request_id exists when idempotency builds its 409 body
+    # -- so idempotency is installed first (inner), request_id last (outer).
+    install_idempotency_middleware(app)
 
     @app.middleware("http")
     async def request_id_middleware(

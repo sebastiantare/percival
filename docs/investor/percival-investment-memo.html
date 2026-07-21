@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Percival — Investment Memorandum</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", -apple-system, Helvetica, Arial, sans-serif;
+    color: #1a2332; font-size: 10.5pt; line-height: 1.55; margin: 0;
+  }
+  .cover { text-align: left; padding: 60px 8px 30px; border-bottom: 4px solid #0e3a5f; margin-bottom: 28px; }
+  .cover h1 { font-size: 30pt; margin: 0 0 4px; color: #0e3a5f; letter-spacing: -0.5px; }
+  .cover .sub { font-size: 13pt; color: #40546b; margin-bottom: 22px; }
+  .cover .meta { font-size: 9.5pt; color: #5d6f83; }
+  h2 { font-size: 14pt; color: #0e3a5f; border-bottom: 2px solid #d7e1ea; padding-bottom: 4px; margin: 26px 0 10px; page-break-after: avoid; }
+  h3 { font-size: 11pt; color: #16436b; margin: 16px 0 6px; page-break-after: avoid; }
+  p { margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 9.5pt; page-break-inside: avoid; }
+  th { background: #0e3a5f; color: #fff; text-align: left; padding: 6px 8px; font-weight: 600; }
+  td { border-bottom: 1px solid #dde5ec; padding: 5px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f4f7fa; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  th.num { text-align: right; }
+  .callout { background: #eef4f9; border-left: 4px solid #0e3a5f; padding: 10px 14px; margin: 12px 0; page-break-inside: avoid; }
+  .footnote { font-size: 8pt; color: #6b7c8f; }
+  .pagebreak { page-break-before: always; }
+  ul { margin: 6px 0 6px 2px; padding-left: 18px; }
+  li { margin-bottom: 3px; }
+  .disclaimer { font-size: 7.8pt; color: #7a8a9c; border-top: 1px solid #ccd6df; margin-top: 30px; padding-top: 8px; }
+  strong { color: #0e3a5f; }
+  .kpi-good { color: #14713d; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Percival</h1>
+  <div class="sub">API-first clinical documentation &amp; AI medical-scribe platform for Spanish-speaking Latin America</div>
+  <div class="meta">
+    <strong>Investment Memorandum</strong> · Lonco Biotech SpA (Chile) · July 2026 · Confidential<br>
+    Founders: Sebastián Tare · Juan Stecher
+  </div>
+</div>
+
+<h2>1. Executive Summary</h2>
+<p><strong>Percival turns the doctor–patient conversation into structured, billable clinical data — delivered in whatever format the client's system needs.</strong> It listens to a consultation (in person or telehealth), transcribes it with Spanish medical accuracy, generates a structured clinical note with full traceability to the source audio, optionally suggests differential pre-diagnoses, and maps everything into the client's own report or form format via API.</p>
+<div class="callout">
+  <strong>The one-line thesis:</strong> AI scribes are proven and exploding in English-speaking markets; in Spanish-speaking LatAm the incumbents are consumer apps whose output escapes only by copy-paste. Nobody offers the <em>infrastructure layer</em> — an API that clinics, telehealth platforms, and EHR vendors integrate directly, priced per consultation. Percival is that layer.
+</div>
+<ul>
+  <li><strong>Market:</strong> global AI medical scribing ≈ US$1.5–2.8B (2025) → ≈ US$5B by 2030 (~20% CAGR). Spanish LatAm is underserved: the leading US products are English-first and US-priced.</li>
+  <li><strong>Model:</strong> B2B usage pricing, ~US$0.75–1.00 per completed consultation; COGS ≈ US$0.30–0.40 → gross margin 55–65%.</li>
+  <li><strong>Traction stage:</strong> pre-launch; full technical specification complete; ~4 months to beta on near-zero fixed cost (own infrastructure, pay-as-you-go AI).</li>
+  <li><strong>Base case:</strong> ≈ US$1.6M ARR run-rate at end of Year 3 at ~60% gross margin, EBITDA-positive from Year 3, breakeven during Year 2.</li>
+  <li><strong>Ask:</strong> US$250K pre-seed for 18–24 months of runway → product completion, Chilean compliance, first 10 clinic/platform contracts, and expansion groundwork for a second LatAm market.</li>
+</ul>
+
+<h2>2. Problem &amp; Opportunity</h2>
+<p>Physicians spend roughly <strong>40% of clinical time on documentation</strong> — and in ambient-documentation studies, 2+ hours of EHR work for every 8 clinical hours. That time is unpaid, drives burnout, and degrades patient contact. AI scribes solve this and are among the fastest-adopted clinical technologies in the US (Nuance DAX/Microsoft, Abridge, Ambience — recent valuations in the billions).</p>
+<p>In Spanish-speaking LatAm, adoption is starting through consumer-style apps (e.g., Denia Health in Mexico, ~US$30/month per doctor). We transcribed and analyzed their full product demo: the product works, doctors love it — <em>and its output leaves the app only via copy-paste</em>. No API, no custom formats, no structured data, no integration path for clinics or telehealth platforms.</p>
+<h3>Market sizing</h3>
+<table>
+  <tr><th>Layer</th><th>Definition</th><th class="num">Estimate</th></tr>
+  <tr><td>TAM</td><td>Global AI medical scribing / ambient clinical documentation, 2030</td><td class="num">≈ US$5B/yr</td></tr>
+  <tr><td>SAM</td><td>Spanish-speaking LatAm clinical documentation (~500K+ physicians across MX, CO, CL, PE, AR; usage-priced)</td><td class="num">≈ US$200–300M/yr</td></tr>
+  <tr><td>SOM (3 yr)</td><td>Chile beachhead (61,600+ certified physicians) + first expansion market; base-case Year-3 run-rate</td><td class="num">≈ US$1.6M ARR (&lt;1% of SAM)</td></tr>
+</table>
+<p class="footnote">Sources: Superintendencia de Salud RNPI (61,644 certified physicians, 2022); Grand View Research / Dataintelo AI-medical-scribe market reports (2025–2030). SAM is a bottom-up estimate: ~500K physicians × partial adoption × ~US$2,000–2,500/yr per active physician equivalent at our per-consultation pricing.</p>
+
+<h2>3. Product &amp; Differentiation</h2>
+<table>
+  <tr><th>Capability</th><th>Percival</th><th>Incumbent LatAm apps</th></tr>
+  <tr><td>Real-time Spanish medical transcription (streaming + batch)</td><td>Yes — provider-benchmarked, drug-name vocabulary boosting per country</td><td>Yes</td></tr>
+  <tr><td>Structured clinical note (SOAP + specialty formats)</td><td>Yes, regenerable, professional sign-off workflow</td><td>Yes (fixed formats)</td></tr>
+  <tr><td><strong>Client-defined output formats</strong> (clinic's own report/form, filled automatically)</td><td><strong>Yes — core product promise</strong></td><td>No</td></tr>
+  <tr><td><strong>API / integration layer</strong> (REST + WebSocket + webhooks)</td><td><strong>Yes — headless by design</strong></td><td>No (copy-paste)</td></tr>
+  <tr><td>Machine-readable clinical data (CIE-10 codes, structured meds/vitals)</td><td>Yes</td><td>No (prose only)</td></tr>
+  <tr><td>Traceability: every generated statement links to the exact transcript segment</td><td>Yes — enforced by architecture, not prompts</td><td>Partial</td></tr>
+  <tr><td>Pre-diagnosis decision support (differentials, red flags) — premium tier</td><td>Yes, advisory-only, gated</td><td>Yes (top tier)</td></tr>
+  <tr><td>Privacy: audio never stored; zero-data-retention AI processing</td><td>Yes (default)</td><td>Partial</td></tr>
+</table>
+<p><strong>Moat:</strong> (1) the template/mapping engine — onboarding a clinic's format is configuration, not code, creating switching costs as clients wire us into their systems; (2) per-country Spanish locale packs (drug brand names, terminology) that improve with usage; (3) provenance architecture that makes outputs auditable — the trust feature clinical buyers ask for first; (4) B2B API positioning that turns would-be competitors (telehealth platforms, EHR vendors) into customers.</p>
+<p class="footnote">A structural note: Amazon's own medical transcription service supports English only — Spanish medical ASR accuracy is an open flank we attack with vocabulary-boosted best-of-breed providers behind a swappable adapter.</p>
+
+<h2>4. Business Model</h2>
+<ul>
+  <li><strong>Usage pricing per completed consultation</strong> — list US$1.00, volume-tiered to ~US$0.60; pre-diagnosis as premium add-on. Simple to predict, scales with client value, matches how the market already thinks (competitor sells consult bundles).</li>
+  <li><strong>Customers:</strong> private clinics (5–50 doctors), telehealth platforms, EHR/clinic-software vendors embedding us white-label, plus our own light frontend for independent doctors as a funnel.</li>
+  <li><strong>Expansion revenue built-in:</strong> more consults, more seats, premium features (pre-diagnosis, analytics panel, high-assurance verification tier), new templates.</li>
+</ul>
+
+<h2>5. Unit Economics</h2>
+<table>
+  <tr><th>Per 20-min consultation</th><th class="num">Launch</th><th class="num">At scale (Y3)</th></tr>
+  <tr><td>Blended revenue per consultation</td><td class="num">US$0.90</td><td class="num">US$0.75</td></tr>
+  <tr><td>ASR (speech-to-text)</td><td class="num">0.12</td><td class="num">0.09</td></tr>
+  <tr><td>LLM pipeline (filtering, extraction, note, template)</td><td class="num">0.20</td><td class="num">0.14</td></tr>
+  <tr><td>Pre-diagnosis premium (≈30% attach, amortized)</td><td class="num">0.04</td><td class="num">0.04</td></tr>
+  <tr><td>Infrastructure (amortized)</td><td class="num">0.04</td><td class="num">0.03</td></tr>
+  <tr><td><strong>COGS</strong></td><td class="num"><strong>0.40</strong></td><td class="num"><strong>0.30</strong></td></tr>
+  <tr><td><strong>Gross margin</strong></td><td class="num"><strong>≈ 55%</strong></td><td class="num"><strong>≈ 60–65%</strong></td></tr>
+</table>
+<p>Margin expansion levers already engineered: prompt caching (~90% discount on repeated context), batch processing (−50% on non-real-time work), model-tier optimization, and self-hosted transcription once volume justifies it. <strong>Fixed costs are negligible</strong> (own infrastructure, ~US$10/month) — there is no volume threshold to cross before unit profitability.</p>
+
+<div class="pagebreak"></div>
+
+<h2>6. Financial Projections (3 years)</h2>
+<p class="footnote">Assumptions: launch month 5 of Year 1 (4-month build, per completed technical plan). Volumes are monthly consultations at year-end; annual figures use ramped averages. Blended price US$0.90 → 0.75 as volume tiers kick in. COGS US$0.40 → 0.30. FX: all USD. Anchor for scale: 12,000 consults/month ≈ 40 active doctors ≈ 5–8 clinic contracts; 180,000/month ≈ 600 doctors ≈ ~1% of Chile's certified physicians plus early second-market presence.</p>
+
+<h3>Scenario summary — year-end monthly volume and ARR run-rate</h3>
+<table>
+  <tr><th>Scenario</th><th class="num">EoY1 consults/mo</th><th class="num">EoY2</th><th class="num">EoY3</th><th class="num">EoY3 ARR run-rate</th></tr>
+  <tr><td>Conservative</td><td class="num">5,000</td><td class="num">20,000</td><td class="num">50,000</td><td class="num">US$450K</td></tr>
+  <tr><td><strong>Base</strong></td><td class="num"><strong>12,000</strong></td><td class="num"><strong>60,000</strong></td><td class="num"><strong>180,000</strong></td><td class="num"><strong>US$1.62M</strong></td></tr>
+  <tr><td>Optimistic</td><td class="num">25,000</td><td class="num">150,000</td><td class="num">450,000</td><td class="num">US$4.05M</td></tr>
+</table>
+
+<h3>Base case P&amp;L</h3>
+<table>
+  <tr><th>US$ thousands</th><th class="num">Year 1</th><th class="num">Year 2</th><th class="num">Year 3</th></tr>
+  <tr><td>Consultations processed (annual)</td><td class="num">36K</td><td class="num">384K</td><td class="num">1,380K</td></tr>
+  <tr><td>Revenue</td><td class="num">32</td><td class="num">307</td><td class="num">1,035</td></tr>
+  <tr><td>COGS</td><td class="num">(14)</td><td class="num">(134)</td><td class="num">(414)</td></tr>
+  <tr><td>Gross profit</td><td class="num">18</td><td class="num">173</td><td class="num">621</td></tr>
+  <tr><td>Gross margin</td><td class="num">55%</td><td class="num">56%</td><td class="num">60%</td></tr>
+  <tr><td>Operating expenses (team, GTM, legal, infra)</td><td class="num">(72)</td><td class="num">(180)</td><td class="num">(420)</td></tr>
+  <tr><td><strong>EBITDA</strong></td><td class="num"><strong>(54)</strong></td><td class="num"><strong>(7)</strong></td><td class="num"><strong>+201</strong></td></tr>
+  <tr><td>Headcount (year-end, incl. founders)</td><td class="num">2</td><td class="num">4</td><td class="num">7</td></tr>
+</table>
+<p><strong>Breakeven during Year 2</strong> in the base case; cumulative pre-profit burn ≈ US$60–110K including working-capital buffer — which is why the ask is US$250K: it funds the base plan with ~2× margin of safety, or converts directly into faster GTM if early traction supports the optimistic curve.</p>
+
+<h2>7. KPIs — What We Measure and Targets</h2>
+<table>
+  <tr><th>KPI</th><th class="num">Target</th><th>Why it matters</th></tr>
+  <tr><td><strong>Consultations processed / month</strong> (north star)</td><td class="num">+15–20% m/m post-launch</td><td>Direct revenue driver; proves recurring clinical usage</td></tr>
+  <tr><td>MRR / ARR</td><td class="num">per scenario table</td><td>Investor headline metric</td></tr>
+  <tr><td>Gross margin</td><td class="num">≥55% → ≥65%</td><td>Proves AI COGS discipline as volume grows</td></tr>
+  <tr><td>Net revenue retention (NRR)</td><td class="num">≥110%</td><td>Usage model should expand within accounts (more doctors, more consults, premium tiers)</td></tr>
+  <tr><td>Logo churn</td><td class="num">&lt;2% / month</td><td>Integration + template switching costs should hold clients</td></tr>
+  <tr><td>CAC payback</td><td class="num">&lt;9 months</td><td>Clinic deals must pay for their own sales effort quickly</td></tr>
+  <tr><td>LTV : CAC</td><td class="num">≥4×</td><td>Scalable go-to-market proof</td></tr>
+  <tr><td>Verified time saved per consultation</td><td class="num">≥8 minutes</td><td>The customer ROI we sell — reported in the client analytics panel</td></tr>
+  <tr><td>Note edit rate before sign-off</td><td class="num">&lt;20% of fields</td><td>Clinical quality proxy; drives trust and retention</td></tr>
+  <tr><td>API uptime / note latency p95</td><td class="num">≥99.5% / ≤60 s</td><td>Infrastructure-grade reliability expected by integrators</td></tr>
+</table>
+
+<h2>8. Go-to-Market &amp; Roadmap</h2>
+<table>
+  <tr><th>Phase</th><th>Timing</th><th>Milestones</th></tr>
+  <tr><td>Build (spec complete)</td><td>Months 1–4</td><td>Platform + transcription + notes + template engine + compliance hardening (full technical plan already specified, M0–M5)</td></tr>
+  <tr><td>Pilot</td><td>Months 5–7</td><td>1–2 Chilean clinics; Spanish medical ASR benchmark published as marketing asset; legal/consent framework validated (Ley 21.719 / 19.628 / 20.584)</td></tr>
+  <tr><td>Commercial launch (Chile)</td><td>Months 8–12</td><td>5–8 clinic/platform contracts; first EHR-vendor integration; analytics panel as retention hook</td></tr>
+  <tr><td>Expansion</td><td>Year 2</td><td>Second market (Mexico or Colombia — locale pack + legal review per country); white-label deals with telehealth platforms</td></tr>
+  <tr><td>Scale</td><td>Year 3</td><td>3 markets; self-hosted transcription margin step-up; high-assurance verification tier; protocol-adherence products (medical training/simulation)</td></tr>
+</table>
+<p><strong>Distribution logic:</strong> sell to organizations, not doctors. One clinic contract = 5–50 doctors' volume with one sales cycle; one telehealth/EHR platform = hundreds. The incumbent sells doctor-by-doctor over WhatsApp; that asymmetry is our growth engine.</p>
+
+<div class="pagebreak"></div>
+
+<h2>9. The Ask &amp; Use of Funds</h2>
+<div class="callout">
+  <strong>Raising: US$250,000 pre-seed</strong> (SAFE or equity, terms open to discussion) — 18–24 months of runway to reach commercial proof in Chile and expansion readiness.
+</div>
+<table>
+  <tr><th>Use of funds</th><th class="num">%</th><th class="num">US$</th><th>Detail</th></tr>
+  <tr><td>Product completion &amp; compliance</td><td class="num">30%</td><td class="num">75K</td><td>Second engineer, security/compliance hardening, legal (data-protection counsel, DPAs, consent framework)</td></tr>
+  <tr><td>Go-to-market &amp; sales</td><td class="num">35%</td><td class="num">87.5K</td><td>Clinical sales lead, pilot incentives, medical-community marketing, ASR benchmark publication</td></tr>
+  <tr><td>Team &amp; operations</td><td class="num">25%</td><td class="num">62.5K</td><td>Founder stipends, ops, accounting</td></tr>
+  <tr><td>Reserve</td><td class="num">10%</td><td class="num">25K</td><td>Buffer / opportunistic (e.g., accelerate market #2)</td></tr>
+</table>
+
+<h3>Illustrative investor return (3-year horizon)</h3>
+<table>
+  <tr><th>Scenario</th><th class="num">EoY3 ARR</th><th class="num">EV @ 5–8× ARR</th><th class="num">Value of US$250K @ US$2M post</th><th class="num">Multiple</th></tr>
+  <tr><td>Conservative</td><td class="num">US$450K</td><td class="num">US$2.3–3.6M</td><td class="num">US$0.28–0.45M</td><td class="num">1.1–1.8×</td></tr>
+  <tr><td><strong>Base</strong></td><td class="num"><strong>US$1.62M</strong></td><td class="num"><strong>US$8–13M</strong></td><td class="num"><strong>US$1.0–1.6M</strong></td><td class="num"><strong>4–6.5×</strong></td></tr>
+  <tr><td>Optimistic</td><td class="num">US$4.05M</td><td class="num">US$20–32M</td><td class="num">US$2.5–4.0M</td><td class="num">10–16×</td></tr>
+</table>
+<p class="footnote">Illustrative only; assumes 12.5% stake at a US$2M post-money, no follow-on dilution, and revenue multiples in line with AI-health infrastructure comparables. The downside case preserves most capital because fixed costs are near zero and the company reaches positive unit economics from the first consultation.</p>
+
+<h2>10. Why Now, Why Us</h2>
+<ul>
+  <li><strong>Why now:</strong> AI-scribe adoption is inflecting globally ("in three years no doctor will work without one" is the incumbents' own pitch); Spanish LatAm has demand-proof but no infrastructure player; Chile's new data-protection law (Ley 21.719, fully in force Dec 2026) rewards the privacy-by-architecture design we ship on day one.</li>
+  <li><strong>Cost structure of this moment:</strong> frontier AI is now cheap enough that a two-person Chilean company can run this product at 55%+ gross margin with ~US$10/month fixed costs — impossible even two years ago.</li>
+  <li><strong>Execution readiness:</strong> complete engineering specification (10 capability specs, architecture, 50-task delivery plan), competitive intelligence from the leading LatAm incumbent's full product demo, verified per-unit cost model, and AI-provider strategy already de-risked with signed-up resources.</li>
+  <li><strong>Team:</strong> Sebastián Tare &amp; Juan Stecher, co-founders, Lonco Biotech SpA (Santiago, Chile). <em>[Founder bios — clinical and technical track records — to be completed before external distribution.]</em></li>
+</ul>
+
+<h2>11. Risks &amp; Mitigations</h2>
+<table>
+  <tr><th>Risk</th><th>Mitigation</th></tr>
+  <tr><td>Spanish medical transcription accuracy below clinical bar</td><td>Provider-agnostic architecture; published benchmark gate before launch; per-country drug-name vocabulary boosting; human sign-off always required</td></tr>
+  <tr><td>AI hallucination in clinical outputs</td><td>Provenance enforced by schema (every fact must cite its transcript source or is dropped); honest "unmapped fields"; professional sign-off as final gate; advisory-only diagnosis</td></tr>
+  <tr><td>Regulatory (health data, cross-border processing)</td><td>Zero-data-retention AI processing, audio never stored, consent tracking built-in; Chilean counsel review pre-pilot; architecture supports per-country policies</td></tr>
+  <tr><td>Incumbent adds an API</td><td>Head start on the integration layer + template engine + structured data; their consumer DNA and pricing make B2B pivot costly; we sell to the platforms they'd need as partners</td></tr>
+  <tr><td>AI provider price/policy changes</td><td>All providers behind adapters (already dual-vendor); margin model tolerates 2× COGS shock while staying unit-profitable at list price</td></tr>
+  <tr><td>Concentration in early clinic deals</td><td>Three client archetypes (clinics, telehealth, EHR vendors) pursued in parallel; own frontend as independent funnel</td></tr>
+</table>
+
+<div class="disclaimer">
+  <strong>Disclaimer.</strong> This document contains forward-looking statements, estimates, and assumptions prepared by Lonco Biotech SpA for discussion purposes only. It does not constitute an offer to sell or a solicitation of an offer to buy securities. Market figures are drawn from third-party sources believed reliable but not independently verified (Superintendencia de Salud RNPI; Grand View Research; Dataintelo; provider pricing pages, July 2026). Financial projections are illustrative scenarios, not guarantees of performance. Confidential — do not distribute without written consent of Lonco Biotech SpA.
+</div>
+
+</body>
+</html>

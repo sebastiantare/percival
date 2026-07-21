@@ -1,0 +1,55 @@
+schema: spec-driven
+
+context: |
+  Project: Percival — API-first clinical documentation & AI medical-scribe platform.
+  Company: Lonco Biotech SpA (Chile) — Sebastián Tare + Juan Stecher.
+
+  What it does: receives clinic consultation audio (real-time streams or uploaded
+  recordings, presential or remote consultations), transcribes it (Spanish-first,
+  medical vocabulary), cleans/structures the transcript, generates structured
+  clinical notes (SOAP and specialty formats), suggests differential pre-diagnoses
+  (clinical decision support, advisory only), and maps the extracted data into
+  CLIENT-DEFINED output templates (their in-house clinic report/form formats).
+
+  Business model: B2B API platform, priced per completed consultation. Clients are
+  frontends we build, telehealth platforms, clinics/hospitals with in-house systems,
+  and EHR vendors. They give us their target format; we return the consultation data
+  in that format. Flexibility of output is the core product promise.
+
+  First market: Chile (locale pack es-CL, Chilean drug brand names / ISP registry).
+  Compliance frame: Ley 21.719 (data protection, fully in force Dec 2026) /
+  Ley 19.628, and Ley 20.584 (patient rights & clinical records). Architecture
+  stays multi-locale/multi-jurisdiction for later LatAm expansion.
+
+  Key domain constraints:
+  - PHI/health data: encryption in transit & at rest, audit logging, patient-consent
+    tracking, configurable audio non-retention (transcribe & discard audio, default).
+  - Zero-data-retention posture with AI providers (Anthropic ZDR workspace; Deepgram
+    no-storage configuration).
+  - Transcript is the immutable ground truth; every generated artifact (note fields,
+    diagnoses, template outputs) must carry provenance spans pointing back to
+    transcript segments (traceability / anti-hallucination).
+  - AI diagnosis output is advisory clinical-decision support only; the professional
+    always reviews and signs off.
+
+  Tech stack (decided):
+  - Python 3.12+, FastAPI, Pydantic v2, async-first.
+  - PostgreSQL (multi-tenant + RLS), Redis (queues/cache), MinIO (S3-compatible
+    object storage).
+  - ASR: Deepgram Nova-3 (streaming, multilingual es) primary; OpenAI
+    gpt-4o-mini-transcribe / Whisper as batch fallback — both behind an adapter.
+  - LLM: Anthropic Claude behind an adapter — Haiku 4.5 for classification stages,
+    Sonnet 5 for extraction/notes/templates, Opus 4.8 for pre-diagnosis (premium).
+  - Deployment: company VPS running the Docker Compose stack (app, Postgres, Redis,
+    MinIO) behind a TLS reverse proxy; cloud migration path kept open.
+  - REST API + WebSocket streaming; webhooks for async results; API-key auth per
+    tenant (no per-professional identity at launch — clients own user auth);
+    usage metering per completed consultation.
+  - Conventional commits; English for code/docs.
+
+rules:
+  proposal:
+    - Always include a "Non-goals" section
+  specs:
+    - Every requirement must have at least one scenario
+    - Use SHALL/MUST language for mandatory behavior

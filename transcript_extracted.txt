@@ -1,0 +1,930 @@
+﻿que sabes.
+Estamos en vivo.
+Tenemos el chat abierto.
+Si nos escuchan, por favor, escri- escri- escrÃ­banos ahÃ­.
+Si estÃ¡n pues viendo los estÃ¡n escuchando.
+No escuchan bien.
+Estamos aquÃ­ transciendo en vivo para hacer este demo para que conozcan esta esta inteligencia artificial que le estÃ¡ ahorrando a los me- a los mÃ©dicos muchÃ­simo, muchÃ­simo tiempo.
+SÃ­, nos da mucho gusto saludarlos.
+Â¿CÃ³mo estÃ¡n? Recuerden que nos podemos comunicar tambiÃ©n a travÃ©s del chat.
+AsÃ­ que conforme vayan entrando, pues ahÃ­ nos pueden decir de dÃ³nde estÃ¡n, um llegando y bueno, estamos ahÃ­ tambiÃ©n en contacto a travÃ©s del chat que lo pueden ver ahÃ­.
+Estamos ya viendo cÃ³mo se empiezan a incorporar cada vez mÃ¡s para que podamos empezar y mostrarles platicarles un poquito esta soluciÃ³n que la verdad es es sÃºper fÃ¡cil de utilizar.
+no requiere instalaciÃ³n en tu computadora, que eso lo hace muy fÃ¡cil y muy versÃ¡til porque lo puedes tener en tu telÃ©fono mÃ³vil.
+Lo puedes tener en en tu iPad, en tu computadora.
+y puedes, puedes abrirlo a la consulta y empieza, empieza, pues es de manera pasiva.
+EstÃ¡ escuchando lo que pasa en la consulta y al final te genera una nota sub completamente estructurada.
+SÃ­, el asistente de inteligencia artificial, eh, Denia, eh, pues permite utilizarlo de una manera muy fÃ¡cil, muy intuitiva, eh? sin necesidad de instalar nada, simplemente.
+pues ingresando y y empezando a usar inmediatamente.
+El dÃ­a de hoy estaremos viendo por algunos minutos, eh, pues cÃ³mo funciona, quÃ© quÃ© beneficios tiene, cÃ³mo nos puede ayudar a nosotros como mÃ©dicos durante la consulta.
+Es una herramienta, pues realmente muy buena en ese sentido, porque nos ayuda en una en una tarea que es muy importante para nosotros, que es hacer la consulta y documentar lo que nos va diciendo el paciente desde, por supuesto, el inicio de la entrevista, conocer sus antecedentes tambiÃ©n, por supuesto, pues ver cuÃ¡l es su padecimiento actual.
+CuÃ¡l es la sintomatologÃ­a, los signos que tiene documentar signos vitales, lo que vamos encontrando en la exploraciÃ³n.
+fÃ­sica para finalmente, pues llegar a un diagnÃ³stico y a una terapÃ©utica o por lo menos a un a posibles diagnÃ³sticos diferenciales y poder esto documentarlo de manera precisa, estructurada, ordenada y en cuestiÃ³n literalmente de segundos que ya lo estarÃ¡n viendo que les va a gustar muchÃ­simo.
+Bueno, pues es un gusto estar con ustedes hoy esta esta esta noche.
+de ustedes que ya nos conocen, pues en Mastermind Doctor, nosotros buscamos las herramientas de identidad artificial que son mÃ¡s Ãºtiles para los mÃ©dicos.
+RecuÃ©rdense que todo lo que mostramos nosotros es con rigor cientÃ­fico basado en evidencia para que tÃº como mÃ©dico sepas que lo que estamos viendo aquÃ­ es tecnologÃ­a que te va a servir a ti para tu prÃ¡ctica profesional, para estudiar mÃ¡s rÃ¡pido, para actualizarte mÃ¡s rÃ¡pido, para que puedas hacer mejor tus clases.
+Entonces el dÃ­a de hoy vamos hablar de una inteligencia artificial que estÃ¡ cambiando la manera en que los mÃ©dicos estÃ¡n trabajando porque le estÃ¡ ayudando a ahorrar horas a la semana y es muy fÃ¡cil de usuar, muy intuitiva.
+Cualquiera la puede utilizar y aunque sepas utilizar el WhatsApp, ya tienes los elementos para utilizar esta tecnologÃ­a.
+Exacto.
+No es necesario que sepas dominar la tecnologÃ­a.
+Lo Ãºnico que tienes que hacer es pues hacer lo que ya normalmente haces utilizando tu telÃ©fono.
+y bueno, vamos a hablar un poquito aquÃ­ de Denia Health, que es esta inteligencia artificial.
+Mira, te vamos a mostrar aquÃ­.
+Denia Health.
+QuÃ© es Dania Health? Es un asistente de inteligencia artificial que transcribe y documenta la consulta en tiempo real y genera una nota mÃ©dica completamente estructurada de muy alta precisiÃ³n, como vas a ver ahora y te permite permite que el mÃ©dico tenga mucho mÃ¡s contacto con su paciente.
+Estamos acostumbrados a escribir en el teclado.
+Estamos acostumbrados a escribir a mano.
+Esta tecnologÃ­a te permite ver a tu paciente a los ojos y recuperar por lo menos 10 minutos por consulta.
+Este dato es importantÃ­simo.
+ImagÃ­nate 10 minutos por consulta.
+Â¿CuÃ¡ntas consultas tÃº tienes al dÃ­a? ImagÃ­nate que por cada una te ahorres 10 minutos.
+Un nÃºmero muy rÃ¡pido.
+Si tÃº ves 6 pacientes al dÃ­a, vamos a proyectar esa cantidad de pacientes al dÃ­a.
+y cada paciente cada consulta te ahorras 10 minutos.
+Te estÃ¡s ahorrando 60 minutos al dÃ­a, una hora al dÃ­a en vez de estar documentando la inteligencia artificial lo hace por ti de manera muy sencilla y muy precisa.
+lo que estarÃ¡ haciendo DNI Medical Assistant mientras tÃº estÃ¡s en tu consulta es en un segundo plano estar realizando una transcripciÃ³n de esa conversaciÃ³n que estamos teniendo con nuestros pacientes para con eso poder generar una nota y, por supuesto, durante ese proceso, comprendiendo terminologÃ­a mÃ©dica, lenguaje mÃ©dico para poderlo hacer de una manera precisa y estructurada diferentes tipos de notas.
+es posible hacerlo.
+y bueno, un tema recurrente con los mÃ©dicos que hemos platicado, que ya estÃ¡n usando esta tecnologÃ­a, que ya son muchÃ­simos.
+ademÃ¡s del tiempo ahorrado, nos mencionan que le reduce el burnout el burnout de manera inmediata, porque ya la concentraciÃ³n la pueden tener el paciente.
+Nos comentan que es muy recurrente que estÃ¡n hablando con con su paciente y se estÃ¡n dando cuenta que que pues el paciente va hablando.
+No, el paciente va hablando en la consulta, te dice una cosa importante y el mÃ©dico se que la anote se queda pensando, pero el paciente no para.
+Sigue hablando, hablando, hablando.
+Y eso requiere un esfuerzo muy grande del mÃ©dico de anotar lo importante y seguir escuchando al paciente con esta tecnologÃ­a.
+TÃº te quedas tranquilo de que estÃ¡ escuchando todo y vas a poder tener el contexto completo, cada detalle y algo buenÃ­simo cuando tienes un paciente que estÃ¡ pues hablando de algo que no tiene nada que ver con la consulta.
+a lo mejor algo personal.
+Pues estÃ¡ muy bien, pero esto te lo filtra tambiÃ©n.
+Entonces ahora vamos a vamos a ver en el demo cÃ³mo lo estÃ¡ filtrando y vas a poder ver cÃ³mo funciona esta tecnologÃ­a.
+Bueno, antes de de hacerte el el demo te queremos platicar que esta tecnologÃ­a que nosotros desarrollamos.
+estÃ¡, eh, ha sido probada en entornos muy complejos.
+No, exactamente.
+Y bueno, eh, pues hemos, um colaborado en esta implementaciÃ³n, la tecnologÃ­a de esta implementaciÃ³n en simulaciones de alta fidelidad, eh? Esto en conjunto con el centro mÃ©dico ABC y tambiÃ©n con el con la Universidad de Stanford, el Global Center for Innovation in Health y bueno, este Um, lo que se hizo aquÃ­ fue, eh, en escenarios de simulaciÃ³n de alta fidelidad, eh? Pues un un equipo de mÃ©dicos trabajando en conjunto para atender a un paciente en diferentes situaciones, ya sea en urgencias, en terapia intensiva, en un quirÃ³fano, eh? se se tenÃ­an que atender diferentes escenarios y casos clÃ­nicos de una manera exitosa.
+y bueno, eh, cÃ³mo funciona esto es que estÃ¡ la simulaciÃ³n.
+atrÃ¡s en una cÃ¡mara, como pueden ver aquÃ­ en la imagen estÃ¡n los instructores verificando todo lo que tienen que hacer los mÃ©dicos para atenderlo.
+Esto es de acuerdo al enfoque vÃ³rtex.
+El enfoque vÃ³rtex es un protocolo de atenciÃ³n que estÃ¡ diseÃ±ado para que cuando haya que hacer un manejo de vÃ­a aÃ©rea en un entorno, digamos de de urgencias se haga de la manera correcta y se sigan los pasos adecuados de manera que no se pierda tiempo valioso.
+Es decir, si no funciona una manera de manejo de vÃ­a aÃ©rea, se pasa la siguiente.
+De esto trata el entorno vÃ³rtex.
+se llama vÃ³rtex porque es una especie de espiral que va de un paso hacia el otro.
+y de esta manera, los mÃ©dicos mientras lo vayan siguiendo.
+van a tener un manejo adecuado de la vÃ­a aÃ©rea y bueno, al terminar esta simulaciÃ³n y atender al paciente, que es lo que hacen los instructores pasan a una sala donde pueden comentar con los participantes.
+En este caso, pues son mÃ©dicos internistas, cirujanos, mÃ©dicos intensivistas, incluso tambiÃ©n mÃ©dicos de atenciÃ³n primaria.
+eh, que analizan cÃ³mo actuaron frente a estos diferentes casos.
+Por ejemplo, una neumonÃ­a ya con dificultad respiratoria o, por ejemplo, eh, una emergencia cardiovascular.
+una emergencia de trauma, por ejemplo, cÃ³mo actuaron si se apegaron al protocolo.
+En este caso, lo que solicitaba la Universidad de Stanford era que ademÃ¡s, la evaluaciÃ³n no sÃ³lo fuera hecha por los instructores que los instructores, pues evidentemente son con mucha experiencia.
+Son anestesiÃ³logos, principalmente tambiÃ©n mÃ©dicos intensos.
+y vistas y bueno, que este anÃ¡lisis se hiciera tambiÃ©n asistido por inteligencia artificial.
+CÃ³mo se puede lograr esto? Bueno, en este caso, lo que hicimos nosotros con la tecnologÃ­a que hemos desarrollado es que a travÃ©s de lo que se iba diciendo cuando se atendÃ­a al paciente en estas simulaciones.
+esta todo lo que en el ambiente se generaba lo captÃ¡bamos, es decir, todo el audio de pues los medicamentos que iban administrando las diferentes abordajes que hacÃ­an de la vÃ­a aÃ©rea, eh? cÃ³mo iban siguiendo los pasos del del enfoque vÃ³rtex.
+de esta manera poder tener una transcripciÃ³n de lo que se hizo durante la simulaciÃ³n para que de esta transcripciÃ³n se pudiera analizar cÃ³mo se analizÃ³.
+Lo que hicimos nosotros es que desarrollamos dos agentes de inteligencia artificial.
+eh, el primer agente analizaba en la transcripciÃ³n que se siguiera que se haya seguido.
+Quiero decir este enfoque Vortex, es decir, todo el protocolo de atenciÃ³n paso a paso y de manera ordenada y lo analizaba asignando una calificaciÃ³n.
+de acuerdo a cÃ³mo se habÃ­a atendido.
+Por otro lado, desarrollamos otro agente de inteligencia artificial que tenÃ­a tambiÃ©n esta misma funciÃ³n, es decir, analizar a travÃ©s de lo que se captÃ³ en el ambiente y la transcripciÃ³n que se hizo.
+QuÃ© tanto apego hubo a ese protocolo de atenciÃ³n? De esta manera tenÃ­amos, pues dos visiones de agentes de inteligencia artificial que permitÃ­an analizar esto para que despuÃ©s entrara un tercer agente que valoraba.
+digamos las dos perspectivas de los primeros agentes de inteligencia artificial para realizar un consenso.
+Este consenso se se hacÃ­a como una, eh, digamos, una evaluaciÃ³n final que se le proporcionaba a los instructores para complementar lo que ellos habÃ­an podido percibir durante la evaluaciÃ³n.
+de esta manera, por supuesto, teniendo un un apoyo adicional para poder ver si se llevÃ³ a cabo todo paso a paso y de acuerdo a los protocolos.
+Entonces estamos mostrando doctor, doctor, esta tecnologÃ­a que nosotros desarrollamos para que veas en quÃ© tipo de entorno fue probada.
+Ahora imagÃ­nate tÃº tener esta tecnologÃ­a con todo el poder que tiene en tu consulta que te estÃ¡ ayudando a documentar completa.
+en la la consulta que no te tengas que preocupar de o metir algo porque te va a cuidar las espaldas la inteligencia artificial.
+Entonces vamos a mostrarte un poco cÃ³mo funciona esta tecnologÃ­a y quÃ© fÃ¡cil es implementarla.
+y bueno, lo que te mostramos con este preÃ¡mbulo es cÃ³mo fue desarrollada esta tecnologÃ­a, cÃ³mo al poder funcionar de manera tan precisa en entornos mÃ¡s complejos, donde hay varias personas hablando al mismo tiempo, varios mÃ©dicos donde hay monitores haciendo ruido, donde pues se mueven diferentes materiales.
+Si funciona en un entorno con esa complejidad, pues por supuesto que puede funcionar en la consulta, que es lo que mÃ¡s comÃºnmente hacemos nosotros como mÃ©dicos.
+y entonces esta tecnologÃ­a especÃ­ficamente fue desarrollada para poder hacer esto de una manera muy precisa y tambiÃ©n, por supuesto, muy estructurada, como estaremos viendo a continuaciÃ³n.
+Entonces creo que con este panorama inicial te puedes dar una idea de quÃ© es lo que hace esta tecnologÃ­a.
+Este asistente de inteligencia artificial Denia, que te puede ayudar a ti en el dÃ­a a dÃ­a.
+Pues precisamente lo que veÃ­amos el burnout, el burnout de esta carne.
+carga cognitiva que tenemos los mÃ©dicos por diferentes responsabilidades laborales y que a veces pues sÃ­ nos generan un desgaste muy importante que lo podemos reducir importa de manera tambiÃ©n, por supuesto, muy significativa a travÃ©s de esta herramienta de inteligencia artificial que te permite, por supuesto, hacer una nota mÃ©dica estructurada.
+y en cuestiÃ³n de segundos.
+Bueno, y aquÃ­ te estamos mostrando un poquito antes de empezar a hacer el demo que estÃ¡ muy interesante.
+Â¿CuÃ¡les son los tres pasos que necesitas tÃº para empezar a a usar esta tecnologÃ­a? hablas normalmente.
+TÃº simplemente tomas la app.
+y ojo con esto.
+Esto es importantÃ­simo.
+No tienes que instalar nada que es importantÃ­simo.
+No te preocupas de nada.
+Te, te diriges a una pÃ¡gina web, haces tu login y rÃ¡pidamente lo puedes hacer.
+Exactamente.
+Entonces es muy fÃ¡cil.
+TÃº, tÃº tienes esta esta funcionalidad.
+Ahora lo vamos a ver en pantalla.
+Pero bueno, puedes ver aquÃ­ CÃ³mo CÃ³mo estÃ¡? Um? Tienes la posibilidad de ver.
+Vamos a pasarlo en esta cÃ¡mara.
+Tienes ese botÃ³n que dice iniciar consulta asÃ­ de fÃ¡cil.
+Lo puedes hacer en tu computadora en tu telÃ©fono mÃ³vil.
+Pero tÃº vas a iniciar la consulta.
+Â¿Y quÃ© va a pasar? Empiezas a hablar normalmente.
+con el paciente le pones atenciÃ³n.
+Haces pues las preguntas que haces usualmente claro, normal.
+O sea, como si tuvieras un residente al lado tuyo tomando nota, no? y algo muy importante, eh? EstÃ¡ diseÃ±ada para que no interfiera en tu flujo de trabajo.
+Cualquiera que sea tu flujo de trabajo no va a interferir y lo vas a poder hacer de manera muy natural, pero con la gran ventaja que ahora verÃ¡s que te va a permitir tener toda tu atenciÃ³n en el paciente.
+te va a evitar tener que estar tecleando.
+y esto, pues tiene el beneficio de que estamos totalmente presentes con el paciente, lo cual mejora, por supuesto, la relaciÃ³n mÃ©dico paciente y, por supuesto, tambiÃ©n nos va a permitir trabajar de una manera mÃ¡s rÃ¡pida, pero sin perder precisiÃ³n y excelente.
+Bueno, pues ahora vamos a ver.
+aquÃ­ estÃ¡s en la app.
+Si te fijas, tÃº lo puedes utilizar en tu telÃ©fono mÃ³vil en tu computadora estÃ¡ desarrollado con una tecnologÃ­a que se llama handoff que no importa dÃ³nde empieces, siempre lo vas a poder consultar en cualquiera de tus dispositivos.
+Y si te fijas aquÃ­ tenemos ya la pantalla principal.
+Es muy, muy fÃ¡cil.
+de usar.
+Si te fijas, aquÃ­ tiene el botÃ³n de iniciar consulta.
+Es asÃ­ de sencillo.
+Vamos a empezar a hacer a simular una consulta con Bueno, pues yo voy a ser el paciente.
+El doctor SebastiÃ¡n va a ser el mÃ©dico y fÃ­jense quÃ© fÃ¡cil funciona esto.
+Vamos a darle clic simplemente aquÃ­ en iniciar consulta.
+Hola, doctor.
+Buenas tardes.
+Â¿QuÃ© tal? Â¿CÃ³mo estÃ¡s? QuÃ© gusto saludarte.
+CuÃ©ntame, eh, por lo que estÃ¡s por aquÃ­? Pues mire, doctor, anoche sentÃ­ aquÃ­ la comida y no podÃ­a.
+No podÃ­a dormir.
+O sea, no sentÃ­a que se me regresaba.
+SÃ© muy fuerte, pero tuve ganas de vomitar.
+No vomitÃ©, pero me sentÃ­ pÃ©simo, doctor.
+Ok, esto es la primera vez que te sucede.
+ya me ha pasado con anterioridad.
+ademÃ¡s de estos sÃ­ntomas que me que me estÃ¡s describiendo esta sensaciÃ³n que tenÃ­as, eh? Tuviste, por ejemplo, alguna molestia? AlgÃºn dolor que te doliera en el abdomen que sintieras, eh, alguna molestia en particular o sensaciÃ³n de ardor en el este, eh, digamos en toda esta parte del pecho.
+Pues sentÃ­a como sÃ­ sentÃ­a aquÃ­ como la garganta ardor y un poquito que me molestaba aquÃ­ la boca del estÃ³mago, VÃ­ctor.
+Ok, cuando esto te sucediÃ³.
+Tuviste, por ejemplo, escalofrÃ­os o empezaste a sudar mucho este o te sentiste de alguna manera, asÃ­ como con mucha angustia o era la molestia que me dices? No? Pues la verdad, no tanto, nada mÃ¡s la molestia, pero que lo que mÃ¡s molestaba es que sÃ­ sentÃ­a que se me regresaba la comida, doctor.
+De acuerdo.
+Sentiste algÃºn sabor metÃ¡lico? No te molestÃ³ la garganta.
+Te doliÃ³ la garganta? SÃ­, un poquito.
+Me arÃ© la garganta.
+SÃ­, ok.
+Esta es la primera vez que te sucede esto o no? No, ya me habÃ­a pasado.
+Ya se habÃ­a pasado.
+SÃ­, OK.
+Â¿Tuviste diarrea, por ejemplo.
+Bueno, sÃ­, la verdad estuve tres veces diarrea.
+Tuve que ir tres veces al baÃ±o un poquito con diarrea, doctor.
+Ok, De acuerdo.
+Â¿Alguna alguna otra cosa que tuviste? Por ejemplo, alguna otra molestia que tuviste? Ya me dijiste que te te ardiÃ³ un poquito la garganta.
+Este dolor aquÃ­ en la boca del estÃ³mago.
+Tuviste nÃ¡useas.
+nada mÃ¡s.
+Me sentÃ­ un poco cansado, pero eso es todo.
+De acuerdo.
+Um, bueno, te voy a hacer algunas preguntas adicionales.
+Um, Primero me gustarÃ­a saber si eres alÃ©rgico a algÃºn medicamento.
+SÃ­, soy alÃ©rgico a la penicilina, doctor.
+Ok, de acuerdo.
+Y bueno, tambiÃ©n, eh, cuÃ©ntame alguna vez, eh? Bueno, tienes, por ejemplo, la presiÃ³n alta.
+Â¿Tienes diabetes? Â¿Tienes alguna enfermedad, eh, como hipotiroidismo? Â¿Alguna enfermedad autoinmune? SÃ­, Epilepsia.
+Â¿Alguna enfermedad que tengas que parezcas para la tiroides es como una pastillita.
+Una pastillita todas las maÃ±anas.
+Â¿No te acuerdas con Empieza con levotiroxina.
+Â¿Te acuerdas? Â¿De cuÃ¡nto? De quÃ©? De quÃ© dosis es? No, doctor.
+No me acuerdo de cuÃ¡nto era.
+Ok.
+Bueno, y esa desde hace cuÃ¡nto tiempo la tomas? Como hace cinco aÃ±os, doctor.
+MÃ¡s o menos cinco aÃ±os.
+De acuerdo.
+Ok, ok.
+Â¿Tomas alguna otra medicina regularmente? Pues mire, tengo migraÃ±a tambiÃ©n.
+Y cuando veo las manchitas que le llaman aura, creo.
+No las manchas.
+SÃ­, me tomo un Advil y con eso me mejoro.
+Ok, esto desde hace cuÃ¡nto tiempo te pasa? No, eso ya tengo 15 aÃ±os con con las, con eso, con la migraÃ±a.
+SÃ­, ok, de acuerdo, pero con el el Advil te lo te lo mejora o no? SÃ­, me lo quita despuÃ©s de 15 minutos me lo quita.
+Y Ãºltimamente has tomado este Advil o no? Pues solo cuando tengo la migraÃ±a, ok.
+Cuando lo tomas, no te, no sientes que te cae un poquito pesado el estÃ³mago que te ande.
+No, porque me tomo un uno que me dio una vez que llama omeprazol, creo.
+No.
+Ah, de repente tomas omeprazol y Riopan.
+Estoy tomando reopan ahora, Â¿eh? tambiÃ©n.
+Ok, ok.
+De acuerdo.
+De acuerdo.
+De acuerdo.
+Oye, bueno, este y cuÃ©ntame, eh, Â¿Has tenido, por ejemplo, eh, molestia en los oÃ­dos o en la nariz o sientes que te escurre mucho en la nariz que la tienes tapada.
+Pues no, no, no he sentido eso.
+Molestia en los oÃ­dos.
+No, no, nada.
+Nada de eso.
+Ok, De acuerdo.
+De acuerdo.
+De acuerdo.
+Perfecto.
+Oye, y cuÃ©ntame Â¿Alguna vez te han operado? Um, no, no me, no, no me han operado.
+Ok.
+Â¿Alguna vez te han hospitalizado? No.
+Â¿Alguna vez has estado en urgencias por alguna razÃ³n? SÃ­, una vez me me rompÃ­ la muÃ±eca de pequeÃ±o y fui a urgencias.
+Ok, pero solo solo eso, digamos No, no, ninguna cosa.
+Ok, Muy bien.
+Oye, y cuÃ©ntame en tu familia este Â¿hay alguien que tenga diabetes, que haya tenido cÃ¡ncer, que tenga la presiÃ³n alta.
+Por ejemplo, tu, tu papÃ¡, tu mamÃ¡? No.
+Alguna de tus hermanos, hermanas? Nada, nada, Nada.
+OK.
+De acuerdo.
+De acuerdo.
+EstÃ¡s segurÃ­simo.
+Nada, Nada que recoc.
+SÃ­, no.
+O sea, lo de laterales tambiÃ©n lo tiene mi mamÃ¡.
+Ah, ya.
+Ok, De acuerdo.
+Muy bien.
+Ok, perfecto.
+Oye, y bueno, este te voy a, te voy a a revisar rÃ¡pidamente para ver cÃ³mo estÃ¡s.
+Ok, chequearte un poquito mÃ¡s.
+Muy bien, doctor.
+Ok, y bueno, vamos a ver.
+Bueno, tu saturaciÃ³n de oxÃ­geno estÃ¡ en 98 % saturaciÃ³n parcial de oxÃ­geno y vamos a checar cÃ³mo estÃ¡ tu presiÃ³n.
+Tienes en este momento tienes 117/82.
+Esa es tu tu presiÃ³n actualmente y una frecuencia cardÃ­aca de 63 latidos por minuto.
+eh? Bueno, vamos a ver, eh, vamos a ver cÃ³mo estÃ¡ tu garganta.
+A ver, a ver la boca.
+Te veo un poquito la garganta.
+SÃ­, sÃ­, te veo un poquito roja.
+La garganta se te ve un poquito irritada.
+TambiÃ©n veo que tienes la lengua un poco blanca.
+este, eh, tus dientes los los veo bastante bien y bueno, vamos a seguir viendo.
+Ok, de acuerdo.
+Tus membranas trÃ¡nicas estÃ¡n normales.
+No se ve, eh, ninguna alteraciÃ³n en ese sentido.
+En cuanto a la nariz en la en la en la en las fosas nasales tambiÃ©n se ve normal.
+No se ven secreciones anormales.
+No se ve irritada y bueno, vamos a escuchar un momentito a ver cÃ³mo estÃ¡ tu corazÃ³n.
+Veo que tus ruidos cardÃ­acos estÃ¡n rÃ­tmicos.
+Tienen buena intensidad.
+Um, no hay, pues ningÃºn fenÃ³meno agregado que pueda escuchar.
+No escucho ningÃºn soplo en este momento.
+Um, ahora, eh bien, tu frecuencia en este momento tu frecuencia cardÃ­aca es de 72 latidos por minuto y bueno, tus pulmones se escuchan bien.
+Tus campos pulmonares se escuchan bien.
+No escucho ningÃºn sonido anormal en ese sentido.
+y tu frecuencia respiratoria estÃ¡ en 14 respiraciones por minuto.
+Vamos a checar ahora cÃ³mo estÃ¡ tu abdomen.
+Sale.
+Entonces, si quieres, ponte aquÃ­.
+y bueno, escucho tus ruidos peristÃ¡lticos, eh, un poquito aumentados.
+eh, un poquito aumentados y bueno, eh, dÃ©jame ver este.
+Â¿CÃ³mo estÃ¡s? Mira, te veo un poco distendido ya.
+Y ahora que te vaya revisando, me dices si te duele, eh, por ejemplo, a ver si te presiono aquÃ­.
+Â¿Te duele? SÃ­, aquÃ­ sÃ­, en dÃ³nde? A ver mÃ¡s o menos.
+Â¿DÃ³nde? AquÃ­, aquÃ­ arriba en donde se de la boca del estÃ³mago, Â¿verdad? del estÃ³mago.
+Ok, aquÃ­ tengo un poco inflado.
+me decirle que tengo colitis tambiÃ©n, doctor.
+No sÃ© si se me estÃ© mezclando la colitis con lo que tengo ahora, pero de repente se me irradia el dolor de la colitis hasta la espalda.
+Ok, Bueno, pues vamos a vamos a ir.
+Ok, sÃ­, sÃ­, la verdad es que te veo distendido.
+No veo, no palpo ningÃºn aumento de tamaÃ±o, digamos este ninguna masa, ningÃºn aumento de tamaÃ±o, ningÃºn aumento de volumen.
+Si estÃ¡s distendido, se se te escucha tambiÃ©n.
+Pues este dis- distendido.
+No ahora, cuando hago la percusiÃ³n aquÃ­ te escucho que estÃ¡s distendido y y bueno, me llama la atenciÃ³n que sÃ­ te te molesta mÃ¡s ahÃ­, no? Por ejemplo, a ver si te presiona aquÃ­ te te te duele, te presiona y te suelto.
+Te duele un poco.
+SÃ­, sÃ­.
+Ok, De acuerdo.
+Muy bien.
+Bueno, veo que tienes tanto en tus miembros superiores como inferiores.
+Bien, la fuerza.
+Tus reflejos estÃ¡n conservados, eh? en ese sentido, todo normal tambiÃ©n.
+Bueno, veo que tus ojos tienen bien los reflejos, en las pupilas.
+AsÃ­ que en ese sentido normal tambiÃ©n.
+DÃ©jame checarte aquÃ­, eh? Vamos a ver en la cabeza si tienes algÃºn alguna adenomegalia algÃºn aumento adenomegalia es cuando hay algÃºn ganglio inflamado, entonces veo que en el cuello no tienes ninguno.
+tampoco abajo de del maxilar, es decir, de la mandÃ­bula como comÃºnmente se le dice, eh, la clavÃ­cula tampoco te te siento ningÃºn ganglio, ninguna adenomegalia ni en el cuello.
+AsÃ­ que en ese sentido.
+Um, todo, todo, todo normal.
+Um, y y bueno, este entonces, eh, necesito, eh, si tienes algunos datos, um, que indican dispepsia, no clÃ­nicamente y tambiÃ©n reflujo gastroesofÃ¡gico.
+Entonces te voy a te voy a indicar un tratamiento.
+Este tratamiento.
+Pues normalmente por lo menos se debe de llevar por cuatro semanas y despuÃ©s se puede extender de acuerdo a la evoluciÃ³n clÃ­nica.
+Y y y bueno, esto tambiÃ©n implica algunos cambios, eh, en los hÃ¡bitos alimenticios para poder obviamente mejorar que no haya este aumento de acidez y que tambiÃ©n se dÃ© una, un proceso digestivo mucho mejor, no? que tambiÃ©n eso eso lo lo lo vamos a a platicar.
+tambiÃ©n te necesito mandar a hacer algunos estudios complementarios porque hay una bacteria que se llama Helicobacter pylori.
+Es una prueba muy sencilla que te hace en el laboratorio.
+Esta bacteria que se llama Helicobacter pylori, a veces tambiÃ©n estÃ¡ asociada a estos sÃ­ntomas gastrointestinales.
+Entonces, en caso de que estuviera presente, habrÃ­a que hacer un tratamiento.
+adicional, pues para erradicarla y y que no favorezca tambiÃ©n esto.
+Pero bueno, como ves, es un tratamiento que depende de pues de mejorar hÃ¡bitos alimenticios de hacer ciertas medidas de tratamiento farmacolÃ³gico.
+Entonces te voy a decir quÃ© es lo que te lo que te voy a mandar.
+Bueno, primero te voy a mandar Dexlansoprazol.
+de 30 mg.
+Lo vas a tomar una vez al dÃ­a.
+De acuerdo.
+Eso es muy importante que lo empieces.
+DespuÃ©s tambiÃ©n te voy a mandar, um, hoprida.
+Este lo vas a tomar entre media hora y 15 minutos antes de cada alimento.
+Es decir, de desayuno, comida y cena.
+Esto es importante.
+Eso tambiÃ©n te va a ayudar a mejorar estos sÃ­ntomas.
+Y tambiÃ©n, eh, vas a continuar con el ropan.
+De acuerdo.
+TambiÃ©n vas a continuar con el reopÃ¡n que que bueno, te lo te lo vas a tomar tambiÃ©n, eh, al terminar los alimentos, te lo vas a tomar y tambiÃ©n puedes hacer una toma adicional.
+antes de acostarte para que no tengas esa sensaciÃ³n.
+Ok, el estudio que te voy a mandar es para el Lycobacter Pylori en alientos.
+Es una prueba en aliento de Ecobacter pylori.
+Y entonces cuando tengas esa prueba regresas.
+pero vamos a empezar con el tratamiento por cuatro semanas y tambiÃ©n es importante, pues evitar bebidas alcohÃ³licas, disminuir significativamente las grasas, alimentos que tienden a producir muchos gases como las leguminosas, por ejemplo, alimentos que sean fermentados.
+Todo esto es importante que lo disminuyas o lo evites en la media de lo posible.
+No para siempre, pero sÃ­ por lo menos por estas cuatro semanas para que esta sintomatologÃ­a mejore significativamente.
+De todas maneras, si tienes algo antes me me avisas? No.
+Ok, Muy bien, y espÃ©rame, dÃ©jame terminar.
+Y es importante que para darle seguimiento a esto dependiendo de cÃ³mo vayas evolucionando, eh? Pues veamos si no es necesario hacer un estudio adicional como una endoscopÃ­a que nos permita, eh pues analizar si no estÃ¡ muy daÃ±ado ella el tejido gastrointestinal no estÃ³mago, esÃ³fago.
+Pero primero vamos a empezar con eso y esperemos que no sea necesar.
+porque si ya llevas mucho tiempo con esto y eso siempre tiene que ser una consideraciÃ³n.
+Ok, aquÃ­ vamos a hacer una pausa.
+Seguimos hablando, pero le estamos mostrando que si ya saben, el paciente que empieza a hablar de temas que no tienen nada que ver con la consulta o algo que no es relevante, pues la tecnologÃ­a lo va a lo va a filtrar.
+Entonces esto te ahorra muchÃ­simo tiempo porque clasifica la informaciÃ³n de manera clÃ­nica basado en formato sob o diferentes.
+formatos y ademÃ¡s, pues te te ayuda a a quitar ese ese ese ruido que es a lo mejor a la consulta que no tiene que ver con la consulta per sÃ©.
+Entonces vamos a continuar con la consulta.
+pero estamos hablando aquÃ­ y sigue activo.
+SÃ­, o sea, el sistema y va a filtrar.
+No, lo que va a hacer es que va a eliminar todo lo que no tenga que ver con la consulta, no temas que no estÃ©n relacionados, pero que a veces podemos llegar a tocar con los pacientes, ya sea porque no nos los empiezan a sugerir o nos los dicen no.
+Entonces eso eso es importante.
+Pueden ser temas de deportes.
+No pueden ser temas personales que no estÃ©n relacionados al padecimiento.
+Pueden ser temas de toda Ã­ndole, no culturales, en fin, de cualquier Ã­ndole que no estÃ©n relacionados con medicina.
+Continuamos, pero sigue esto sigue, sigue escuchando la sigue escucha.
+y van a ver quÃ© tiene.
+No.
+Bueno, muy bien.
+Entonces va a empezar a vamos a vamos, doctor.
+Bueno, y y fÃ­jese que tengo la el cumpleaÃ±os de un compadre.
+Â¿Usted cree que pueda tomar a lo mejor una copita de vino o quÃ©? Es que en 15 dÃ­as.
+Definitivamente no te lo recomiendo porque sÃ­, ya estÃ¡s con mucha sintomatologÃ­a.
+Creo que sÃ­ te puede afectar muchÃ­simo.
+Pero mira, piensa que vale la pena hacer el esfuerzo porque te vas a sentir mucho mejor.
+Solo recuerdas cÃ³mo te sentiste de mal esa noche y eso es lo que queremos evitar.
+Entonces yo creo que se pueden buscar buenas alternativas.
+Ok, Muy bien, doctor.
+Pues muchas gracias.
+Si aquÃ­ nada mÃ¡s le das clic.
+PodrÃ¡s pausar con este botÃ³n o le pones terminar y generar la nota.
+FÃ­jate quÃ© sencillo es acÃ¡ terminar la consulta en lugar de que tÃº te quedes escribiendo despuÃ©s tomando nota y recordÃ¡ndote de que viste la consulta.
+Le pones terminar y generar nota.
+Te preguntas? EstÃ¡s seguro que quieres generar la nota? SÃ­, y mira lo que tarda la inteligencia artificial en generar la nota.
+Es impresionante.
+CÃ³mo va a documentar mucha compresiÃ³n, sobre todo piensa en esas esas esas consultas que estÃ¡s extremamente cansado y te habla muy rÃ¡pido el paciente.
+Tienes ya ya un dÃ­a detrÃ¡s que estuvo muy, muy, muy, muy pesado, muy fuerte.
+Pues imagÃ­nate cÃ³mo esto te puede ayudar.
+a a no tener que claro, pues que que que estÃ¡s mÃ¡s preocupado en hacer una buena consulta.
+Le brindas muy buena atenciÃ³n al paciente.
+TambiÃ©n sabemos los mÃ©dicos que estÃ¡n usando nuestra app de Denia Health que los pacientes estÃ¡n muy contentos porque sienten que la atenciÃ³n mejora por el hecho de que el doctor lo estÃ¡ viendo completamente.
+a los ojos escuchÃ¡ndolos.
+Entonces eso brinda muchÃ­simos beneficios que que al final de cuentas van sumando, sumando y hacen que esta tecnologÃ­a pues veas inmediatamente el beneficio.
+el retorno de inversiÃ³n.
+Mira cÃ³mo estÃ¡ ya transcribiendo.
+FÃ­jate esto interesantÃ­simo.
+El tÃ­tulo lo estÃ¡ tomando.
+del contexto de la transcripciÃ³n.
+Ve esto malestar gastrointestinal y ar.
+Exacto.
+como ves, ahÃ­ dice nota clÃ­nica generada y bueno, es importante mencionar que el objetivo de esta demostraciÃ³n, como pudieron ya seguramente darse cuenta, pues es no tanto, analizar un caso clÃ­nico en especÃ­fico y los detalles y si hay un tratamiento o el otro alternativa, sino no es ver cÃ³mo funciona.
+Y tambiÃ©n como pudieron darse cuenta, pues algunas cosas se interrogaron en desorden.
+Â¿Por quÃ©? Porque la idea es que ustedes puedan ver cÃ³mo, um lo acomoda y lo hace estructurado y preciso.
+No.
+Entonces ya tenemos aquÃ­ nuestra nota.
+En este caso es con el formato Sap y bueno, um, tÃº puedes coger diferentes formatos, por ejemplo, lo que gasto, pero vamos a sacaros con el SP para que lo veas.
+Y bueno, eh, eh, solo va a incluir obviamente lo que fue parte de la consulta.
+No, lo demÃ¡s lo va a excluir y nosotros siempre tenemos la posibilidad de agregarlo mÃ¡s adelante.
+lo vamos a ver.
+Entonces subjetivo, motivo de consulta, malestar gastrointestinal al dol en la garganta y boca al estÃ³mago, eh, como lo estaba refiriendo el paciente, no, el padecimiento actual refiere a haber tenido dificultad para dormir debido a la sensaciÃ³n de la co- de que la comida se le regresaba acompaÃ±ada de nÃ¡useas y ardor en la garganta.
+eh? Y y bueno, tambiÃ©n menciona haber tenido tres episodios de diarrea.
+FÃ­jate aquÃ­ la precisiÃ³n estÃ¡ diciendo 3 episodios de diarrea.
+No estÃ¡ muy, muy preciso.
+No exactamente.
+Indica que ha experimentado sÃ­ntomas similares en el pasado y se siente un poco cansado antes personales patolÃ³gicos.
+Um, OK, perfecto.
+Hipotiroidismo tratado con levotiroxina.
+y esto es importante.
+Alergia a la penicilina.
+Esto tambiÃ©n muy importante, Â¿no? Como decÃ­amos, hipotiroidismo tratado con levotiroxina desde hace 5 aÃ±os y migraÃ±a tratada con ibuprofeno durante 15 aÃ±os.
+y bueno, al final, si se acuerdan entre medio ya de la exploraciÃ³n fÃ­sica, mencionÃ³ que tenÃ­a colitis tambiÃ©n ya.
+lo metiÃ³ en los antecedentes personales patolÃ³gicos.
+No.
+Por quÃ©? Porque fue algo adicional que mencionÃ³ el paciente, no.
+Y aquÃ­ bueno, un parÃ©ntesis.
+Esto es una consulta que estamos simulando.
+pero no han probado los pediatras cuando estÃ¡ el niÃ±o llorando, el paciente pediÃ¡trico llorando, la abuelita, la mamÃ¡ y hermanito hablando ahÃ­ entre medio.
+y tambiÃ©n funciona.
+Por quÃ©? Porque les mostramos esta tecnologÃ­a.
+como la hemos depurado.
+y ojo, esta tecnologÃ­a estÃ¡ diseÃ±ada para espaÃ±ol para que entienda los tÃ©rminos.
+No estÃ¡ adaptada.
+No traduce.
+Eso es algo importante.
+Un diferenciador muy importante de la de de de Denia Health.
+No.
+Y bueno, continuando con esto no signos vitales, eh? TensiÃ³n arterial 117,82, frecuencia cardiaca 63 saturaciÃ³n de oxÃ­geno 98 % y recuer- frecuencia respiratoria de 14 respiraciones por minuto.
+Y bueno, um, garganta ligeramente roja e irritada, lengua blanca, abdomen distendido y dolorosa.
+La palpaciÃ³n en la boca del estÃ³mago, ruidos peristÃ¡lticos aumentados, miembros superiores e inferiores con fuerza conservada y reflejos normales.
+No se observan adenomegales, OK.
+el paciente anÃ¡lisis.
+El paciente presenta sÃ­ntomas compatibles con dispepsia y reflujo gastroesofÃ¡gico.
+AdemÃ¡s de signos de colitis, es necesario realizar pruebas para el Licobacter pylori y ajustar el tratamiento.
+Y bueno, aquÃ­ pasamos al plan.
+AquÃ­ estÃ¡, por ejemplo, la prueba.
+Mira, claro, el lictoracter pylori perfectamente escrito con mucha precisiÃ³n.
+Exactamente.
+y bueno, el tratamiento farmacolÃ³gico dexlansoprazol de 30 mg una vez al dÃ­a y topir antes de cada comida y continuar con el reopÃ¡n despuÃ©s de las comidas y antes de acostarse.
+y bueno, las recomendaciones no farmacolÃ³gicas evitar bebidas alcohÃ³licas, disminuir grasas y alimentos que producan gases durante cuatro semanas.
+No dijimos que cuando menos no seguimiento realizar realizar la prueba de Licacter Purid, que es lo que habÃ­amos comentado y decidido, no.
+y bueno, educaciÃ³n al paciente.
+Se hablÃ³ sobre la importancia de los cambios en la dieta y seguimiento de los sÃ­ntomas.
+Bien, finalmente tenemos un resumen clÃ­nico.
+Paciente presenta malestar gastrointestinal con ardor en la garganta y boca al estÃ³mago.
+AdemÃ¡s de diarrea, se sospecha dispepsia y reflujo gastroesofÃ¡gico, por lo que se inicia tratamiento con Dexdansoprazol y se recomienda seguimiento tras prueba de Licobacter Tilo.
+Bueno, entonces tÃº estÃ¡s viendo esto ahora.
+Esto es algo importante que solo lo tiene Denia Health.
+La verdad es que muchas pueden haber algunas soluciones que pues que te hacen una nota y estÃ¡ muy bien, no que se va que vayan saliendo y que habiendo, pues esas soluciones que le facilita la vida a los mÃ©dicos.
+Pero nosotros estamos enfocados.
+EstÃ¡ diseÃ±ado de mÃ©dicos paramÃ©dicos, paramÃ©dicos de espaÃ±ol, LatinoamÃ©rica, MÃ©xico, los tÃ©rminos de medicamentos.
+Nosotros hacemos capas de de fine tuning para que los medicamentos cada vez sean mÃ¡s precisos tengas que modificar menos.
+Evidentemente, siempre el mÃ©dico tiene que revisarla y al final la visto.
+Bueno, pero cuÃ¡nto tiempo te ahorra esto? Y fÃ­jate, AquÃ­ estÃ¡ esto.
+Esto es lo importante.
+EstÃ¡s cansado.
+Esto no lo tiene actualmente en LatinoamÃ©rica.
+Ninguna, ninguna, ningÃºn, ninguna asistente de la consulta clÃ­nica y saber en quÃ© momento me dijo que era alÃ©rgico a la penicilina.
+Ah, y aquÃ­ lo vas viendo y te lo va.
+Te lo va refiriendo.
+Puedes verlo completamente, es decir, lado derecho con trazabilidad total.
+En quÃ© momento lo menciona el paciente o tÃº mismo? No, es decir, en cada uno de los segmentos de la nota, tÃº puedes referir hacia la transcripciÃ³n, como puedes ver del lado derecho en dÃ³nde lo mencionÃ³ el paciente.
+Pues para tener mÃ¡s detalle por si quieres confirmar algÃºn dato por si quieres tener mÃ¡s detalle ahÃ­ lo puedes ver.
+Se queda registrado en esa transcripciÃ³n.
+Entonces imagÃ­nate lo que te facilita esto.
+para que puedas tÃº ir viendo en quÃ© parte de la consulta lo fue diciendo el paciente funciona muy bien y te ayuda a tener la tranquilidad de que dices Oye, yo escuchÃ© esto.
+Entonces hay total transparencia porque hay a veces que que que escÃºchala allÃ¡ y te hace los sumen y tÃº tienes que confiar que lo hizo bien aquÃ­ tÃº tienes la certeza que te puedes.
+Puedes, eh, meterte a ver en quÃ© parte lo dijo el el el paciente.
+Entonces, Â¿cuÃ¡nto tiempo te ahorras esto ahora otra cosa que tiene, eh Via Health que aquÃ­ tiene prediagnÃ³sticos que te ayudan.
+Vamos a correrlo.
+te genera te genera prediagnÃ³stico de la identidad artificial que te sugiere posibles diagnÃ³sticos diferenciales.
+sugerencia.
+Recuerda que la IA es nada mÃ¡s un asistente, como nos platica en otras ocasiones del mÃ©dico.
+Exacto.
+No sustituye jamÃ¡s, por supuesto, tu juicio clÃ­nico, tu experiencia, que es muy valiosa.
+Eso es insustituible.
+Obviamente todos los mÃ©dicos lo sabemos bien.
+Esto es lo que se conoce como pues tecnologÃ­a de apoyo a la toma de decisiones clÃ­nicas.
+Es una tecnologÃ­a que pues existe desde antes de la inteligencia artificial.
+Pero ahora, con la inteligencia artificial se ha potenciado de manera significativa y nos permite tener mucho mÃ¡s detalle como decÃ­amos Esto es un apoyo.
+No sustituye tu juicio clÃ­nico.
+Esto te va a ayudar a explorar otras posibilidades.
+Si tÃº crees que en ese momento lo necesitas, si no, pues puedes obviamente continuar.
+y ademÃ¡s te va a decir, eh, pues las diferentes posibilidades diagnÃ³sticas, como lo ves ahÃ­ te va a decir quÃ©, eh, quÃ© datos hay a favor y cuÃ¡les en contra y finalmente, pruebas adicionales que te ayuden a fortalecer ese diagnÃ³stico o descartarlo, por ejemplo.
+enfermedad por reflujo gastroesofÃ¡gico, que pues evidentemente es uno de los diagnÃ³sticos que ya estÃ¡bamos abordando, dice la pirosis, el ardor en la garganta, sensaciÃ³n de que la comida se regresa y la dificultad para dormir por sÃ­ntomas nocturnos altamente sugestivos de enfermedad por reflujo.
+gastroesofÃ¡gico.
+La exploraciÃ³n faringe irritada apoya el reflujo Ã¡cido, no a favor ardor en garganta epigastrio, sensaciÃ³n de regurgitaciÃ³n de alimentos, sÃ­ntomas nocturnos que interrumpen el sueÃ±o y faringe, ligeramente roja e irritada.
+elementos en contra presencia de diarrea, que no es tÃ­pica de reflujo gastroesofÃ¡gico.
+En este caso lo atribuimos, pues a esa ingesta excesiva de alimentos.
+pero claro, obviamente hay que valorarlo.
+y por lo que nos refiriÃ³ el paciente fue un episodio auto- autolimitado y bueno, en contra tambiÃ©n este la el dolor en epigastro y la distensiÃ³n sugieren patologÃ­a gÃ¡stricointestinal concomitante.
+Claro, ahÃ­ habrÃ­a que ir haciendo el diagnÃ³stico diferencial.
+TambiÃ©n lo puede dar el reflujo, pero nos llama la atenciÃ³n sobre eso.
+Pruebas diagnÃ³sticas, eh? por ejemplo, prueba terapÃ©utica conhibidor de humo de protones.
+Ya estamos sobre eso con el deslanzoprazol.
+eh, que ademÃ¡s escogimos uno que pues evidentemente se absorbe mucho mejor que que los que mÃ¡s ampliamente se usan como el omeprazol.
+En este caso, el Texlansoprazol es mucho mÃ¡s potente y bueno, eh, pruebas que tambiÃ©n las abordamos la endoscopÃ­a digestiva alta si persisten sÃ­ntomas o hay datos de alarma.
+Bien, ahora pasemos al siguiente diagnÃ³stico, eh, que estamos viendo aquÃ­ gastritis o duodenitis por antiinflamatorios no esteroideos.
+Claro.
+El paciente estÃ¡ tomando de manera periÃ³dica ibuprofeno por la migraÃ±a y bueno, 15 aÃ±os, pues son muchÃ­simos aÃ±os.
+Entonces dice a favor, uso crÃ³nico de ibuprofeno, dolor a la palpaciÃ³n, en epigastrio, nÃ¡useas y dispepsia y ardor.
+No en contra no se reporta melena ni hematemesis ni anemia y bueno, regurgitaciÃ³n.
+el ardor farÃ­ orientas mÃ¡s hacia enfermedad por reflujo gastroesofÃ¡gico conitantes pruebas, biometrÃ­a hemÃ¡tica, por supuesto, eh, prueba de sangre oculta en meses, no este o este o tambiÃ©n una inmunistoquÃ­mica, la endoscopÃ­a digestiva alta si persisten los sÃ­ntomas o aparecen datos de alarma, eh? y bueno, suspensiÃ³n de reducciÃ³n del antiinflamatorio no esterodeos si es posible.
+OK, y bueno, infecciÃ³n por elicobacter pylori con dispepsia funcional o gastritis asociadas tambiÃ©n ya lo hablamos.
+O sea, que tambiÃ©n adicionalmente, el Lycobacter pylori estÃ© causando esta dispepsia, um y bueno, a favor dolor en epigastro, dispepsia, sÃ­ntomas recurrentes similares en el pasado en contra no hay datos de Ãºlcera pÃ©ptica documentada, eh? La regurgitaciÃ³n nocturna es mÃ¡s tÃ­pica de reflujo y las pruebas son prueba de aliento con urea o antÃ­geno fecal palicobacter pylori endoscopÃ­a con biopsia.
+Si hay indicaciÃ³n.
+y bueno, pues ahÃ­ tienes todo este panorama de informaciÃ³n que es valiosÃ­sima tÃº como mÃ©dico, pues eres el que tiene que que exactamente que filtrar la informaciÃ³n y mira, te regresa la nota y aquÃ­ aquÃ­ y y sÃ­, nada mÃ¡s para terminar de los diagnÃ³sticos abajo vemos que nos hace algunas otras otras sugerencias y sobre todo, algunas, eh, que pues es importante que no se nos pasen como la Ãºlcera.
+pÃ©ptica, por ejemplo, no que nos dice Bueno, pues esto hay que tener cuidado porque pues estamos, eh, ya con una una potencial urgencia.
+SÃ­, sÃ­, esto es el caso, no? Y este y bueno, y tambiÃ©n obstrucciÃ³n intestinal parcial o ilofuncional que pues realmente no, no parece mucho, pero tambiÃ©n nos alerta y no en este caso, creo que realmente lo podemos descartar con facilidad, pero aquÃ­ te estamos mostrando cÃ³mo cÃ³mo lo lo despliega, eh, estas estos pues prediagnÃ³sticos que te pueden ayudar a complementar con un estudio que te pueden ayudar a tener otra perspectiva clÃ­nica, pero por supuesto, apoyando, um tu conocimiento, tu experiencia y nunca sustituyendo tu juicio clÃ­nico, pero pueden ser de gran utilidad, sobre todo que pues cada vez son mÃ¡s los pa padecimientos que tenemos que manejar los mÃ©dicos y cada vez mÃ¡s las pruebas que tenemos que manejar y bueno, pues tienes tu nota regresando a la nota.
+FÃ­jate, fÃ­jate aquÃ­.
+AquÃ­ hay diferentes especialidades que a veces se van agregando mÃ¡s, pero por ejemplo, pues de gastroenterologÃ­a es gastro.
+Â¿Quieres que se genere la la nota clÃ­nica mÃ¡s desde la perspectiva gastroencional.
+Lo haces y mira quÃ© fÃ¡cil es mÃ¡s dentro del enfoque.
+La perspectiva que tendrÃ­a un gastroenterÃ³logo.
+Entonces te vuelve a generar la nota es y la misma informaciÃ³n de la consulta, pero estructurada de una manera mÃ¡s orientada hacia gastroenterologÃ­a.
+no tanto el formato que fue el original que utilizamos, Â¿no? SÃ­, mira, aquÃ­ estÃ¡ todo muy estructurado.
+Tienes diferentes este igual el padecimiento actual, el motivo de consulta, eh, datos de alarma gastrointestinal.
+Pues no se mencionÃ³ ninguno.
+Entonces no, no se refieren antecedentes relevantes, no alergia a la penicilina, eh, estaba ahÃ­ la levotiroxina y tambiÃ©n puedes pÃ¡rrafo por pÃ¡rrafo.
+Pues tambiÃ©n o secciÃ³n por se.
+checar de dÃ³nde ha obtenido la informaciÃ³n de la transcripciÃ³n.
+Exactamente.
+Y aquÃ­ es sencillÃ­simo esto dices Oye, quiero editar la nota.
+Algo que quieras modificar.
+a lo mejor un medicamento.
+Puede ser que le tengas que modificar una letra puede pasar, por ejemplo, claro, pues una s por C, pero lo cambias.
+Pero cuÃ¡nto te tardas en hacer esto? Nada mÃ¡s.
+Es como el 80 % del trabajo lo estÃ¡ haciendo ella y tÃº ya nada mÃ¡s terminas y algo importante.
+O sea, ustedes vieron aquÃ­ cÃ³mo yo iba diciendo los signos.
+vitales y lo que iba a encontrar en la exploraciÃ³n fÃ­sica.
+Esto no forzosamente lo tienes que hacer cuando estÃ¡s explorando al paciente.
+O sea, puedes explorar al paciente y despuÃ©s ya al terminar, pues hacer menciÃ³n de todo esto de todos los que encontraste y esto se va a quedar registrado.
+Nosotros lo hicimos aquÃ­ por cuestiÃ³n de tiempo, obviamente para abreviar, pero lo puedes hacer de esta manera y bueno, pues asÃ­ copiar tu nota para imprimirla y llevarte a donde quieras.
+AquÃ­ le das clic en copiar nota.
+y te la llevas donde quieras.
+La puedes imprimir para para y eso eso es muy importante.
+Â¿Por quÃ©? Porque esto lo que tambiÃ©n estamos viendo aquÃ­ es que no vas a depender de ningÃºn sistema de expediente electrÃ³nico.
+O sea, si tÃº ya usas uno se va a adaptar perfectamente.
+Si no utilizas todavÃ­a ninguno, pues esto te va a ayudar a poder tener tambiÃ©n de forma electrÃ³nica tu informaciÃ³n si ya has decidido que no la quieres hacer.
+ya mÃ¡s a mano.
+Â¿Por quÃ©? Pues porque vas a tener esta nota de gran calidad sin tener que teclear.
+No estÃ¡ diseÃ±ado para hacer una tecnologÃ­a personal.
+La puedes tener en tu telÃ©fono.
+TÃº dices Oye, quiero hacer una consulta.
+la tienes y luego la copias, por ejemplo, la parte del plan, el tratamiento se lo copias.
+Se lo puedes mandar incluso por WhatsApp a tu paciente ahorrÃ¡ndote o lo pegas y lo oprimes y lo firmas.
+Eso es para tu claro, si te pide un documento tambiÃ©n el paciente, pues puedes tomar directamente de ahÃ­.
+Si ya utilizas inteligencia artificial para otras cosas, pues puedes realizar, tomar esta informaciÃ³n y procesarla con inteligencia artificial, pues para hacer, por ejemplo, este un informe para el paciente.
+En fin, toda esta informaciÃ³n la puedes copiar fÃ¡cilmente y como te decÃ­a, no dependes de ningÃºn expediente electrÃ³nico.
+Y si ya manejas uno, pues simplemente presionas el botÃ³n de copiar nota y esta informaciÃ³n.
+la pegas automÃ¡ticamente en tu expediente electrÃ³nico y listo.
+No necesitas, um, estar pensando en temas de compatibilidad en temas de de estar pues instalando nada y lo vas a tener en tu computadora.
+Lo tienes en tu telÃ©fono celular.
+Lo tienes en tu tablet, en tu laptop.
+Piensa en esto asÃ­ como si tienes un correo electrÃ³nico, lo puedes accesar desde el dispositivo que sea de tu preferencia.
+Esto tambiÃ©n de esta manera lo puedes tener.
+y no solo accesarlo, sino que tambiÃ©n utilizarlo.
+Por ejemplo, si vas a hacer una visita domiciliaria, por ejemplo, pues puedes colocar tu telÃ©fono ahÃ­, no tu telÃ©fono mÃ³vil y hacer la transcripciÃ³n.
+Entonces, um, realmente es una herramienta muy versÃ¡til, muy fÃ¡cil de usar, sin complicaciones y que no te requiere ni siquiera instalar nada.
+y y aquÃ­ a ver importantes los brillos.
+La funcional de los prediagnÃ³sticos es una funcional avanzada que la puedes tener o no.
+Y eso tÃº lo puedes decidir, pero enfÃ³cate un poquito en la nota.
+El contexto de la nota es la es la la consulta que tuviste.
+No hay para dÃ³nde hacerse.
+EstÃ¡ tomando como como verdad no ground truth lo que escuchÃ³ en la en la consulta y ojo con esto no se graba la consulta.
+la escucha, la transcribe y no la graba de esa manera.
+no tienes problema de que guardaste esa informaciÃ³n.
+Eso es una maravilla.
+Entonces pues fÃ­jate.
+vamos a recapitular un poco los beneficios.
+Pero tÃº ya te puedes dar cuenta.
+No puedes enfocar toda la atenciÃ³n a tu paciente.
+Te ahorra por lo menos 10 minutos por consulta.
+MultiplÃ­calo por el nÃºmero de consultas que das al dÃ­a.
+Mejora la experiencia del paciente porque estÃ¡s viÃ©ndolo en los ojos todo el tiempo.
+puedes llegar a recuperar por hasta dos horas diarias que las puedes usar para ver mÃ¡s pacientes o para lo que tÃº quieras para descansar, para estar con tu familia.
+Y es una tecnologÃ­a que el retorno de inversiÃ³n es inmediato.
+TÃº el primer dÃ­a entras a DNA Health, lo utilizas y ese mismo dÃ­a te estÃ¡s ahorrando una hora.
+Â¿Por quÃ©? Porque te vas a dar cuenta que es completamente fÃ¡cil de de visualizar como te beneficia, Â¿no? Exacto.
+Por ejemplo, aquÃ­ este la doctora Miriam nos pregunta para notas quirÃºrgicas, por supuesto, tambiÃ©n para notas quirÃºrgicas.
+Y bueno, este esta grÃ¡fica que te vamos a mostrar estÃ¡ muy, muy, muy interesante porque fÃ­jate, imagÃ­nate que das se cos cosuchas al dÃ­a y te ahorras 10 minutos al dÃ­a, Â¿no? Ah, pues te estÃ¡s ahorrando 60 minutos.
+Recuperas una hora diaria.
+Son 20 horas al mes.
+Es casi un dÃ­a completo que recuperas y dices tÃº: "Oye, Â¿sabes quÃ©? Bueno, yo puedo dar 20 consultas mÃ¡s porque liberÃ© ese tiempo sin desgastarte mÃ¡s.
+Ojo con esto, Â¿eh? Porque esto te ayuda a no desgastarte.
+Lo vamos a repetir nuevamente.
+En serio? Los doctores nos dicen una de las cosas que mÃ¡s me gustan aparte del del tema de del tiempo que me ahorra, que es fÃ¡cil de ver.
+Me encanta que no me desgasto tanto porque sÃ© que me estÃ¡ cuidando la espalda de la.
+Entonces imagÃ­nate que tu consulta es de 800 $ al mes, 5800 $ al mes por decir algo.
+TÃº le pones el nÃºmero que corresponde a tu consulta.
+Das 20 consultas mÃ¡s estarÃ­as ganando, por ejemplo, en este caso el cÃ¡lculo de 16.000 MXN.
+Es un ejemplo para que tÃº te des idea.
+Entonces esta tecnologÃ­a se paga sola.
+Eso es una de las grandes ventajas que tiene, Â¿no? Entonces no tienes que instalar nada.
+ImportantÃ­simo eso.
+Oye, que yo soy malo con la tecnologÃ­a.
+No importa.
+Te metes a app de health.com, metes tu usuario y pago como que te metes al correo electrÃ³nico y le picas iniciar consulta y no te preocupas de nada.
+no tienes que instalar nada.
+No tienes que usar hardware especial.
+Usa el micrÃ³fono de tu telÃ©fono de tu computadora y se integras completamente tu flujo mÃ©dico sin modificar lo que eso es importantÃ­simo.
+Nos pregunta mucho esto.
+Especialidades.
+Lo hemos probado con diversas especialidades.
+Sirve para cualquier especialidad.
+Entonces pues es muy versÃ¡til y despuÃ©s vamos sacando.
+cada vez mÃ¡s.
+SÃ­, de hecho, con los mÃ©dicos que estamos trabajando ahora y que los buenos que han formado parte de la comunidad de Mastermind Doctor.
+Pues si requieren una nota especÃ­fica, la la creamos y la vamos agregando.
+Eso es lo bueno de esto, no la seguridad importantÃ­sima.
+UsÃ¡bamos los mÃ¡s altos estÃ¡ndares de calidad.
+Estamos en Amazon web services que es el estÃ¡ndar.
+Tenemos encriptaciÃ³n en tu end.
+tenemos protecciÃ³n, todo el tema de la protecciÃ³n de datos que es importantÃ­simo cumpliendo con con esa normativilidad con la N y la infraestructura es muy segura.
+Entonces es muy importante que sepas que estÃ¡ diseÃ±ada para que sea extremadamente segura y tengas esa tra- esa seguridad y bueno, pues al final de cuentas es una es una oportunidad de usar esta tecnologÃ­a porque los mÃ©dicos que estÃ¡n esta es una tecnologÃ­a irreversible.
+en unos tres aÃ±os, todos los mÃ©dicos la van a acabar usando.
+No va a ser opcional.
+O sea, no es como que digas Oye, yo no quiero tener un residente que me haga una, una este una nota, no.
+Pues es que imagÃ­nate, claro que sÃ­.
+Entonces es una tecnologÃ­a irreversible y es una de las tecnol.
+que mÃ¡s rÃ¡pido se han adoptado.
+Entonces te la queremos mostrar.
+Pues para que te des cuenta de que vale la pena mucho utilizarla.
+y justo lo que queremos hacer ahora es brindarle a los mÃ©dicos que estÃ¡n ahora con nosotros en este live que forman parte de la comunidad.
+Lo vamos a poner aquÃ­.
+MÃ¡ndenos un WhatsApp y les vamos a brindar una un demo gratuito de 15 dÃ­as para que lo puedas probar.
+solo a los mÃ©dicos que nos mandan el mensaje lo van a poder hacer.
+PruÃ©belo.
+Y tambiÃ©n tenemos pues vamos a tener, um, precios preferenciales para los mÃ©dicos.
+Tenemos.
+Hay tres planes.
+Te los vamos a mostrar porque lo estÃ¡n preguntando.
+Te vamos a mostrar los tres planes.
+Empieza el plan Alfa, que cuesta 549 $ al mes en pago mensual y tienes 80 consultas al, al, al, al, al mes, 80 consultas al mes.
+Luego tenemos el plan Pro, que tiene 120 consultas al mes y el plan Max, que son consultas ilimitadas y tienes ya acceso a la inteligencia artificial de prediagnÃ³stico que lo puedes ocupar como tÃº quieras, pero la verdad EstÃ¡ impresionante porque por ese precio estÃ¡ funcionando muy bien.
+Entonces puedes tener una prueba.
+EscrÃ­benos ahÃ­ al WhatsApp.
+AhÃ­ lo estamos poniendo.
+Puedes tener una prueba gratuita.
+y de 15 dÃ­as porque el momento que tÃº la pruebas tÃº te enamoras de esta tecnologÃ­a.
+No, no hay ninguna duda.
+La verdad es que el mÃ©dico que la usa es el mÃ©dico que sabe que se va a quedar ahÃ­.
+Le vas a facilitar aquÃ­ el el nÃºmero y pueden escanear ese cÃ³digo.
+MÃ¡ndanos mensaje.
+Esto es para los mÃ©dicos que forman parte de nuestra comunidad.
+TÃº que no sigues en tÃº tÃº quÃ© has? A lo mejor hecho alguno de nuestros cursos, nuestras formaciones.
+Si hemos ido a tu hospital a dar una conferencia y nos conoces por ahÃ­.
+Pues estamos extendiendo esta invitaciÃ³n para que la puedan probar.
+Y si tienen alguna pregunta, pues vamos a contestar algunas de las que tenemos, por ejemplo, vamos a ver aquÃ­ vamos a poner las las las preguntas que tenemos.
+Mira, nos pregunta la doctora.
+Si hago estudios de ultrasonido, puedes dictar los parÃ¡metros para que encuentras para un formÃ¡tico.
+Por supuesto.
+Claro, tenemos formatos de que va- que que de urgencias no que se van, se van dictando signos vitales.
+Tenemos este diferentes escenarios que ya hemos probado, que ya lo estÃ¡n usando los mÃ©dicos para eso, no en urgencias tambiÃ©n empiezan a hablar.
+SÃ­, o sea, tÃº le puedes hablar como si le estuvas hablando a un asistente o el asistente que estÃ¡ hablando con un paciente que estÃ¡ documentando.
+No, exactamente.
+se pueden guardar fotos de estudios.
+El objetivo de esta app es que es una herramienta especÃ­fica para tus notas clÃ­nicas y que sea una capa de documentaciÃ³n.
+Es por quÃ© lo hicimos asÃ­? Porque es al grano.
+TÃº agarras, le pones iniciar consulta, escucha la consulta y en segundos tienes una nota su extremamente estructurada.
+Por ejemplo, cuando es una son clÃ­nicas hospitales ayuda a estandarizar el formato porque todas las notas salen en el mismo formato, no? Ah, para el uso de esta herramienta necesitado sol estÃ¡ el consentimiento de de Claro que sÃ­.
+Eso es importantÃ­simo.
+Digo, ya en el onboarding lo ves, pero tienes que pedirle al paciente.
+Lo puedes agregar a tu consentimiento que de todas formas lo tienes que recabar porque eso es asÃ­ tiene que ser, no por por la norma, pero ahÃ­ le puedes agradecirle Oye.
+le explicas al paciente.
+Los pacientes ya van a estar contentos de que estas tecnologÃ­as dicen Oye, voy a esta tecnologÃ­a.
+Va a escuchar la conversaciÃ³n.
+No queda grabada la nota, pero sÃ­ vamos a hacer una transcripciÃ³n.
+EstÃ¡s de acuerdo? SÃ­, y sÃ­, esta tecnologÃ­a que me va a permitir, pues hacer una nota sin perder la atenciÃ³n totalmente de usted sin tener que estar.
+teando a teclar y los pacientes.
+La realidad es que lo entienden muy bien y ademÃ¡s, pues estÃ¡n realmente abiertos a que se usen estas tecnologÃ­as porque saben que es algo que les puede beneficiar tambiÃ©n a ellos en la atenciÃ³n tambiÃ©n.
+Si alguno de ustedes ya lo quieren contratar anual, hay descuento.
+Hay descuento sobre los precios que vieron, pero mandas un WhatsApp.
+Pruebe la app, la duda que quiera.
+Cuando la pruebas, te enamoras y es esto es una tecnologÃ­a que le gusta tanto a los pacientes como a los mÃ©dicos, porque es impresionante, Â¿eh? realmente vas a notar la diferencia cuando la uses vas a, vas a ver cÃ³mo te va a facilitar muchÃ­simo tu consulta te va a ahorrar muchÃ­simo tiempo.
+Y tambiÃ©n algunos mÃ©dicos nos han comentado que algo que les gusta mucho mÃ¡s que el ahorro de tiempo es que sienten que liberan muchÃ­simo esa carga cognitiva que tienen, pues de del esfuerzo que a veces requiere hacer una nota o concentrarse para tener la informaciÃ³n y despuÃ©s preparar la nota.
+A lo mejor tambiÃ©n a veces solo.
+mÃ¡s los datos mÃ¡s importantes y despuÃ©s haces tu nota terminando las consultas al final del dÃ­a.
+Pues bueno, con Dia, eh, con este asistente de inteligencia artificial con Dia puedes, pues empezar a hacer tus notas, terminarlas y no esperar al final del dÃ­a, No.
+Entonces dicen que quieren los que quieran hacer la prueba.
+Por favor, mÃ¡ndanos un mensaje.
+AhÃ­ lo estamos dando.
+Es la Ãºnica manera en que podemos contactarlos porque ahÃ­ tenemos el chat.
+Estamos hablando con ustedes, pero mÃ¡ndanos un Whatsapp.
+WhatsApp y ahÃ­ hablamos con ustedes.
+Nos dicen quÃ© especialidad tienen su nombre y les activamos con un correo electrÃ³nico.
+Solo necesitamos eso, eh, eh, les activamos el el prueba la prueba.
+Pero para una clÃ­ni- nos pregunta para una clÃ­nica tiene que ser usado para acÃ¡ mÃ©dico.
+Bueno, para clÃ­nicas tenemos una soluciÃ³n que tenemos un panel que te indica pues los diferentes mÃ©dicos de la clÃ­nica.
+Â¿CuÃ¡ntas consultas tienen el tiempo ahorrado.
+Entonces tÃº puedes decir Oye, estÃ¡ impresionante.
+Toda la clÃ­nica este mes se ahorrÃ³.
+400 horas.
+ImagÃ­nate.
+Claro, es increÃ­ble eso.
+Pues cuÃ¡ntas consultas, eh? Vas a obtener en el panel de informaciÃ³n de cuÃ¡ntas consultas se dieron de quÃ© especialidades o Ã¡reas de la clÃ­nica o hospital son, lo cual pues es informaciÃ³n muy importante.
+Pues desde el punto de vista administrativo, tambiÃ©n para poder optimizar los recursos tambiÃ©n, eh, para poder apoyar mÃ¡s a los doctores y para poder tener una mejor planeaciÃ³n tambiÃ©n, Â¿no? Entonces esto esto es es muy Ãºtil.
+y esto, claro, serÃ­a en el caso de de una clÃ­nica, pero tambiÃ©n, por supuesto, ahÃ­ en el WhatsApp nos nos pueden pedir la informaciÃ³n.
+SÃ­, y y bueno, es importante mencionar que nuestra app estÃ¡ desarrollada en espaÃ±ol.
+Cumple con con con la normativa, que eso es importantÃ­simo y al cumplir con la normativa de MÃ©xico, pues es muy probable.
+Se puede usar en muchos en diferentes paÃ­ses.
+Por ejemplo, tenemos mÃ©dicos que lo ocupan en Colombia, en Bolivia, en diferentes partes, pero pues al final de cuentas, esta tecnologÃ­a va a llegar a todos los paÃ­ses, eh? nos preguntan esta interacciÃ³n.
+DÃ³nde se almacena? A ver la interacciÃ³n como tal no se almacena mÃ¡s que la transcripciÃ³n de la consulta, que es como si una persona hubiera escrito la consulta completa.
+y eso queda guardado el audio, la el biomÃ©trico de la voz no queda se borra terminando en nos volviendo a la clÃ­nica para una clÃ­nica.
+Si tienes una clÃ­nica, mandas un mensaje.
+Podemos hacer un demo para los mÃ©dicos de tu clÃ­nica.
+Puedes tener acceso al panel.
+y si hay que hacer un usuario por mÃ©dico porque tÃº vas a tener un histÃ³rico del del de los de las transcripciones de las consultas para que las tengas ordenadas, no? Doc- a ver el doctor Fernando Silva nos dice que quiere la prueba de 15 dÃ­as.
+MÃ¡ndenos un mensaje a ese WhatsApp simplemente le tiene que dar clic ahÃ­ y nos puede mandar un mensaje porque si nos dejan el mensaje ahÃ­ luego no tenemos cÃ³mo contactarlos porque se cierra el chat y no tenemos sus datos de contacto.
+Ok, la doctora Susana tambiÃ©n favor de enviar la prueba del demo.
+Claro que sÃ­.
+MÃ¡ndenos un WhatsApp.
+Es muy sencillo.
+Dele clic ahÃ­ en el en el enlace que estÃ¡ fijo y vamos recibiendo los mensajes para irlos dando de alta para que la prueben.
+Alguna otra pregunta que tengan.
+Pero esos colombianos.
+a ver, ahorita le hacemos un un cÃ¡lculo, pero mÃ¡s o menos son En dÃ³lares son como 30 a 29 $ aproximadamente.
+Entonces la verdad, velo en tÃ©rminos de lo que cuesta una consulta de las que tÃº das es tu trabajo, pero pues si con una consulta pagas esto y lo demÃ¡s ya es el tiempo que vas a recuperar un retorno de inversiÃ³n in- inmediato, Â¿no? a ver el doctor Mario Alberto Mendoza.
+Si se fijÃ³, lo hicimos en la en la computadora.
+Tenemos una tecnologÃ­a que se llama handoff que sin instalar nada se pasa a tu computadora automÃ¡ticamente.
+Entonces este es una gran ventaja.
+Es increÃ­ble.
+Necesitas internet? SÃ­, necesitas internet, pero si se corta.
+tiene mecanismos que despuÃ©s enviarÃ­a la informaciÃ³n y cuando se conecta funcionarÃ­a.
+Pero si ves internet es la idea es que estÃ¡ funcionando con internet.
+Se pueden almacenar estudios de imagen.
+No es el objetivo de esta app.
+Almacenar estudios de imagen no pretende ser un expediente clÃ­nico.
+Es una herramienta personal del mÃ©dico que es como tener su residente en la mano que le hace la nota clÃ­nica con alta precisiÃ³n en segundos.
+La idea es que nos asista como mÃ©dicos en la documentaciÃ³n clÃ­nica y realmente, pues aprovecho para decirles los mÃ©dicos pasan.
+mÃ¡s o menos el 40% de nuestro tiempo clÃ­nico haciendo documentaciÃ³n.
+Esto realmente, pues es una labor que es importante documentar, pero no da mucho valor agregado a nuestro paciente en la atenciÃ³n, ni tampoco a nosotros como mÃ©dicos.
+Sin embargo, la tenemos que hacer.
+por eso estas tecnologÃ­as, en este caso, Dia Medical AI Assistant te te ayuda muchÃ­simo, pues a reducir estos tiempos administrativos para que puedas tener ese tiempo para lo que realmente es mucho mÃ¡s importante.
+de que es la atenciÃ³n al paciente aumentar el nÃºmero de consultas si asÃ­ lo deseas o tener ese tiempo adicional para ti, ya sea, pues para formarte, para estar con la familia, para practicar un deporte, un pasatiempo, etcÃ©tera.
+O sea, parece magia esto porque lo pones en una consulta.
+Escucha y te entrega una nota Sap que a veces le escribe mejor que tÃº que cuando estÃ¡s cansado.
+Es la realidad.
+Claro, este la la doctora Miriam GuillÃ©n mÃ¡ndenos un mensaje de WhatsApp para checarlo para su clÃ­nica de seis mÃ©dicos.
+Con gusto lo puedo checar para que la prueben.
+AvÃ­seme.
+No, el costo es en pesos.
+549 pesos.
+Lo vamos a poner.
+Vamos a ver de nuevo los pesos mexicanos.
+No, ahÃ­ estÃ¡.
+pero masiva.
+Esto se factura tambiÃ©n.
+AcuÃ©rdate que es deducible.
+Es una inversiÃ³n.
+Es de las pocas cosas que tÃº vas a invertir inmediatamente vas a ver el retorno de inversiÃ³n porque cuando acabe la semana y digas "Oye, tengo Pues cinco horas que me sobraron que ganÃ©.
+Pues lo vas a ver inmediatamente.
+Y bueno, entonces estamos aquÃ­ viendo los planes y y y bueno, como puedes ver, tenemos estas tres opciones para que las revises ahÃ­ y y veas cuÃ¡l se adapta mÃ¡s a las necesidades que tÃº tienes actualmente.
+En cuanto a consulta estÃ¡ en pesos mexicanos.
+549 pesos.
+Nos diste un doctor de broma.
+Es que si esto lo lo divido entre 30 dÃ­as me sale menos de lo que me gasto en Starbucks.
+Son 18 $ al dÃ­a menos de lo que te ganas gastas diario en un cafÃ© de Starbucks.
+EstÃ¡s teniendo una tecnologÃ­a que cambia tu vida.
+18 MXN diarios es el plan Alfa con 80 consultas.
+A ver.
+Veamos quÃ© mÃ¡s.
+el costo estÃ¡ en pesos, como le decÃ­amos.
+AsÃ­ es.
+Pueden probarlo.
+PruÃ©belo.
+Pruebe la app.
+Aprovecha de que pueden tener quince dÃ­as de prueba.
+La verdad, van a darse cuenta que es una maravilla la tecnologÃ­a y como le decÃ­amos, esto no va a ser.
+Esto no es opcional.
+O sea, no hay mÃ©dico que diga Oye, por ejemplo, en serio lo vemos como la calculadora.
+TÃº puedes hacer algunas, algunas operaciones a mano, pero para hacer cÃ¡lculos ya mÃ¡s fuertes, pues es una calculadora.
+Nadie no usa una calculadora.
+Esto va a ser la norma.
+Ven, vean lo que estÃ¡ pasando en Estados Unidos, Â¿no? SÃ­.
+Funciona de maravilla.
+y ojo, es una app que tra- trabaja en espaÃ±ol.
+Eso es muy importante porque de repente algunas traducen y luego le ponen unos tÃ©rminos que no son adecuados.
+Nosotros cuidamos mucho los medicamentos que sean los, los, los, por ejemplo, el nombre comercial mexicano para facilitarte la vida.
+Evidentemente vas a tener que evitar algunas cosas, pero la idea es que pues el 80 % del trabajo lo haga la inteligencia artificial y el otro 20 % lo hagas tÃº rÃ¡pido.
+Eso te quita.
+Te ahorra muchÃ­simo tiempo, Â¿no? En costo para PerÃº, eh? Bueno, pues es cuestiÃ³n de tra- de, de, de, de, de convertir los 30 $ aproximadamente.
+No vamos a ver en soles.
+quieres son como 106 soles al mes.
+Ah, pues cues conjuntas por mes, Doctora GuillÃ©n.
+Pues excelente el plan ilimitado.
+AhÃ­ no se preocupa si da 400 o se pasa 450-600 ni, ni, ni, ni no hay ningÃºn problema.
+No recuerda que estÃ¡ diseÃ±ado para que sea interoperable con cualquier plataforma que utilices tÃº, sin importar si usas o no expediente clÃ­nico.
+AsÃ­ estÃ¡ diseÃ±ada.
+Entiendes lo que esto es una como un asistente personal que te lo vuelvas a decir.
+Tienes tu residente que te hace la nota y tÃº la nota la llevas a donde quieras.
+No importa si tienes expediente clÃ­nico o no, tÃº nada mÃ¡s tienes que utilizarla, corregirla la la la terminas y ya.
+Consultas ilimitadas.
+La verdad es que imagÃ­nese cuÃ¡nto tiempo va si tiene cualquier consultas.
+ImagÃ­nese que son cua- casi 4000 minutos que podrÃ¡ recuperar teÃ³ricamente ponga usted que sean 2000 minu-.
+O sea, es una locura lo que le va a ayudar a bajar de el tiempo, Â¿no? en el Ã¡rea pediÃ¡trica neonatal tienen tiene diagnÃ³sticos.
+No depende de todas las especialidades.
+Funciona para cualquier especialidad.
+Se contrata el- el plan ilimitado y ahÃ­ tienen el el mÃ³dulo de prediagnÃ³stico.
+Exacto.
+Y bueno, por ejemplo, a ver, hm.
+SÃ­, esa transcripciÃ³n se guarda en el sistema y se puede consultar despuÃ©s.
+Esa le total transparencia, sobre todo que estÃ¡ referenciada.
+Los bloques de la transcripciÃ³n donde tomÃ³ la nota estÃ¡n referenciados para que los pueda consultar.
+Exacto.
+Como dice, como nos dice aquÃ­ la doctora, eh, terminarÃ© mi atenciÃ³n al paciente en la parte que la nota requerida totalmente.
+Esa es la idea precisamente tal cual exactamente, doctora.
+Importante es la precisiÃ³n que tiene, eh? Tiene esta trazabilidad que puedes ver con toda transparencia de dÃ³nde estÃ¡ tomando la informaciÃ³n para que tengas esa confianza, porque eso es importante.
+hay algunas soluciones que te avientan la nota y estÃ¡ bien.
+Pero si te queda una duda cÃ³mo sabes que lo dijo el paciente o que no lo no lo estÃ¡s.
+Pues lo estÃ¡ inventando.
+Claro.
+AquÃ­ tienes tu completa trazabilidad.
+es solo para las notas.
+SÃ­, estÃ¡ diseÃ±ada para las notas, pero tenemos la funcionalidad de los las sugerencias de diagnÃ³stico, el apoyo a la toma de decisiones clÃ­nicas, no? SÃ­, cualquier tipo de nota.
+pero es para notas clÃ­nicas.
+es su especialidad.
+Vamos a desar-.
+Ya tenemos desarrollado, pero eso es para hospitales notas postoperatorias que esa es nuestra tecnologÃ­a, pero la entrenamos para que haga eso.
+Pero esta tecnologÃ­a, como vieron, lo hicimos en el en el en el centro de desarrollo de ABC que la verdad es un centro de desarrollo impresionante.
+Probamos la tecnologÃ­a en este entorno tan complejo como una sala de operaciones.
+FuncionÃ³ impresionante con ocho mÃ©dicos hablando al abestos para una consulta, aunque haya niÃ±os gritando y la abuelita gritando funciona de maravilla.
+MÃ¡ndanos un mensaje y pruÃ©bela por 15 dÃ­as.
+Con eso no te va a quedar duda de que te va a servir muchÃ­simo.
+y sobre todo que vas a quedar muy contento de que vas a ca-.
+Vas a bajar tu carga mental, no el desgaste mental.
+El burnout es uno de los beneficios inmediatos.
+El primer dÃ­a te vas a dar cuenta y dices Oye, estoy un poco mÃ¡s fresco.
+Por quÃ©? Pues porque la nota estÃ¡ ayudando a tomar las notas y claro, va a ir en una transiciÃ³n.
+No dices Oye, yo sigo con mi cuaderno anotando.
+EstÃ¡ perfecto.
+pero vas a ver que le vas a agarrar confianza en en pocos dÃ­as.
+a decir quÃ© maravilla y a lo mejor nada mÃ¡s anotas algunas cosas ahÃ­.
+Pues que te guste a ti por por recordar.
+Pero sabes que si se te pasara algo porque el paciente va muy rÃ¡pido o estÃ¡s pensando en otra cosa queda completamente ahÃ­ todo documentado, Â¿no? SÃ­, a veces lo que nos pasa es como una nota.
+bien que el paciente nos dice un sÃ­ntoma que es muy relevante, pero estÃ¡ hablando constantemente y rÃ¡pido.
+y a lo mejor nos dice algunos sÃ­ntomas adicionales que podemos perder porque nos concentramos en ese punto y tomamos nota.
+Esta es una de las ventajas tambiÃ©n.
+Pues excelente.
+Pues querÃ­amos mostrarles esta tecnologÃ­a que desarrollamos nosotros en MÃ©xico tiene aÃ±os de desarrollo.
+Los que nos conocen saben que llevamos en artificial especializados mÃ¡s de tres aÃ±os y pero esta tecnologÃ­a la hicimos porque es una de las que impactan de manera positiva a los mÃ©dicos mÃ¡s fÃ¡cil.
+Retorno de inversiÃ³n mÃ¡s rÃ¡pido y no tienes que saber nada de tecnologÃ­a.
+Tenemos mÃ©dicos que tienes 80, 75, 82 aÃ±os que siguen dando algunas consultas, no al ritmo que le hacÃ­an y estÃ¡n felices porque nada mÃ¡s pican un botÃ³n que dice iniciar consulta, terminar consulta y le sale una nota S.
+Pues eso es impresionante, no? claro, muy valioso.
+es pago mensual.
+SÃ­, de 549 MXN, que equivalen aproximadamente a a 30 $.
+AsÃ­ es.
+nos visitan de de el doctor Mario de Argentina.
+Pues saludos tambiÃ©n para allÃ¡.
+Saludos.
+Argentina, Colombia, PerÃº, todos donde nos estÃ©n escuchando en diferentes partes de MÃ©xico tambiÃ©n.
+Pues les mandamos un saludo.
+Pues buenÃ­simo.
+Los invitamos entonces ahÃ­ tienen el WhatsApp.
+Dele clic.
+Lo pueden escanear, agarran su telÃ©fono mÃ³vil, lo escanean y pueden irse a la a a un mensaje de WhatsApp.
+MÃ¡ndenos el mensaje y nos vamos el dÃ­a de maÃ±ana los estaremos este asignando sus cuentas.
+Lo que necesitamos es que nos den su nombre completo, su especialidad y su correo electrÃ³nico.
+Y con eso podemos darlos de alta en el sistema para que la prueben.
+Exactamente.
+Ah, esto es buenÃ­simo.
+Lo que dice la doctora Susana.
+Esto es una tecnologÃ­a que te permite terminar la nota antes de que el paciente cruce tu puerta.
+Exacto.
+AsÃ­ impresionante.
+y recuerda, no importa cÃ³mo manejes tus estudias clÃ­nicas bajo la norma con cualquier expediente clÃ­nico, copias, pegas y te olvidas en vez de estar tecleando en vez de estar escribiendo computadora, no.
+La prueba de 15 dÃ­as es sin costo.
+Entonces les pedimos que nos manden el mensaje para que les podamos habilitar esta prueba gratuita de 15 dÃ­as y que no te lo estemos contando que tÃº con tu paciente despuÃ©s de haberle dicho que vas a usar esta tecnologÃ­a que te te garantizo que va a estar contento que uses estas tecnologÃ­as.
+Prueba de 15 dÃ­as gratuita.
+PruÃ©bala.
+Vas a poder tener ese orden muy bueno, esa estandarizaciÃ³n y quitarte 10 minutos por nota clÃ­nica y ese desgaste que baja, Â¿no? Pues bueno, pues es- es- nos ha dado muchÃ­simo gusto por volver compartir con ustedes esta app que desarrollamos nosotros.
+Esta tecnologÃ­a que desarrollamos, um? MÃ¡ndanos un mensaje para que la pruebes y la conozcas.
+No.
+SÃ­, no se le entendÃ­.
+30 $ al mes por la mÃ¡s simple.
+SÃ­, bueno, depende del tipo de cambio.
+29, 30 $ por ahÃ­.
+SÃ­, este live lo vamos a se sube a nuestro canal de YouTube y lo van a poder ver nuevamente.
+pero para los que acaban de de de llegar pues mÃ¡ndenos un mensaje para probar esta app.
+El doctor Pedro Pedro Luis GÃ³mez, por favor, mÃ©dico familiar que sirve muchÃ­simo la versatilidad que tiene la app.
+MÃ¡ndenos un WhatsApp dÃ¡ndole clic aquÃ­ vamos.
+EstÃ¡ fijado.
+Lo vamos a volver a poner acÃ¡.
+Los mÃ©dicos familiares ven una cantidad enorme de padecimientos.
+Entonces realmente, pues es una herramienta valiosÃ­sima para el mÃ©dico familiar.
+Por quÃ©? Porque son tan distintas las consultas que maneja un mÃ©dico familiar tanta la informaciÃ³n que tiene que manejar que apoyÃ¡ndose para hacer las notas le va a ayudar muchÃ­simo.
+Y tambiÃ©n, por supuesto, estos prediagnÃ³sticos tambiÃ©n son muy, muy valiosos para poder complementar con alguna prueba o con informaciÃ³n adicional a travÃ©s del paciente preguntarle de tantos padecimientos que puede llegar a ver un mÃ©dico familiar, no.
+Y esta tecnologÃ­a.
+TÃº tienes como como mÃ©dico.
+Tienes el acceso de inmediato por una cantidad que digo, es menos de un cafÃ© diario de ni de Starbucks son es el doble de caro.
+18 $ no es por un diario.
+Tienes esta tecnologÃ­a.
+Es una locura que se paga sola, pero pruÃ©bala ve cÃ³mo funciona.
+y si tienes una clÃ­nica a un hospital, pues podemos hacer algo institucional y tenemos una capa clÃ­nica que ademÃ¡s podemos tener estadÃ­sticas especiales para hospitales que les estÃ¡ funcionando de maravilla porque te da una visibilidad increÃ­ble.
+y si tienes tÃº los mÃ©dicos que trabajan contigo, pues estÃ¡n muy contentos que les brindas herramientas.
+Entonces tambiÃ©n los puedes mandar un mensaje y lo podemos ver con mucho gusto.
+Â¿eh? AsÃ­ es.
+No hay.
+No, no hemos desarrollado la app en algÃºn momento.
+Puede ser que tengamos, pero es que la en la simpleza estÃ¡ en la en la funcionalidad que que mantiene a todos contentos.
+EscrÃ­bes en un buscador app.d.com te metes y no tienes que instalar nada.
+Entonces no te tienes que pelear con una instalaciÃ³n ni nada.
+Nada mÃ¡s le dan.
+acceso a tu micrÃ³fono en tu telÃ©fono o en tu en tu en tu computadora.
+Ve capitulando.
+Si tÃº empiezas tu tu tu consulta aquÃ­ la terminas.
+Dejas tu telÃ©fono, te metes ahÃ­ mismo en tu computadora y la tienes en ese momento, eh? Copyegas y le haces la receta o le mandas por WhatsApp el plan terapÃ©utico en segundos.
+asÃ­ de sencillo.
+Funciona de maravilla.
+Muy bien.
+Pues bueno, estuvimos muchos mÃ©dicos conectados.
+Nos da muchÃ­simo gusto.
+Esta tecnologÃ­a vale mucho la pena.
+y como te decÃ­amos, para la comunidad de Mastermind Doctor que nos nos han seguido durante estos aÃ±os, pues tenemos esta prueba gratuita de 15 dÃ­as para que pruebes todo.
+Y bueno, pues quedamos en contacto.
+SÃ­guenos aquÃ­ visitando nuestros canales de YouTube.
+Vamos a estar dando una, unas conferencias muy interesantes.
+SÃ­, pronto, pronto, eh con sociedades mÃ©dicas que nos han invitado a sus congresos anuales.
+Vamos a estar por por Puerto Vallarta.
+Vamos a estar por CancÃºn.
+En fin, muchas cosas mÃ¡s que vienen ya despuÃ©s les les contaremos.
+Â¿Y por quÃ© desarrollar esta tecnologÃ­a tan puntual tan especÃ­fica? Porque las encuestas muestran los dÃ©dicos, los mÃ©dicos muestran que de las cosas que mÃ¡s les choca como de aquÃ­ si es chocar en MÃ©xico les carga, no les gusta.
+Es que es desgastante la documentaciÃ³n, la parte administrativa y por eso hicimos estÃ¡ porque esto elimina completamente esa carga administrativa.
+Bueno, pues mÃ¡ndanos un mensaje de WhatsApp maÃ±ana maÃ±ana estaremos contestÃ¡ndoles.
+Le estaremos dando acceso.
+Tenemos muchÃ­simas solicitudes, pero pues con mucho gusto le vamos a ir dando acceso.
+y pruÃ©bela.
+pruÃ©bela.
+El sistema en 15 dÃ­as ya dice Oye, ya, ya se termina tu tu hora gratuita.
+Ya te invitamos a que te suscribas.
+Por eso es que aprovecho es 15 dÃ­as.
+Haz las consultas que quieras.
+PruÃ©bala solito.
+Te vas a dar cuenta el potencial de esto y tiene diferenciadores muy importantes que como te decimos, la transcripciÃ³n la tiene referenciada.
+Oye, que me dijo que es alÃ©rgico alÃ©rgico a la penicilina.
+Ah, sÃ­, es cierto.
+AquÃ­ estÃ¡.
+Oh, excelente.
+Ah.
+que tenÃ­a antecedentes patolÃ³gicos familiares de no sÃ© de de un cÃ¡ncer.
+Ah, sÃ­ lo dijo que su mamÃ¡ la operaron.
+Bum, todo eso.
+Entonces tÃº te tÃº tÃº le permites que te apoye muchÃ­simo, que te cuide las espaldas.
+Bueno, estamos aquÃ­, eh, es un gusto.
+Buenas noches y cualquier cosa ahÃ­ tienen fijo.
+EstÃ¡ en el chat, el WhatsApp.
+AhÃ­ escanea el cÃ³digo y mÃ¡ndanos un WhatsApp.
+AhÃ­ estÃ¡ el telÃ©fono escrito 5548120702 de la ciudad de MÃ©xico mÃ¡s 52 para los doctores que nos buscan diferentes partes del mundo.
+y bueno, pues buenas noches.
+Que estÃ©n muy bien.
+Gracias.

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment & secrets
+.env
+.env.*
+
+# Portable dev stack (downloaded binaries + data)
+.devstack/
+
+# Raw source data (large)
+asrOutput.json
+
+# OS / editor
+Thumbs.db
+.DS_Store

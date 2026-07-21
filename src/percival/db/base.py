@@ -29,12 +29,16 @@ class IdMixin:
 
 
 class TimestampMixin:
+    # clock_timestamp(), not now()/CURRENT_TIMESTAMP: the latter return the
+    # *transaction* start time in Postgres, so multiple rows inserted in one
+    # transaction get identical timestamps -- breaks created_at-based
+    # ordering. clock_timestamp() re-evaluates wall-clock time per row.
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), nullable=False
+        DateTime(timezone=True), server_default=func.clock_timestamp(), nullable=False
     )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        server_default=func.now(),
+        server_default=func.clock_timestamp(),
         onupdate=lambda: datetime.now(UTC),
         nullable=False,
     )
@@ -46,3 +50,13 @@ class TenantScopedMixin:
     specs/api-platform: Multi-tenant isolation."""
 
     tenant_id: Mapped[str] = mapped_column(String(26), index=True, nullable=False)
+
+
+class TenantScopedModel(IdMixin, TenantScopedMixin):
+    """Combined mixin for tenant-owned models. Exists mainly so
+    TenantScopedRepository can bind its TypeVar to a concrete class rather
+    than a structural Protocol -- mypy's SQLAlchemy plugin doesn't reliably
+    resolve Mapped-typed attributes contributed by *separate* mixins against
+    a Protocol, but does resolve them fine against a real (even if
+    table-less) base class. Use as `class Foo(Base, TenantScopedModel,
+    TimestampMixin): ...`."""

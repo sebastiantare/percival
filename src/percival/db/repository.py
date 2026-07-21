@@ -16,20 +16,14 @@ raise NotFoundError (404), never reveal that the row exists for another
 tenant. See specs/api-platform: Foreign resource invisible.
 """
 
-from typing import Protocol
-
+from sqlalchemy import ColumnExpressionArgument, UnaryExpression, select, text
 from sqlalchemy import delete as sa_delete
-from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import Mapped
+
+from percival.db.base import TenantScopedModel
 
 
-class _TenantScopedEntity(Protocol):
-    id: Mapped[str]
-    tenant_id: Mapped[str]
-
-
-class TenantScopedRepository[ModelT: _TenantScopedEntity]:
+class TenantScopedRepository[ModelT: TenantScopedModel]:
     def __init__(self, session: AsyncSession, tenant_id: str, model: type[ModelT]) -> None:
         self._session = session
         self._tenant_id = tenant_id
@@ -56,8 +50,17 @@ class TenantScopedRepository[ModelT: _TenantScopedEntity]:
         result = await self._session.execute(stmt)
         return result.scalar_one_or_none()
 
-    async def list(self) -> list[ModelT]:
+    async def list(
+        self,
+        *,
+        order_by: ColumnExpressionArgument[object] | UnaryExpression[object] | None = None,
+        limit: int | None = None,
+    ) -> list[ModelT]:
         stmt = select(self._model).where(self._model.tenant_id == self._tenant_id)
+        if order_by is not None:
+            stmt = stmt.order_by(order_by)
+        if limit is not None:
+            stmt = stmt.limit(limit)
         result = await self._session.execute(stmt)
         return list(result.scalars().all())
 

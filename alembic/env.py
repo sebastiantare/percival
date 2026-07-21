@@ -3,6 +3,7 @@ from logging.config import fileConfig
 
 from alembic import context
 
+from percival.compliance import models as compliance_models  # noqa: F401
 from percival.config import get_settings
 from percival.db.base import Base
 from percival.db.session import get_engine

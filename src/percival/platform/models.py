@@ -5,7 +5,7 @@ from datetime import datetime
 from sqlalchemy import ARRAY, Boolean, DateTime, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column
 
-from percival.db.base import Base, IdMixin, TenantScopedMixin, TimestampMixin
+from percival.db.base import Base, IdMixin, TenantScopedModel, TimestampMixin
 
 
 class Tenant(Base, IdMixin, TimestampMixin):
@@ -17,7 +17,7 @@ class Tenant(Base, IdMixin, TimestampMixin):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
 
 
-class ApiKey(Base, IdMixin, TimestampMixin, TenantScopedMixin):
+class ApiKey(Base, TenantScopedModel, TimestampMixin):
     """A tenant's API credential. The raw key is shown to the caller exactly
     once at creation time; only its hash is ever persisted (see
     percival.platform.auth.hash_key -- SHA-256 over a high-entropy secret is

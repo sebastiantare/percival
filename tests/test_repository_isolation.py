@@ -20,12 +20,12 @@ from sqlalchemy import String, text
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import Mapped, mapped_column
 
-from percival.db.base import Base, IdMixin, TenantScopedMixin, TimestampMixin
+from percival.db.base import Base, TenantScopedModel, TimestampMixin
 from percival.db.repository import TenantScopedRepository
 from percival.db.session import get_engine
 
 
-class _DemoResource(Base, IdMixin, TimestampMixin, TenantScopedMixin):
+class _DemoResource(Base, TenantScopedModel, TimestampMixin):
     """Test-only stand-in for a real tenant-owned business resource. Not
     imported by alembic/env.py -- never appears in real migrations."""
 

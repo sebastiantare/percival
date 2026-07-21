@@ -7,6 +7,7 @@ from percival.compliance import models as compliance_models  # noqa: F401
 from percival.config import get_settings
 from percival.db.base import Base
 from percival.db.session import get_engine
+from percival.ingestion import models as ingestion_models  # noqa: F401
 from percival.platform import models as platform_models  # noqa: F401
 from percival.platform import webhook_models  # noqa: F401
 

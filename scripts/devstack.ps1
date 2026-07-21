@@ -98,12 +98,15 @@ function Start-Pg {
     }
     if (-not $ready) { throw "[postgres] did not become ready on port $PgPort" }
 
+    # NOT superuser: superusers (and, without FORCE ROW LEVEL SECURITY, table
+    # owners) bypass Postgres row-level security entirely. The app role must
+    # be an ordinary role for RLS policies (task 1.5) to mean anything.
     [string]$roleExists = & "$bin\psql.exe" -h 127.0.0.1 -p $PgPort -U $PgSuperuser -d postgres -tAc `
         "SELECT 1 FROM pg_roles WHERE rolname='$PgAppUser'"
     if ($roleExists.Trim() -ne "1") {
         Write-Host "[postgres] creating role '$PgAppUser'..."
         & "$bin\psql.exe" -h 127.0.0.1 -p $PgPort -U $PgSuperuser -d postgres -c `
-            "CREATE ROLE $PgAppUser LOGIN PASSWORD '$PgAppPass' SUPERUSER" *> $null
+            "CREATE ROLE $PgAppUser LOGIN PASSWORD '$PgAppPass' NOSUPERUSER" *> $null
     }
     [string]$dbExists = & "$bin\psql.exe" -h 127.0.0.1 -p $PgPort -U $PgSuperuser -d postgres -tAc `
         "SELECT 1 FROM pg_database WHERE datname='$PgAppDb'"
@@ -111,6 +114,8 @@ function Start-Pg {
         Write-Host "[postgres] creating database '$PgAppDb'..."
         & "$bin\createdb.exe" -h 127.0.0.1 -p $PgPort -U $PgSuperuser -O $PgAppUser $PgAppDb *> $null
     }
+    & "$bin\psql.exe" -h 127.0.0.1 -p $PgPort -U $PgSuperuser -d $PgAppDb -c `
+        "GRANT ALL ON SCHEMA public TO $PgAppUser" *> $null
     Write-Host "[postgres] ready - postgresql+asyncpg://${PgAppUser}:${PgAppPass}@127.0.0.1:${PgPort}/${PgAppDb}"
 }
 

@@ -1,0 +1,79 @@
+"""Tenant-scoped repository base -- specs/api-platform: Multi-tenant isolation.
+
+Every query for a tenant-owned resource must go through a repository built
+by `TenantScopedRepository.create()`, which sets the Postgres RLS GUC
+(percival.tenant_id) for the session's transaction *before* returning. This
+gives two independent layers of enforcement:
+
+  1. Application-level: every query below also filters by tenant_id explicitly.
+  2. Database-level (defense-in-depth): Postgres row-level security policies
+     (see alembic/versions/03adca186ce3_*) deny any row whose tenant_id
+     doesn't match the GUC, even if application-level filtering is ever
+     missed or bypassed via raw SQL.
+
+Foreign resources resolve as None, not a permission error -- callers should
+raise NotFoundError (404), never reveal that the row exists for another
+tenant. See specs/api-platform: Foreign resource invisible.
+"""
+
+from typing import Protocol
+
+from sqlalchemy import delete as sa_delete
+from sqlalchemy import select, text
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import Mapped
+
+
+class _TenantScopedEntity(Protocol):
+    id: Mapped[str]
+    tenant_id: Mapped[str]
+
+
+class TenantScopedRepository[ModelT: _TenantScopedEntity]:
+    def __init__(self, session: AsyncSession, tenant_id: str, model: type[ModelT]) -> None:
+        self._session = session
+        self._tenant_id = tenant_id
+        self._model = model
+
+    @classmethod
+    async def create(
+        cls, session: AsyncSession, tenant_id: str, model: type[ModelT]
+    ) -> "TenantScopedRepository[ModelT]":
+        # set_config(..., is_local=true) is SET LOCAL's parameterizable form
+        # -- plain `SET LOCAL x = :param` is rejected by Postgres (SET
+        # doesn't accept bind parameters). Scoped to the current transaction
+        # only; never leaks to another request that reuses this connection
+        # from the pool.
+        await session.execute(
+            text("SELECT set_config('percival.tenant_id', :tid, true)"), {"tid": tenant_id}
+        )
+        return cls(session, tenant_id, model)
+
+    async def get(self, entity_id: str) -> ModelT | None:
+        stmt = select(self._model).where(
+            self._model.id == entity_id, self._model.tenant_id == self._tenant_id
+        )
+        result = await self._session.execute(stmt)
+        return result.scalar_one_or_none()
+
+    async def list(self) -> list[ModelT]:
+        stmt = select(self._model).where(self._model.tenant_id == self._tenant_id)
+        result = await self._session.execute(stmt)
+        return list(result.scalars().all())
+
+    def add(self, entity: ModelT) -> None:
+        if entity.tenant_id != self._tenant_id:
+            raise ValueError(
+                f"Refusing to add entity with tenant_id={entity.tenant_id!r} via a "
+                f"repository scoped to tenant_id={self._tenant_id!r}."
+            )
+        self._session.add(entity)
+
+    async def delete(self, entity_id: str) -> bool:
+        stmt = (
+            sa_delete(self._model)
+            .where(self._model.id == entity_id, self._model.tenant_id == self._tenant_id)
+            .returning(self._model.id)
+        )
+        result = await self._session.execute(stmt)
+        return result.scalar_one_or_none() is not None

@@ -23,7 +23,17 @@ class ApiKey(Base, IdMixin, TimestampMixin, TenantScopedMixin):
     percival.platform.auth.hash_key -- SHA-256 over a high-entropy secret is
     the standard pattern for machine credentials, cf. Stripe/GitHub PATs;
     slow KDFs like bcrypt/argon2 are for low-entropy human passwords and are
-    unnecessary here)."""
+    unnecessary here).
+
+    Deliberately NOT protected by Postgres row-level security, unlike other
+    tenant-owned tables: authenticate() must look up a key by hash *before*
+    any tenant is known -- that's a chicken-and-egg problem RLS (which keys
+    off a tenant_id GUC that isn't set yet) cannot solve without a second,
+    RLS-bypassing database role. Isolation here relies on
+    TenantScopedRepository's application-level filtering plus the unique
+    index on key_hash. RLS is the right defense-in-depth tool for business
+    resources accessed *after* a tenant is established (sessions,
+    transcripts, notes, ...), not for the identity table itself."""
 
     __tablename__ = "api_keys"
 

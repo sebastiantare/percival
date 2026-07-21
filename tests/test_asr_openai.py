@@ -1,24 +1,23 @@
 """OpenAI ASR provider tests.
 
-Deliberately NOT hitting the real OpenAI API here: the configured
-OPENAI_API_KEY authenticates fine (client.models.list() succeeds) but the
-account has no billing/credits, so paid endpoints (audio.speech,
-audio.transcriptions) return `insufficient_quota`. See the task 2.6
-handoff note -- once credits are added, add a live test alongside these
-using tests/fixtures (none checked in yet, since generating one requires
-the same paid TTS endpoint that's currently quota-blocked).
+The pure-logic tests (segment/word mapping, fail-fast on missing key) run
+unconditionally. test_transcribe_file_against_real_openai_api hits the
+real OpenAI API with a synthesized Spanish fixture and is skipped when
+OPENAI_API_KEY isn't set -- no mocking the provider, but also no burning
+paid-API credit on every CI run for a third-party service (unlike our own
+Postgres/Redis/MinIO, which we always run for real, this is a paid
+external dependency)."""
 
-These tests cover what's independently verifiable right now: the
-segment/word mapping logic (_to_segment) against realistic
-SDK-shaped objects, and the fail-fast behavior when no API key is
-configured."""
-
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
 from percival.asr.base import ASRProviderError
 from percival.asr.openai_provider import OpenAIBatchASRProvider, _to_segment
+from percival.config import get_settings
+
+_FIXTURE = Path(__file__).parent / "fixtures" / "es_sample_consultation.wav"
 
 
 def test_missing_api_key_raises_immediately() -> None:
@@ -59,3 +58,17 @@ def test_to_segment_handles_missing_avg_logprob() -> None:
 
     assert result.confidence is None
     assert result.low_confidence is False
+
+
+@pytest.mark.skipif(not get_settings().openai_api_key, reason="requires OPENAI_API_KEY")
+async def test_transcribe_file_against_real_openai_api() -> None:
+    provider = OpenAIBatchASRProvider()
+    audio = _FIXTURE.read_bytes()
+
+    result = await provider.transcribe_file(audio, filename="consultation.wav", language="es")
+
+    assert "abdominal" in result.text.lower()
+    assert "ibuprofeno" in result.text.lower()
+    assert result.provider == "openai"
+    assert len(result.segments) >= 1
+    assert all(seg.words for seg in result.segments)

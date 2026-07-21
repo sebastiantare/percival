@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -37,6 +38,18 @@ class Settings(BaseSettings):
     # transcription exists); this lifecycle rule guarantees deletion within
     # N days regardless, in case explicit deletion is ever missed.
     transient_audio_ttl_days: int = 2
+
+    # ASR (specs/audio-ingestion: ASR adapter interface; design.md D4).
+    # OPENAI_API_KEY has no PERCIVAL_ prefix -- it's a shared dev-provider
+    # credential (see design.md D5 environment strategy), not app-specific
+    # config, so it's read from the conventional unprefixed env var via
+    # validation_alias rather than PERCIVAL_OPENAI_API_KEY.
+    openai_api_key: str | None = Field(default=None, validation_alias="OPENAI_API_KEY")
+    # whisper-1 (not gpt-4o-mini-transcribe) is the default: it's the only
+    # OpenAI transcription model whose verbose_json response includes
+    # per-segment/per-word timestamps, which task 2.8's transcript
+    # persistence needs. gpt-4o-*-transcribe only return plain text.
+    asr_openai_model: str = "whisper-1"
 
     @property
     def is_dev(self) -> bool:

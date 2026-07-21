@@ -10,6 +10,7 @@ from percival.db.session import get_engine
 from percival.ingestion import models as ingestion_models  # noqa: F401
 from percival.platform import models as platform_models  # noqa: F401
 from percival.platform import webhook_models  # noqa: F401
+from percival.transcripts import models as transcript_models  # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:

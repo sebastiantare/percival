@@ -102,6 +102,18 @@ async def upload_audio(key: str, data: bytes | BinaryIO, *, content_type: str) -
     await anyio.to_thread.run_sync(_upload)
 
 
+async def download_audio(key: str) -> bytes:
+    settings = get_settings()
+    client = get_s3_client()
+
+    def _download() -> bytes:
+        obj = client.get_object(Bucket=settings.s3_bucket_audio, Key=key)
+        body: bytes = obj["Body"].read()
+        return body
+
+    return await anyio.to_thread.run_sync(_download)
+
+
 async def delete_audio(key: str) -> None:
     settings = get_settings()
     client = get_s3_client()

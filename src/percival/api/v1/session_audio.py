@@ -16,6 +16,8 @@ from percival.ingestion.audio_format import UnsupportedAudioFormatError, detect_
 from percival.ingestion.models import Session, SessionStatus
 from percival.ingestion.storage import transient_audio_key, upload_audio
 from percival.platform.auth import TenantContext
+from percival.platform.queue import enqueue_stage, get_arq_pool
+from percival.transcripts.jobs import JOB_NAME, job_id_for
 
 session_audio_router = APIRouter(prefix="/sessions", tags=["sessions"])
 
@@ -62,6 +64,7 @@ async def upload_session_audio(
     key = transient_audio_key(tenant.tenant_id, session.id, audio_format.extension)
     await upload_audio(key, body, content_type=audio_format.content_type)
 
+    session.audio_format = audio_format.extension
     session.transition(SessionStatus.PROCESSING)
     await record_event(
         db,
@@ -73,5 +76,10 @@ async def upload_session_audio(
         details={"format": audio_format.extension, "size_bytes": len(body)},
     )
     await db.commit()
+
+    pool = await get_arq_pool()
+    await enqueue_stage(
+        pool, JOB_NAME, tenant.tenant_id, session.id, job_id=job_id_for(session.id)
+    )
 
     return UploadAudioResponse(session_id=session.id, status=session.status)

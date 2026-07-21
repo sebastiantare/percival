@@ -32,8 +32,17 @@ def _redis_settings() -> RedisSettings:
     return RedisSettings.from_dsn(get_settings().redis_url)
 
 
+_pool: ArqRedis | None = None
+
+
 async def get_arq_pool() -> ArqRedis:
-    return await create_pool(_redis_settings())
+    """Cached like db.session's engine singleton -- one pool per process,
+    reused across requests/jobs rather than opening a new Redis connection
+    each call."""
+    global _pool
+    if _pool is None:
+        _pool = await create_pool(_redis_settings())
+    return _pool
 
 
 async def enqueue_stage(
@@ -88,13 +97,22 @@ async def run_stage_with_dead_letter(
         raise
 
 
+def _stage_functions() -> list[Callable[..., Awaitable[object]]]:
+    # Imported lazily (not at module load) to avoid a queue.py <-> jobs.py
+    # import cycle -- jobs.py imports is_final_attempt/run_stage_with_dead_letter
+    # from this module.
+    from percival.transcripts.jobs import transcribe_session_audio
+
+    return [transcribe_session_audio]
+
+
 class WorkerSettings:
     """ARQ worker entrypoint. Real pipeline-stage functions are registered
     in `functions` from M1 onward (transcription, extraction, ...)."""
 
     redis_settings = _redis_settings()
     max_tries = DEFAULT_MAX_TRIES
-    functions: list[Callable[..., Awaitable[object]]] = []
+    functions = _stage_functions()
 
 
 async def run_worker() -> Worker:  # pragma: no cover -- process entrypoint, not unit-tested

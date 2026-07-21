@@ -6,6 +6,7 @@ from percival.api.deps import get_current_tenant
 from percival.api.v1.audit import audit_router
 from percival.api.v1.session_audio import session_audio_router
 from percival.api.v1.session_stream import session_stream_router
+from percival.api.v1.session_transcript import session_transcript_router
 from percival.api.v1.sessions import sessions_router
 from percival.api.v1.webhooks import webhooks_router
 from percival.config import get_settings
@@ -16,6 +17,7 @@ v1_router.include_router(audit_router)
 v1_router.include_router(sessions_router)
 v1_router.include_router(session_audio_router)
 v1_router.include_router(session_stream_router)
+v1_router.include_router(session_transcript_router)
 v1_router.include_router(webhooks_router)
 
 

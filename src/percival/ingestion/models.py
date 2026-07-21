@@ -75,6 +75,9 @@ class Session(Base, TenantScopedModel, TimestampMixin):
     status: Mapped[str] = mapped_column(
         String(20), nullable=False, default=SessionStatus.CREATED.value
     )
+    # Set on batch upload (api/v1/session_audio.py) -- lets the transcription
+    # job (transcripts/jobs.py) reconstruct the S3 key without a list call.
+    audio_format: Mapped[str | None] = mapped_column(String(10), nullable=True)
 
     # Consent tracking (structural fields now; enforcement is M5 -- see
     # specs/compliance-security: Patient-consent tracking).

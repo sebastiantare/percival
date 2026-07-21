@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: percival
+          POSTGRES_PASSWORD: percival
+          POSTGRES_DB: percival
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7
+        ports:
+          - 56379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      PERCIVAL_DATABASE_URL: postgresql+asyncpg://percival:percival@localhost:55432/percival
+      PERCIVAL_REDIS_URL: redis://localhost:56379/0
+      # Same role as the app DSN above -- postgres' Docker image creates
+      # POSTGRES_USER as superuser, which would make every RLS policy a
+      # silent no-op (see design.md D6 / scripts/ci_bootstrap_pg.py).
+      PERCIVAL_CI_ADMIN_DSN: postgresql://percival:percival@localhost:55432/percival
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint (ruff)
+        run: ruff check .
+
+      - name: Type check (mypy)
+        run: mypy
+
+      - name: Demote Postgres app role (required for RLS to be enforced)
+        run: python scripts/ci_bootstrap_pg.py
+
+      - name: Apply database migrations
+        run: alembic upgrade head
+
+      - name: Run tests
+        run: pytest
+
+      - name: Export OpenAPI schema
+        run: python scripts/export_openapi.py
+
+      - name: Check additive-only OpenAPI contract
+        run: python scripts/check_openapi_additive.py

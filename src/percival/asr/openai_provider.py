@@ -14,11 +14,12 @@ item."""
 
 from typing import Any, Literal
 
-from openai import APIError, AsyncOpenAI, omit
+from openai import APIError, AsyncOpenAI, Omit, omit
 
 from percival.asr.base import ASRProviderError
 from percival.asr.models import TranscriptResult, TranscriptSegment, TranscriptWord
 from percival.config import get_settings
+from percival.locale.packs import build_boost_prompt, load_locale_pack
 
 # Below this average log-probability, whisper-1 segments are typically
 # garbled or hallucinated (OpenAI/whisper.cpp community heuristic; no
@@ -40,9 +41,23 @@ class OpenAIBatchASRProvider:
         self._client = AsyncOpenAI(api_key=resolved_key)
 
     async def transcribe_file(
-        self, audio: bytes, *, filename: str, language: str | None = None
+        self,
+        audio: bytes,
+        *,
+        filename: str,
+        language: str | None = None,
+        locale: str | None = None,
     ) -> TranscriptResult:
         granularities: list[Literal["word", "segment"]] = ["segment", "word"]
+
+        boost_prompt: str | Omit = omit
+        loaded_pack = None
+        if locale:
+            loaded_pack = load_locale_pack(locale)
+            built = build_boost_prompt(loaded_pack.pack)
+            if built:
+                boost_prompt = built
+
         try:
             response = await self._client.audio.transcriptions.create(
                 model=self._model,
@@ -50,6 +65,7 @@ class OpenAIBatchASRProvider:
                 response_format="verbose_json",
                 timestamp_granularities=granularities,
                 language=language if language else omit,
+                prompt=boost_prompt,
             )
         except APIError as exc:
             raise ASRProviderError(f"OpenAI transcription request failed: {exc}") from exc
@@ -67,6 +83,8 @@ class OpenAIBatchASRProvider:
             ],
             provider=self.name,
             model=self._model,
+            locale_pack_used=loaded_pack.pack.locale if loaded_pack else None,
+            locale_pack_fallback=loaded_pack.used_fallback if loaded_pack else False,
         )
 
 

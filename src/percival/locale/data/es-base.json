@@ -1,0 +1,24 @@
+{
+  "locale": "es-base",
+  "source": "Curated v1 starter vocabulary of general Spanish clinical terminology (not country-specific). Fallback pack used when no locale-specific pack exists for a session's locale -- see specs/transcription: Locale pack selection.",
+  "medical_terms": [
+    "anamnesis", "antecedentes morbidos", "antecedentes familiares", "motivo de consulta",
+    "examen fisico", "signos vitales", "presion arterial", "frecuencia cardiaca",
+    "frecuencia respiratoria", "saturacion de oxigeno", "temperatura axilar",
+    "disnea", "taquicardia", "bradicardia", "taquipnea", "hipotension", "hipertension",
+    "cefalea", "mareo", "nauseas", "vomitos", "diarrea", "estreñimiento", "fiebre",
+    "escalofrios", "sudoracion", "astenia", "adinamia", "anorexia", "perdida de peso",
+    "dolor abdominal", "dolor toracico", "dolor lumbar", "dolor articular",
+    "tos seca", "tos productiva", "expectoracion", "sibilancias", "estridor",
+    "edema", "rash cutaneo", "prurito", "ictericia", "palidez", "cianosis",
+    "auscultacion pulmonar", "auscultacion cardiaca", "palpacion abdominal",
+    "murmullo pulmonar", "ruidos cardiacos", "ruidos hidroaereos",
+    "diagnostico diferencial", "plan de manejo", "indicaciones", "receta medica",
+    "via oral", "via intramuscular", "via endovenosa", "via subcutanea",
+    "cada ocho horas", "cada doce horas", "cada veinticuatro horas", "por siete dias",
+    "miligramos", "microgramos", "mililitros", "comprimidos", "capsulas",
+    "consentimiento informado", "control en policlinico", "derivacion a especialista",
+    "reposo laboral", "licencia medica"
+  ],
+  "drug_brands": []
+}

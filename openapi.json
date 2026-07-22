@@ -195,6 +195,21 @@
             ],
             "title": "Language"
           },
+          "locale_pack_fallback": {
+            "title": "Locale Pack Fallback",
+            "type": "boolean"
+          },
+          "locale_pack_used": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locale Pack Used"
+          },
           "model": {
             "title": "Model",
             "type": "string"
@@ -227,6 +242,8 @@
           "duration_seconds",
           "provider",
           "model",
+          "locale_pack_used",
+          "locale_pack_fallback",
           "segments"
         ],
         "title": "TranscriptResponse",

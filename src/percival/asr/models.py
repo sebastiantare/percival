@@ -32,3 +32,8 @@ class TranscriptResult(BaseModel):
     segments: list[TranscriptSegment]
     provider: str
     model: str
+    # specs/transcription: Locale pack selection -- which pack actually
+    # boosted this transcription, and whether it was the requested locale
+    # or the es-base fallback. None when no locale was supplied at all.
+    locale_pack_used: str | None = None
+    locale_pack_fallback: bool = False

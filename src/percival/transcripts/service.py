@@ -21,6 +21,8 @@ async def persist_transcript(
         duration_seconds=result.duration_seconds,
         provider=result.provider,
         model=result.model,
+        locale_pack_used=result.locale_pack_used,
+        locale_pack_fallback=result.locale_pack_fallback,
     )
     transcript_repo.add(transcript)
     await session.flush()

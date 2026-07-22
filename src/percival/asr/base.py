@@ -29,5 +29,17 @@ class ASRProvider(Protocol):
     name: str
 
     async def transcribe_file(
-        self, audio: bytes, *, filename: str, language: str | None = None
-    ) -> TranscriptResult: ...
+        self,
+        audio: bytes,
+        *,
+        filename: str,
+        language: str | None = None,
+        locale: str | None = None,
+    ) -> TranscriptResult:
+        """`language` is the ISO-639-1 code passed to the provider's own
+        language-detection hint (e.g. "es"). `locale` is our full session
+        locale (e.g. "es-CL"), used only to select a vocabulary-boosting
+        locale pack (specs/transcription) -- decoupled from `language`
+        since a provider may support boosting without needing a
+        country-level distinction for language detection itself."""
+        ...

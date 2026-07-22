@@ -64,6 +64,7 @@ async def _run(ctx: dict[str, object], tenant_id: str, session_id: str) -> None:
                 audio_bytes,
                 filename=f"audio.{clinical_session.audio_format}",
                 language=language,
+                locale=clinical_session.locale,
             )
 
             await persist_transcript(

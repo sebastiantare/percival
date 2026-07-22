@@ -81,6 +81,9 @@ async def test_batch_upload_pipeline_produces_transcript_and_completes_session(
     assert "abdominal" in body["text"].lower()
     assert body["provider"] == "openai"
     assert len(body["segments"]) >= 1
+    # Session locale defaults to es-CL, which has its own pack -- no fallback.
+    assert body["locale_pack_used"] == "es-CL"
+    assert body["locale_pack_fallback"] is False
 
     # Discard-by-default retention (task 2.10): audio is gone once the
     # transcript is finalized, not just eventually via the TTL backstop.

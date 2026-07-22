@@ -28,6 +28,10 @@ class Transcript(Base, TenantScopedModel, TimestampMixin):
     duration_seconds: Mapped[float | None] = mapped_column(Float, nullable=True)
     provider: Mapped[str] = mapped_column(String(50), nullable=False)
     model: Mapped[str] = mapped_column(String(100), nullable=False)
+    # specs/transcription: Locale pack selection -- which pack boosted this
+    # run, and whether it was the requested locale or the es-base fallback.
+    locale_pack_used: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    locale_pack_fallback: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
 
 class TranscriptSegment(Base, TenantScopedModel, TimestampMixin):

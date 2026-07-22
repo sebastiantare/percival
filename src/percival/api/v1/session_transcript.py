@@ -49,6 +49,8 @@ class TranscriptResponse(BaseModel):
     duration_seconds: float | None
     provider: str
     model: str
+    locale_pack_used: str | None
+    locale_pack_fallback: bool
     segments: list[TranscriptSegmentResponse]
 
 
@@ -74,5 +76,7 @@ async def get_session_transcript(
         duration_seconds=transcript.duration_seconds,
         provider=transcript.provider,
         model=transcript.model,
+        locale_pack_used=transcript.locale_pack_used,
+        locale_pack_fallback=transcript.locale_pack_fallback,
         segments=[TranscriptSegmentResponse.from_model(s) for s in segments],
     )

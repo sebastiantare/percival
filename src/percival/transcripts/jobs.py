@@ -15,9 +15,9 @@ from percival.compliance.audit import record_event
 from percival.db.repository import TenantScopedRepository
 from percival.db.session import get_session_factory
 from percival.ingestion.models import Session, SessionStatus
-from percival.ingestion.storage import delete_session_audio, download_audio, transient_audio_key
+from percival.ingestion.storage import download_audio, transient_audio_key
 from percival.platform.queue import is_final_attempt, run_stage_with_dead_letter
-from percival.platform.webhooks import dispatch_event
+from percival.transcripts.finalize import complete_session
 from percival.transcripts.service import persist_transcript
 
 JOB_NAME = "transcribe_session_audio"
@@ -70,33 +70,17 @@ async def _run(ctx: dict[str, object], tenant_id: str, session_id: str) -> None:
             await persist_transcript(
                 db, tenant_id=tenant_id, session_id=session_id, result=result
             )
-            clinical_session.transition(SessionStatus.COMPLETED)
-            await record_event(
-                db,
-                tenant_id=tenant_id,
-                action="session.transcribed",
-                resource_type="session",
-                resource_id=session_id,
-                details={"provider": result.provider, "segment_count": len(result.segments)},
-            )
-
-            deleted_count = await delete_session_audio(tenant_id, session_id)
-            await record_event(
-                db,
-                tenant_id=tenant_id,
-                action="session.audio_discarded",
-                resource_type="session",
-                resource_id=session_id,
-                details={"deleted_count": deleted_count},
-            )
 
             async with httpx.AsyncClient() as http_client:
-                await dispatch_event(
+                await complete_session(
                     db,
                     http_client,
                     tenant_id=tenant_id,
-                    event_type="session.completed",
-                    payload={"session_id": session_id},
+                    session_id=session_id,
+                    transcribed_details={
+                        "provider": result.provider,
+                        "segment_count": len(result.segments),
+                    },
                 )
 
             await db.commit()

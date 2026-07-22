@@ -29,10 +29,14 @@ overhead of many short ones.
 
 import asyncio
 import json
+from contextlib import AsyncExitStack, suppress
 from datetime import UTC, datetime
 
+import httpx
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
+from percival.asr.models import TranscriptSegment
+from percival.asr.openai_realtime import OpenAIRealtimeTranscriber, is_realtime_eligible
 from percival.config import get_settings
 from percival.db.repository import TenantScopedRepository
 from percival.db.session import get_session_factory
@@ -49,6 +53,8 @@ from percival.ingestion.streaming import (
     validate_codec,
 )
 from percival.platform.auth import TenantContext, authenticate
+from percival.transcripts.finalize import complete_session
+from percival.transcripts.service import append_segment, get_or_create_transcript
 
 session_stream_router = APIRouter(prefix="/sessions", tags=["sessions"])
 
@@ -84,7 +90,9 @@ async def _authenticate_ws(websocket: WebSocket) -> TenantContext | None:
         return TenantContext(tenant_id=record.tenant_id, api_key_id=record.id, scopes=record.scopes)
 
 
-async def _idle_watchdog(tenant_id: str, session_id: str, timeout_seconds: float) -> None:
+async def _idle_watchdog(
+    tenant_id: str, session_id: str, timeout_seconds: float, *, realtime_enabled: bool = False
+) -> None:
     """Spawned when a connection ends without a clean 'end'. If nothing
     reconnects and keeps last_chunk_at fresh before the timeout elapses,
     finalizes the session with whatever audio arrived (specs/audio-
@@ -92,7 +100,14 @@ async def _idle_watchdog(tenant_id: str, session_id: str, timeout_seconds: float
     disconnect/reconnect cycles each spawn one) -- only the one that finds
     the session still genuinely stale at wake-time acts, and a losing
     InvalidTransitionError (someone else already finalized it) is expected,
-    not an error."""
+    not an error.
+
+    realtime_enabled sessions already have every segment persisted live
+    (each was written to the DB as its .completed event arrived, see
+    api/v1/session_stream.py's _on_final_segment) -- there's no separate
+    ASR job to run, so timing out here goes straight to COMPLETED via
+    complete_session() instead of the plain PROCESSING transition used for
+    codecs/rates this bridge doesn't cover."""
     await asyncio.sleep(timeout_seconds)
     async with get_session_factory()() as db:
         repo = await TenantScopedRepository.create(db, tenant_id, Session)
@@ -102,6 +117,25 @@ async def _idle_watchdog(tenant_id: str, session_id: str, timeout_seconds: float
         reference_time = session.last_chunk_at or session.updated_at
         if not is_idle_timed_out(reference_time, timeout_seconds=timeout_seconds):
             return
+
+        if realtime_enabled:
+            try:
+                session.transition(SessionStatus.PROCESSING)
+            except InvalidTransitionError:
+                return
+            session.stream_interrupted = True
+            await db.flush()
+            async with httpx.AsyncClient() as http_client:
+                await complete_session(
+                    db,
+                    http_client,
+                    tenant_id=tenant_id,
+                    session_id=session_id,
+                    transcribed_details={"provider": "openai-realtime", "idle_timeout": True},
+                )
+            await db.commit()
+            return
+
         try:
             session.transition(SessionStatus.PROCESSING)
         except InvalidTransitionError:
@@ -175,6 +209,7 @@ async def stream_session_audio(websocket: WebSocket, session_id: str) -> None:
         session.stream_sample_rate = sample_rate
         session.last_chunk_at = datetime.now(UTC)
         last_ack_seq = session.last_ack_seq
+        session_locale = session.locale
         await db.commit()
 
     await websocket.send_json(
@@ -184,6 +219,62 @@ async def stream_session_audio(websocket: WebSocket, session_id: str) -> None:
     is_paused = False
     ended_cleanly = False
     idle_timeout = get_settings().stream_idle_timeout_seconds
+
+    # specs/transcription: Streaming transcription with interim results --
+    # only pcm16 @ 24000 Hz is bridged live to OpenAI's Realtime API (see
+    # asr/openai_realtime.py for why). Anything else still streams and
+    # stores fine (unchanged, existing behavior); it just isn't
+    # live-transcribed yet -- a documented gap, not a silent one.
+    transcriber: OpenAIRealtimeTranscriber | None = None
+    realtime_enabled = is_realtime_eligible(codec, sample_rate) and bool(
+        get_settings().openai_api_key
+    )
+    language = session_locale.split("-")[0] if session_locale else None
+
+    async def _on_interim(item_id: str, delta: str) -> None:
+        with suppress(Exception):  # connection may already be closing
+            await websocket.send_json(
+                {"type": "transcript", "partial": True, "item_id": item_id, "delta": delta}
+            )
+
+    async def _on_final_segment(segment: TranscriptSegment) -> None:
+        async with get_session_factory()() as seg_db:
+            transcript = await get_or_create_transcript(
+                seg_db,
+                tenant_id=tenant.tenant_id,
+                session_id=session_id,
+                provider="openai-realtime",
+                model="gpt-4o-mini-transcribe",
+                language=language,
+            )
+            row = await append_segment(
+                seg_db, tenant_id=tenant.tenant_id, transcript=transcript, segment=segment
+            )
+            await seg_db.commit()
+        with suppress(Exception):  # connection may already be closing
+            await websocket.send_json(
+                {
+                    "type": "transcript",
+                    "partial": False,
+                    "segment": {
+                        "index": row.index,
+                        "text": row.text,
+                        "start_seconds": row.start_seconds,
+                        "end_seconds": row.end_seconds,
+                    },
+                }
+            )
+
+    exit_stack = AsyncExitStack()
+    if realtime_enabled:
+        transcriber = await exit_stack.enter_async_context(
+            OpenAIRealtimeTranscriber(
+                language=language,
+                locale=session_locale,
+                on_interim=_on_interim,
+                on_final_segment=_on_final_segment,
+            )
+        )
 
     try:
         while True:
@@ -243,8 +334,7 @@ async def stream_session_audio(websocket: WebSocket, session_id: str) -> None:
                             await db.commit()
                     await websocket.send_json({"type": "state", "status": "processing"})
                     ended_cleanly = True
-                    await websocket.close(code=1000, reason="Session ended.")
-                    return
+                    break
 
                 else:
                     await websocket.send_json(
@@ -286,6 +376,9 @@ async def stream_session_audio(websocket: WebSocket, session_id: str) -> None:
                     )
                     # Detection, not rejection -- spec says report, not reject.
 
+                if transcriber is not None:
+                    await transcriber.append_pcm16(audio)
+
                 key = chunk_key(tenant.tenant_id, session_id, seq)
                 await upload_audio(key, audio, content_type=f"audio/{codec}")
 
@@ -303,7 +396,36 @@ async def stream_session_audio(websocket: WebSocket, session_id: str) -> None:
     except WebSocketDisconnect:
         pass
     finally:
-        if not ended_cleanly:
-            task = asyncio.create_task(_idle_watchdog(tenant.tenant_id, session_id, idle_timeout))
-            _background_watchdogs.add(task)
-            task.add_done_callback(_background_watchdogs.discard)
+        # Closes the transcriber (if any) in this same task -- flushes any
+        # in-flight utterance and waits for its final segment before we
+        # decide what to do next. Must happen before the ended_cleanly
+        # branch below, which relies on every segment already being
+        # persisted.
+        await exit_stack.aclose()
+
+    if ended_cleanly and transcriber is not None:
+        async with get_session_factory()() as db, httpx.AsyncClient() as http_client:
+            await complete_session(
+                db,
+                http_client,
+                tenant_id=tenant.tenant_id,
+                session_id=session_id,
+                transcribed_details={"provider": transcriber.name},
+            )
+            await db.commit()
+        with suppress(Exception):  # best-effort, connection may already be gone
+            await websocket.send_json({"type": "state", "status": "completed"})
+        await websocket.close(code=1000, reason="Session ended.")
+        return
+
+    if ended_cleanly:
+        await websocket.close(code=1000, reason="Session ended.")
+        return
+
+    task = asyncio.create_task(
+        _idle_watchdog(
+            tenant.tenant_id, session_id, idle_timeout, realtime_enabled=realtime_enabled
+        )
+    )
+    _background_watchdogs.add(task)
+    task.add_done_callback(_background_watchdogs.discard)

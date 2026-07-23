@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Percival -- live streaming ASR demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.3rem; }
+  fieldset { margin-bottom: 1rem; }
+  label { display: block; margin: 0.4rem 0 0.15rem; font-size: 0.85rem; color: #444; }
+  input { width: 100%; box-sizing: border-box; padding: 0.35rem; }
+  button { padding: 0.5rem 1rem; margin-right: 0.5rem; margin-top: 0.5rem; cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.5; }
+  #log { border: 1px solid #ccc; border-radius: 4px; padding: 0.75rem; min-height: 8rem;
+         white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 0.9rem; }
+  .interim { color: #888; font-style: italic; }
+  .final { color: #111; }
+  #status { font-weight: bold; }
+  #transcriptOut { border: 1px solid #ccc; border-radius: 4px; padding: 0.75rem; white-space: pre-wrap; }
+  .warn { color: #b45309; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+
+<h1>Percival -- live streaming ASR demo</h1>
+<p>Talk into your mic; watch interim/final transcript segments arrive live over the same
+WebSocket protocol the backend implements. Requires <code>pcm16 @ 24000 Hz</code> to trigger
+the realtime bridge -- anything else still streams and stores, but isn't live-transcribed.</p>
+
+<fieldset>
+  <legend>Connection</legend>
+  <label for="apiBase">API base URL</label>
+  <input id="apiBase" value="http://127.0.0.1:8000" />
+  <label for="apiKey">API key (from scripts/seed_demo_tenant.py)</label>
+  <input id="apiKey" placeholder="pcv_..." />
+</fieldset>
+
+<div>
+  <button id="createBtn">1. Create session</button>
+  <button id="startBtn" disabled>2. Start mic streaming</button>
+  <button id="stopBtn" disabled>3. Stop / finalize</button>
+</div>
+
+<p>Status: <span id="status">idle</span> &nbsp; Session: <span id="sessionId">-</span></p>
+<p id="rateWarning" class="warn"></p>
+
+<h3>Live transcript</h3>
+<div id="log"></div>
+
+<h3>Final persisted transcript</h3>
+<div id="transcriptOut">(fetched after you stop)</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const state = { sessionId: null, ws: null, audioCtx: null, seq: 0, apiKey: null, apiBase: null };
+
+$("apiKey").value = localStorage.getItem("percival_demo_api_key") || "";
+$("apiBase").value = localStorage.getItem("percival_demo_api_base") || $("apiBase").value;
+
+function setStatus(s) { $("status").textContent = s; }
+function appendLog(html) {
+  const div = document.createElement("div");
+  div.innerHTML = html;
+  $("log").appendChild(div);
+  $("log").scrollTop = $("log").scrollHeight;
+}
+
+let interimEl = null;
+function showInterim(text) {
+  if (!interimEl) {
+    interimEl = document.createElement("div");
+    interimEl.className = "interim";
+    $("log").appendChild(interimEl);
+  }
+  interimEl.textContent = text;
+  $("log").scrollTop = $("log").scrollHeight;
+}
+function commitInterimAsFinal(text) {
+  if (interimEl) { interimEl.remove(); interimEl = null; }
+  appendLog(`<span class="final">${text}</span>`);
+}
+
+$("createBtn").onclick = async () => {
+  state.apiKey = $("apiKey").value.trim();
+  state.apiBase = $("apiBase").value.trim().replace(/\/$/, "");
+  if (!state.apiKey) { alert("Paste an API key first (run scripts/seed_demo_tenant.py)."); return; }
+  localStorage.setItem("percival_demo_api_key", state.apiKey);
+  localStorage.setItem("percival_demo_api_base", state.apiBase);
+
+  const resp = await fetch(`${state.apiBase}/v1/sessions`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": `Bearer ${state.apiKey}` },
+    body: JSON.stringify({ professional_ref: "demo-doctor", mode: "remote", locale: "es-CL" }),
+  });
+  if (!resp.ok) { alert(`Create session failed: ${resp.status} ${await resp.text()}`); return; }
+  const body = await resp.json();
+  state.sessionId = body.id;
+  $("sessionId").textContent = state.sessionId;
+  setStatus("session created");
+  $("startBtn").disabled = false;
+};
+
+$("startBtn").onclick = async () => {
+  $("startBtn").disabled = true;
+  $("log").innerHTML = "";
+  $("transcriptOut").textContent = "(fetched after you stop)";
+
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const audioCtx = new AudioContext({ sampleRate: 24000 });
+  state.audioCtx = audioCtx;
+  const actualRate = audioCtx.sampleRate;
+  if (actualRate !== 24000) {
+    $("rateWarning").textContent =
+      `Your browser granted ${actualRate} Hz, not 24000 -- audio will still stream and store, ` +
+      `but the live realtime transcription bridge needs exactly 24000 Hz and won't activate.`;
+  } else {
+    $("rateWarning").textContent = "";
+  }
+
+  const wsBase = state.apiBase.replace(/^http/, "ws");
+  const ws = new WebSocket(
+    `${wsBase}/v1/sessions/${state.sessionId}/stream?token=${encodeURIComponent(state.apiKey)}`
+  );
+  ws.binaryType = "arraybuffer";
+  state.ws = ws;
+  state.seq = 0;
+
+  ws.onopen = () => {
+    ws.send(JSON.stringify({ type: "start", codec: "pcm16", sample_rate: actualRate }));
+  };
+
+  ws.onmessage = (event) => {
+    const msg = JSON.parse(event.data);
+    if (msg.type === "started") {
+      setStatus("streaming");
+      $("stopBtn").disabled = false;
+    } else if (msg.type === "transcript" && msg.partial) {
+      showInterim(msg.delta ? (interimEl ? interimEl.textContent + msg.delta : msg.delta) : "");
+    } else if (msg.type === "transcript" && msg.partial === false) {
+      commitInterimAsFinal(msg.segment.text);
+    } else if (msg.type === "gap") {
+      appendLog(`<span class="warn">[gap: expected ${msg.expected}, got ${msg.got}]</span>`);
+    } else if (msg.type === "error") {
+      appendLog(`<span class="warn">[error: ${msg.code}] ${msg.message}</span>`);
+    } else if (msg.type === "state") {
+      setStatus(msg.status);
+      if (msg.status === "completed") fetchFinalTranscript();
+    }
+  };
+
+  ws.onclose = () => { if (!$("stopBtn").disabled) setStatus("disconnected"); };
+
+  const source = audioCtx.createMediaStreamSource(stream);
+  const processor = audioCtx.createScriptProcessor(4096, 1, 1);
+  const mute = audioCtx.createGain();
+  mute.gain.value = 0; // avoid feeding mic audio back out the speakers
+
+  processor.onaudioprocess = (e) => {
+    if (ws.readyState !== WebSocket.OPEN) return;
+    const input = e.inputBuffer.getChannelData(0);
+    const pcm = new Int16Array(input.length);
+    for (let i = 0; i < input.length; i++) {
+      const s = Math.max(-1, Math.min(1, input[i]));
+      pcm[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+    }
+    const frame = new ArrayBuffer(4 + pcm.length * 2);
+    const view = new DataView(frame);
+    view.setUint32(0, state.seq++, false); // big-endian seq prefix
+    new Int16Array(frame, 4).set(pcm);
+    ws.send(frame);
+  };
+
+  source.connect(processor);
+  processor.connect(mute);
+  mute.connect(audioCtx.destination);
+
+  state._cleanup = () => {
+    processor.disconnect();
+    source.disconnect();
+    stream.getTracks().forEach((t) => t.stop());
+    audioCtx.close();
+  };
+};
+
+$("stopBtn").onclick = () => {
+  $("stopBtn").disabled = true;
+  if (state.ws && state.ws.readyState === WebSocket.OPEN) {
+    state.ws.send(JSON.stringify({ type: "end" }));
+  }
+  if (state._cleanup) state._cleanup();
+  setStatus("finalizing...");
+};
+
+async function fetchFinalTranscript() {
+  const resp = await fetch(`${state.apiBase}/v1/sessions/${state.sessionId}/transcript`, {
+    headers: { "Authorization": `Bearer ${state.apiKey}` },
+  });
+  if (!resp.ok) { $("transcriptOut").textContent = `(no transcript: ${resp.status})`; return; }
+  const body = await resp.json();
+  $("transcriptOut").textContent =
+    `provider: ${body.provider} / ${body.model}\n` +
+    `locale pack: ${body.locale_pack_used} (fallback: ${body.locale_pack_fallback})\n\n` +
+    body.text;
+}
+</script>
+</body>
+</html>

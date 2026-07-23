@@ -1,6 +1,7 @@
 from collections.abc import Awaitable, Callable
 
 from fastapi import FastAPI, Request, Response
+from fastapi.middleware.cors import CORSMiddleware
 from ulid import ULID
 
 from percival.api.v1.router import v1_router
@@ -27,6 +28,21 @@ def create_app() -> FastAPI:
         response = await call_next(request)
         response.headers["X-Request-Id"] = request.state.request_id
         return response
+
+    if settings.is_dev:
+        # Dev-only, added last so it's the outermost layer (handles
+        # preflight OPTIONS before auth/idempotency ever see it, and
+        # stamps CORS headers on every response including error ones).
+        # Lets a locally-opened demo page (web/demo.html, served from
+        # file:// or a throwaway static server) call the API from the
+        # browser. Never enabled outside env=dev -- production must set an
+        # explicit allowed-origins list, not this wildcard.
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=["*"],
+            allow_methods=["*"],
+            allow_headers=["*"],
+        )
 
     install_error_handlers(app)
     app.include_router(v1_router, prefix="/v1")

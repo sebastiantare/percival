@@ -142,7 +142,7 @@ class OpenAIRealtimeTranscriber:
                 # a chance to arrive before we tear the connection down.
                 await self._connection.input_audio_buffer.commit()
             except Exception:  # noqa: BLE001 -- best-effort flush, never fatal
-                logger.debug("input_audio_buffer.commit() during teardown failed", exc_info=True)
+                logger.warning("input_audio_buffer.commit() during teardown failed", exc_info=True)
 
         if self._consume_task is not None:
             try:
@@ -150,7 +150,7 @@ class OpenAIRealtimeTranscriber:
             except TimeoutError:
                 self._consume_task.cancel()
             except Exception:  # noqa: BLE001 -- teardown must not raise
-                logger.debug("Realtime event consumer ended with an error", exc_info=True)
+                logger.warning("Realtime event consumer ended with an error", exc_info=True)
 
         if self._connection_manager is not None:
             await self._connection_manager.__aexit__(exc_type, exc_val, exc_tb)
@@ -166,6 +166,7 @@ class OpenAIRealtimeTranscriber:
     async def _consume_events(self) -> None:
         assert self._connection is not None
         async for event in self._connection:
+            logger.info("realtime event: %s", event.type)
             if event.type == "input_audio_buffer.committed":
                 self._pending_item_spans[event.item_id] = self._tracker.commit()
             elif event.type == "conversation.item.input_audio_transcription.delta":
@@ -190,6 +191,12 @@ class OpenAIRealtimeTranscriber:
                 logger.warning(
                     "Realtime transcription failed for item %s: %s", event.item_id, event.error
                 )
+            elif event.type == "error":
+                # Top-level protocol/validation errors (bad session config,
+                # rejected audio format, etc.) -- previously unhandled here,
+                # which meant they vanished silently instead of explaining
+                # why no segments ever arrived.
+                logger.warning("Realtime API error event: %s", event.error)
 
     def build_result(self) -> TranscriptResult:
         return TranscriptResult(

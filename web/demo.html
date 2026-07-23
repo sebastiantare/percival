@@ -35,6 +35,14 @@ the realtime bridge -- anything else still streams and stores, but isn't live-tr
   <input id="apiKey" placeholder="pcv_..." />
 </fieldset>
 
+<fieldset>
+  <legend>Microphone</legend>
+  <label for="micDevice">Input device (the OS/browser default is often wrong -- pick explicitly)</label>
+  <select id="micDevice"><option value="">(click "List microphones" first)</option></select>
+  <button id="listMicsBtn" type="button">List microphones</button>
+  <p>Mic level (talk to test before streaming): <meter id="micMeter" min="0" max="1" value="0" style="width:200px"></meter></p>
+</fieldset>
+
 <div>
   <button id="createBtn">1. Create session</button>
   <button id="startBtn" disabled>2. Start mic streaming</button>
@@ -42,6 +50,8 @@ the realtime bridge -- anything else still streams and stores, but isn't live-tr
 </div>
 
 <p>Status: <span id="status">idle</span> &nbsp; Session: <span id="sessionId">-</span></p>
+<p>Mic chunks sent: <span id="chunksSent">0</span> &nbsp; Bytes sent: <span id="bytesSent">0</span>
+   &nbsp; AudioContext state: <span id="ctxState">-</span></p>
 <p id="rateWarning" class="warn"></p>
 
 <h3>Live transcript</h3>
@@ -56,6 +66,59 @@ const state = { sessionId: null, ws: null, audioCtx: null, seq: 0, apiKey: null,
 
 $("apiKey").value = localStorage.getItem("percival_demo_api_key") || "";
 $("apiBase").value = localStorage.getItem("percival_demo_api_base") || $("apiBase").value;
+
+let meterStream = null;
+let meterCtx = null;
+let meterRaf = null;
+
+async function stopMeter() {
+  if (meterRaf) cancelAnimationFrame(meterRaf);
+  meterRaf = null;
+  if (meterCtx) { await meterCtx.close(); meterCtx = null; }
+  if (meterStream) { meterStream.getTracks().forEach((t) => t.stop()); meterStream = null; }
+}
+
+async function startMeter(deviceId) {
+  await stopMeter();
+  const constraints = deviceId ? { audio: { deviceId: { exact: deviceId } } } : { audio: true };
+  meterStream = await navigator.mediaDevices.getUserMedia(constraints);
+  meterCtx = new AudioContext();
+  if (meterCtx.state === "suspended") await meterCtx.resume();
+  const source = meterCtx.createMediaStreamSource(meterStream);
+  const analyser = meterCtx.createAnalyser();
+  analyser.fftSize = 512;
+  source.connect(analyser);
+  const data = new Uint8Array(analyser.fftSize);
+  const tick = () => {
+    analyser.getByteTimeDomainData(data);
+    let peak = 0;
+    for (let i = 0; i < data.length; i++) peak = Math.max(peak, Math.abs(data[i] - 128) / 128);
+    $("micMeter").value = peak;
+    meterRaf = requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+$("listMicsBtn").onclick = async () => {
+  // getUserMedia once (any device) so the browser reveals device labels --
+  // without an active/prior grant, enumerateDevices() returns blank labels.
+  const tmp = await navigator.mediaDevices.getUserMedia({ audio: true });
+  tmp.getTracks().forEach((t) => t.stop());
+
+  const devices = await navigator.mediaDevices.enumerateDevices();
+  const mics = devices.filter((d) => d.kind === "audioinput");
+  const select = $("micDevice");
+  select.innerHTML = "";
+  mics.forEach((d, i) => {
+    const opt = document.createElement("option");
+    opt.value = d.deviceId;
+    opt.textContent = d.label || `Microphone ${i + 1}`;
+    select.appendChild(opt);
+  });
+  if (mics.length > 0) await startMeter(mics[0].deviceId);
+};
+
+$("micDevice").onchange = () => startMeter($("micDevice").value);
 
 function setStatus(s) { $("status").textContent = s; }
 function appendLog(html) {
@@ -104,10 +167,23 @@ $("startBtn").onclick = async () => {
   $("startBtn").disabled = true;
   $("log").innerHTML = "";
   $("transcriptOut").textContent = "(fetched after you stop)";
+  await stopMeter(); // release the test-meter's mic handle before opening the real one
 
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const deviceId = $("micDevice").value;
+  const constraints = deviceId ? { audio: { deviceId: { exact: deviceId } } } : { audio: true };
+  const stream = await navigator.mediaDevices.getUserMedia(constraints);
   const audioCtx = new AudioContext({ sampleRate: 24000 });
   state.audioCtx = audioCtx;
+  // Some browsers create the context suspended if getUserMedia's await put
+  // us outside the synchronous "user gesture" window -- if it stays
+  // suspended, onaudioprocess never fires and zero bytes get sent, which
+  // is exactly the silent failure we hit (OpenAI: "buffer has 0.00ms of
+  // audio"). Force it awake explicitly rather than assuming autoplay rules
+  // let it start on its own.
+  if (audioCtx.state === "suspended") {
+    await audioCtx.resume();
+  }
+  console.log("AudioContext state after resume:", audioCtx.state);
   const actualRate = audioCtx.sampleRate;
   if (actualRate !== 24000) {
     $("rateWarning").textContent =
@@ -155,12 +231,16 @@ $("startBtn").onclick = async () => {
   const mute = audioCtx.createGain();
   mute.gain.value = 0; // avoid feeding mic audio back out the speakers
 
+  let chunksSent = 0;
+  let bytesSent = 0;
   processor.onaudioprocess = (e) => {
     if (ws.readyState !== WebSocket.OPEN) return;
     const input = e.inputBuffer.getChannelData(0);
     const pcm = new Int16Array(input.length);
+    let peak = 0;
     for (let i = 0; i < input.length; i++) {
       const s = Math.max(-1, Math.min(1, input[i]));
+      peak = Math.max(peak, Math.abs(s));
       pcm[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
     }
     const frame = new ArrayBuffer(4 + pcm.length * 2);
@@ -168,13 +248,23 @@ $("startBtn").onclick = async () => {
     view.setUint32(0, state.seq++, false); // big-endian seq prefix
     new Int16Array(frame, 4).set(pcm);
     ws.send(frame);
+
+    chunksSent++;
+    bytesSent += frame.byteLength;
+    $("chunksSent").textContent = chunksSent;
+    $("bytesSent").textContent = bytesSent;
+    if (chunksSent % 20 === 0) console.log(`chunk ${chunksSent}, peak amplitude this chunk: ${peak.toFixed(3)}`);
   };
+
+  const ctxStateTimer = setInterval(() => { $("ctxState").textContent = audioCtx.state; }, 500);
+  state._ctxStateTimer = ctxStateTimer;
 
   source.connect(processor);
   processor.connect(mute);
   mute.connect(audioCtx.destination);
 
   state._cleanup = () => {
+    clearInterval(ctxStateTimer);
     processor.disconnect();
     source.disconnect();
     stream.getTracks().forEach((t) => t.stop());

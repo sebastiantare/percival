@@ -29,16 +29,18 @@ from typing import TYPE_CHECKING
 
 from openai import AsyncOpenAI
 
+from percival.asr.confidence import confidence_from_avg_logprob
 from percival.asr.models import TranscriptResult, TranscriptSegment
 from percival.asr.realtime_timing import TurnBoundaryTracker
 from percival.config import get_settings
-from percival.locale.packs import build_boost_prompt, load_locale_pack
+from percival.locale.packs import build_boost_instruction, load_locale_pack
 
 if TYPE_CHECKING:
     from openai.resources.realtime.realtime import (
         AsyncRealtimeConnection,
         AsyncRealtimeConnectionManager,
     )
+    from openai.types.realtime.log_prob_properties import LogProbProperties
 
 logger = logging.getLogger(__name__)
 
@@ -51,6 +53,17 @@ OnFinalSegment = Callable[[TranscriptSegment], Awaitable[None]]
 
 def is_realtime_eligible(codec: str | None, sample_rate: int | None) -> bool:
     return codec == REALTIME_CODEC and sample_rate == REALTIME_SAMPLE_RATE_HZ
+
+
+def _average_logprob(logprobs: "list[LogProbProperties] | None") -> float | None:
+    """logprobs is only populated when the session requests it via
+    `include: ["item.input_audio_transcription.logprobs"]` -- None
+    otherwise. Each entry has a per-token `.logprob`; averaging gives a
+    segment-level signal comparable to the batch path's avg_logprob."""
+    if not logprobs:
+        return None
+    values = [lp.logprob for lp in logprobs]
+    return float(sum(values) / len(values))
 
 
 class OpenAIRealtimeTranscriber:
@@ -91,7 +104,7 @@ class OpenAIRealtimeTranscriber:
             loaded = load_locale_pack(locale)
             self.locale_pack_used = loaded.pack.locale
             self.locale_pack_fallback = loaded.used_fallback
-            self._boost_prompt = build_boost_prompt(loaded.pack)
+            self._boost_prompt = build_boost_instruction(loaded.pack)
 
         self._connection_manager: AsyncRealtimeConnectionManager | None = None
         self._connection: AsyncRealtimeConnection | None = None
@@ -114,11 +127,23 @@ class OpenAIRealtimeTranscriber:
 
         session_config: dict[str, object] = {
             "type": "transcription",
+            "include": ["item.input_audio_transcription.logprobs"],
             "audio": {
                 "input": {
                     "format": {"type": "audio/pcm", "rate": REALTIME_SAMPLE_RATE_HZ},
                     "transcription": transcription,
-                    "turn_detection": {"type": "server_vad"},
+                    "turn_detection": {
+                        "type": "server_vad",
+                        # Defaults (threshold 0.5, silence_duration_ms 500)
+                        # were tripping on background noise/short pauses,
+                        # committing near-silent "turns" that the model
+                        # would then hallucinate text for rather than
+                        # return empty -- confirmed live (see git log for
+                        # this commit). Slightly less trigger-happy, not a
+                        # precisely tuned value.
+                        "threshold": 0.6,
+                        "silence_duration_ms": 700,
+                    },
                 }
             },
         }
@@ -174,14 +199,17 @@ class OpenAIRealtimeTranscriber:
                     await self._on_interim(event.item_id, event.delta)
             elif event.type == "conversation.item.input_audio_transcription.completed":
                 start, end = self._pending_item_spans.pop(event.item_id, (0.0, 0.0))
+                confidence, low_confidence = confidence_from_avg_logprob(
+                    _average_logprob(event.logprobs)
+                )
                 segment = TranscriptSegment(
                     index=len(self.segments),
                     text=event.transcript.strip(),
                     start_seconds=start,
                     end_seconds=end,
                     words=[],
-                    confidence=None,
-                    low_confidence=False,
+                    confidence=confidence,
+                    low_confidence=low_confidence,
                 )
                 self.segments.append(segment)
                 if self._on_final_segment is not None:

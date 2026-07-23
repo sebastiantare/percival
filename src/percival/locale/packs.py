@@ -67,7 +67,12 @@ def load_locale_pack(locale: str) -> LoadedLocalePack:
 def build_boost_prompt(
     pack: LocalePack, *, max_chars: int = DEFAULT_BOOST_PROMPT_MAX_CHARS
 ) -> str:
-    """Drug brand names first (highest clinical/ASR-error stakes -- a
+    """For whisper-1 (batch path, openai_provider.py): per the OpenAI SDK's
+    own field docs, "For whisper-1, the prompt is a list of keywords" -- a
+    bare comma-separated glossary is the officially correct shape for this
+    model specifically.
+
+    Drug brand names first (highest clinical/ASR-error stakes -- a
     misheard dosage or drug name is a patient-safety issue in a way a
     misheard general term usually isn't), then general terms, packed into a
     single comma-separated glossary hint until the budget runs out."""
@@ -81,3 +86,32 @@ def build_boost_prompt(
         out.append(term)
         length += addition
     return ", ".join(out)
+
+
+DEFAULT_BOOST_INSTRUCTION_MAX_EXAMPLES = 10
+
+
+def build_boost_instruction(
+    pack: LocalePack, *, max_examples: int = DEFAULT_BOOST_INSTRUCTION_MAX_EXAMPLES
+) -> str:
+    """For gpt-4o-transcribe / gpt-4o-mini-transcribe (realtime path,
+    openai_realtime.py): the SAME field docs say "For gpt-4o-transcribe
+    models... the prompt is a free text string, for example 'expect words
+    related to technology'" -- a different shape entirely from whisper-1's.
+
+    Feeding these models the raw keyword dump built by build_boost_prompt()
+    was a real bug, confirmed live: with a quiet/uncertain audio segment,
+    the model would echo chunks of that keyword list back verbatim as if
+    they'd been spoken, repeatedly, throughout a session. A short natural-
+    language sentence naming a handful of examples (not the whole list)
+    matches the documented prompt style for this model family and gives
+    the model far less raw text to regurgitate if it does fall back on the
+    prompt during a low-signal segment."""
+    brand_examples = ", ".join(b.brand for b in pack.drug_brands[:max_examples])
+    sentence = (
+        f"This is a clinical consultation in {pack.locale}. Expect Spanish medical "
+        f"terminology and dosages."
+    )
+    if brand_examples:
+        sentence += f" Local pharmacy brand names may include: {brand_examples}."
+    return sentence

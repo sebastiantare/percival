@@ -261,6 +261,8 @@ async def stream_session_audio(websocket: WebSocket, session_id: str) -> None:
                         "text": row.text,
                         "start_seconds": row.start_seconds,
                         "end_seconds": row.end_seconds,
+                        "confidence": row.confidence,
+                        "low_confidence": row.low_confidence,
                     },
                 }
             )

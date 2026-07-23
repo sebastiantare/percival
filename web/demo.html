@@ -183,9 +183,12 @@ function showInterim(text) {
   interimEl.textContent = text;
   $("log").scrollTop = $("log").scrollHeight;
 }
-function commitInterimAsFinal(text) {
+function commitInterimAsFinal(text, lowConfidence) {
   if (interimEl) { interimEl.remove(); interimEl = null; }
-  appendLog(`<span class="final">${text}</span>`);
+  const marker = lowConfidence
+    ? ' <span class="warn" title="low confidence -- possibly hallucinated during a quiet segment">[low confidence]</span>'
+    : "";
+  appendLog(`<span class="final">${text}</span>${marker}`);
 }
 
 $("createBtn").onclick = async () => {
@@ -258,7 +261,7 @@ $("startBtn").onclick = async () => {
     } else if (msg.type === "transcript" && msg.partial) {
       showInterim(msg.delta ? (interimEl ? interimEl.textContent + msg.delta : msg.delta) : "");
     } else if (msg.type === "transcript" && msg.partial === false) {
-      commitInterimAsFinal(msg.segment.text);
+      commitInterimAsFinal(msg.segment.text, msg.segment.low_confidence);
     } else if (msg.type === "gap") {
       appendLog(`<span class="warn">[gap: expected ${msg.expected}, got ${msg.got}]</span>`);
     } else if (msg.type === "error") {

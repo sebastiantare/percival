@@ -4,6 +4,7 @@ accuracy, Locale pack selection."""
 from percival.locale.packs import (
     DEFAULT_BOOST_PROMPT_MAX_CHARS,
     LocalePack,
+    build_boost_instruction,
     build_boost_prompt,
     load_locale_pack,
 )
@@ -49,3 +50,35 @@ def test_build_boost_prompt_respects_char_budget() -> None:
 
 def test_build_boost_prompt_default_budget_is_reasonable() -> None:
     assert 0 < DEFAULT_BOOST_PROMPT_MAX_CHARS <= 1000
+
+
+def test_build_boost_instruction_is_a_sentence_not_a_keyword_dump() -> None:
+    loaded = load_locale_pack("es-CL")
+
+    instruction = build_boost_instruction(loaded.pack)
+
+    # gpt-4o-transcribe's prompt field wants free text guidance, not the
+    # bare comma list whisper-1 wants (build_boost_prompt) -- the bug this
+    # guards against: feeding the realtime model the raw keyword dump made
+    # it echo chunks of that list back as if they were spoken.
+    assert instruction.startswith("This is a clinical consultation")
+    assert "Tapsin" in instruction  # still includes example brands...
+    assert instruction.count(",") < len(loaded.pack.drug_brands)  # ...but not all of them
+
+
+def test_build_boost_instruction_caps_example_count() -> None:
+    loaded = load_locale_pack("es-CL")
+
+    instruction = build_boost_instruction(loaded.pack, max_examples=3)
+
+    included = sum(1 for b in loaded.pack.drug_brands if b.brand in instruction)
+    assert included <= 3
+
+
+def test_build_boost_instruction_handles_pack_with_no_drug_brands() -> None:
+    pack = LocalePack(locale="es-base", source="test", medical_terms=["fiebre"], drug_brands=[])
+
+    instruction = build_boost_instruction(pack)
+
+    assert "es-base" in instruction
+    assert "pharmacy brand names" not in instruction

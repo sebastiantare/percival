@@ -17,16 +17,10 @@ from typing import Any, Literal
 from openai import APIError, AsyncOpenAI, Omit, omit
 
 from percival.asr.base import ASRProviderError
+from percival.asr.confidence import confidence_from_avg_logprob
 from percival.asr.models import TranscriptResult, TranscriptSegment, TranscriptWord
 from percival.config import get_settings
 from percival.locale.packs import build_boost_prompt, load_locale_pack
-
-# Below this average log-probability, whisper-1 segments are typically
-# garbled or hallucinated (OpenAI/whisper.cpp community heuristic; no
-# official threshold is published). Flagging rather than dropping --
-# specs/audio-ingestion: low_confidence segments still surface, for human
-# review, not silent loss.
-_LOW_CONFIDENCE_AVG_LOGPROB = -1.0
 
 
 class OpenAIBatchASRProvider:
@@ -94,15 +88,8 @@ def _to_segment(index: int, segment: Any, all_words: list[Any]) -> TranscriptSeg
         for w in all_words
         if segment.start <= w.start < segment.end
     ]
-    confidence = None
-    low_confidence = False
     avg_logprob = getattr(segment, "avg_logprob", None)
-    if avg_logprob is not None:
-        # avg_logprob is a log-probability (<= 0); map to a rough (0, 1]
-        # confidence proxy purely for display -- not a calibrated
-        # probability, just a monotonic signal alongside the flag below.
-        confidence = min(1.0, max(0.0, 1.0 + avg_logprob))
-        low_confidence = avg_logprob < _LOW_CONFIDENCE_AVG_LOGPROB
+    confidence, low_confidence = confidence_from_avg_logprob(avg_logprob)
 
     return TranscriptSegment(
         index=index,

@@ -41,6 +41,11 @@ the realtime bridge -- anything else still streams and stores, but isn't live-tr
   <select id="micDevice"><option value="">(click "List microphones" first)</option></select>
   <button id="listMicsBtn" type="button">List microphones</button>
   <p>Mic level (talk to test before streaming): <meter id="micMeter" min="0" max="1" value="0" style="width:200px"></meter></p>
+  <p>
+    <button id="recordBtn" type="button">Record 5s</button>
+    <button id="playRecordingBtn" type="button" disabled>Play recording</button>
+  </p>
+  <audio id="recordingPlayback" controls style="width:100%; display:none;"></audio>
 </fieldset>
 
 <div>
@@ -119,6 +124,46 @@ $("listMicsBtn").onclick = async () => {
 };
 
 $("micDevice").onchange = () => startMeter($("micDevice").value);
+
+let recordedBlob = null;
+
+$("recordBtn").onclick = async () => {
+  const deviceId = $("micDevice").value;
+  const constraints = deviceId ? { audio: { deviceId: { exact: deviceId } } } : { audio: true };
+  const stream = await navigator.mediaDevices.getUserMedia(constraints);
+
+  const recorder = new MediaRecorder(stream);
+  const chunks = [];
+  recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+
+  $("recordBtn").disabled = true;
+  $("recordBtn").textContent = "Recording... (5s)";
+
+  recorder.onstop = () => {
+    stream.getTracks().forEach((t) => t.stop());
+    recordedBlob = new Blob(chunks, { type: recorder.mimeType });
+    console.log(`Recorded ${recordedBlob.size} bytes as ${recorder.mimeType}`);
+    const audioEl = $("recordingPlayback");
+    audioEl.src = URL.createObjectURL(recordedBlob);
+    audioEl.style.display = "block";
+    $("playRecordingBtn").disabled = false;
+    $("recordBtn").disabled = false;
+    $("recordBtn").textContent = "Record 5s";
+    if (recordedBlob.size < 500) {
+      alert(
+        `Warning: only ${recordedBlob.size} bytes recorded -- that's suspiciously small for ` +
+        `5 seconds of audio. Your selected input device is likely not producing real audio.`
+      );
+    }
+  };
+
+  recorder.start();
+  setTimeout(() => recorder.stop(), 5000);
+};
+
+$("playRecordingBtn").onclick = () => {
+  $("recordingPlayback").play();
+};
 
 function setStatus(s) { $("status").textContent = s; }
 function appendLog(html) {

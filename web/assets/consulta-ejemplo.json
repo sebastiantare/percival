@@ -1,0 +1,141 @@
+{
+  "notice": "Contenido simulado: consulta sintética escrita a mano para desarrollo y demostración (percival.fakes.consultation). No es una grabación ni el resultado de un modelo. El hablante de cada línea solo elige la voz sintética; Percival no identifica hablantes.",
+  "source": "percival.fakes.consultation.SEGMENTS",
+  "locale": "es-CL",
+  "duration_seconds": 97.5,
+  "lines": [
+    {
+      "index": 0,
+      "speaker": "profesional",
+      "text": "Buenos días, adelante, tome asiento. ¿Qué la trae por acá?",
+      "start_seconds": 0.0,
+      "end_seconds": 4.2
+    },
+    {
+      "index": 1,
+      "speaker": "paciente",
+      "text": "Doctor, tengo dolor de guata hace cuatro días, sobre todo después de comer.",
+      "start_seconds": 4.2,
+      "end_seconds": 10.6
+    },
+    {
+      "index": 2,
+      "speaker": "profesional",
+      "text": "¿Ha tenido fiebre, vómitos o diarrea?",
+      "start_seconds": 10.6,
+      "end_seconds": 13.4
+    },
+    {
+      "index": 3,
+      "speaker": "paciente",
+      "text": "Fiebre no, pero sí náuseas en las mañanas.",
+      "start_seconds": 13.4,
+      "end_seconds": 18.0
+    },
+    {
+      "index": 4,
+      "speaker": "profesional",
+      "text": "¿Toma algún medicamento de forma habitual?",
+      "start_seconds": 18.0,
+      "end_seconds": 21.0
+    },
+    {
+      "index": 5,
+      "speaker": "paciente",
+      "text": "Tomo losartán 50 mg una vez al día, porque soy hipertensa.",
+      "start_seconds": 21.0,
+      "end_seconds": 27.5
+    },
+    {
+      "index": 6,
+      "speaker": "profesional",
+      "text": "¿Es alérgica a algún medicamento?",
+      "start_seconds": 27.5,
+      "end_seconds": 30.2
+    },
+    {
+      "index": 7,
+      "speaker": "paciente",
+      "text": "Sí, a la penicilina, me salen ronchas.",
+      "start_seconds": 30.2,
+      "end_seconds": 34.0
+    },
+    {
+      "index": 8,
+      "speaker": "profesional",
+      "text": "¿Alguien en su familia ha tenido problemas al estómago?",
+      "start_seconds": 34.0,
+      "end_seconds": 38.1
+    },
+    {
+      "index": 9,
+      "speaker": "paciente",
+      "text": "Mi mamá tuvo una úlcera gástrica.",
+      "start_seconds": 38.1,
+      "end_seconds": 41.0
+    },
+    {
+      "index": 10,
+      "speaker": "profesional",
+      "text": "Vamos a examinarla. La presión está en 128/82 y el pulso en 76 por minuto.",
+      "start_seconds": 41.0,
+      "end_seconds": 49.5
+    },
+    {
+      "index": 11,
+      "speaker": "profesional",
+      "text": "El abdomen está blando, con dolor a la palpación en el epigastrio, sin signos de irritación peritoneal.",
+      "start_seconds": 49.5,
+      "end_seconds": 58.0
+    },
+    {
+      "index": 12,
+      "speaker": "profesional",
+      "text": "Mi impresión es una gastritis aguda, con sospecha de infección por Helicobacter.",
+      "start_seconds": 58.0,
+      "end_seconds": 65.0
+    },
+    {
+      "index": 13,
+      "speaker": "profesional",
+      "text": "Le voy a indicar omeprazol 20 mg en ayunas, una vez al día, por cuatro semanas.",
+      "start_seconds": 65.0,
+      "end_seconds": 73.0
+    },
+    {
+      "index": 14,
+      "speaker": "profesional",
+      "text": "También le voy a pedir un test de aire espirado para Helicobacter pylori.",
+      "start_seconds": 73.0,
+      "end_seconds": 78.5
+    },
+    {
+      "index": 15,
+      "speaker": "profesional",
+      "text": "Evite el café, el alcohol y las comidas muy condimentadas.",
+      "start_seconds": 78.5,
+      "end_seconds": 84.0
+    },
+    {
+      "index": 16,
+      "speaker": "profesional",
+      "text": "Si tiene vómitos con sangre o deposiciones negras, consulte de inmediato en urgencias.",
+      "start_seconds": 84.0,
+      "end_seconds": 91.0
+    },
+    {
+      "index": 17,
+      "speaker": "profesional",
+      "text": "Nos vemos en control en un mes con el resultado del examen.",
+      "start_seconds": 91.0,
+      "end_seconds": 95.5
+    },
+    {
+      "index": 18,
+      "speaker": "paciente",
+      "text": "Muchas gracias, doctor.",
+      "start_seconds": 95.5,
+      "end_seconds": 97.5
+    }
+  ]
+}

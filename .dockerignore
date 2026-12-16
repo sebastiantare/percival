@@ -1,0 +1,23 @@
+# Keep secrets, local state and everything the image does not need out of the
+# build context. The Dockerfile copies only: pyproject.toml, constraints.txt,
+# src/, alembic.ini, alembic/, scripts/.
+.git
+.github
+.venv
+venv
+.env
+.env.*
+!.env.example
+!.env.prod.example
+**/__pycache__
+**/*.pyc
+.mypy_cache
+.ruff_cache
+.pytest_cache
+.devstack
+tests
+docs
+openspec
+web
+deploy
+*.log

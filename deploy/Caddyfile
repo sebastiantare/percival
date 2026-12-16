@@ -1,0 +1,15 @@
+# TLS-terminating reverse proxy (design.md D10). Caddy provisions and renews
+# Let's Encrypt certificates automatically for the domain; WebSocket upgrade
+# (the /v1/sessions/{id}/stream endpoint) is proxied natively.
+
+{$PERCIVAL_DOMAIN} {
+	encode gzip
+
+	reverse_proxy app:8000
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+}

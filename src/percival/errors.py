@@ -3,6 +3,7 @@
 from typing import Any
 
 from fastapi import FastAPI, Request, status
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
@@ -44,6 +45,13 @@ class ValidationFailedError(PercivalError):
     code = "validation_failed"
 
 
+class ServiceUnavailableError(PercivalError):
+    """A dependency (e.g. the job queue) is down; the request may be retried."""
+
+    status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+    code = "service_unavailable"
+
+
 def _problem(
     request: Request, status_code: int, code: str, message: str, details: Any = None
 ) -> JSONResponse:
@@ -64,12 +72,15 @@ def install_error_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(RequestValidationError)
     async def _validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
+        # A request model's own validator (model_validator / field_validator)
+        # puts the exception object in the error's `ctx`; plain json.dumps
+        # cannot encode it and the client got a 500 instead of the 422.
         return _problem(
             request,
             status.HTTP_422_UNPROCESSABLE_CONTENT,
             "validation_failed",
             "Request validation failed.",
-            exc.errors(),
+            jsonable_encoder(exc.errors(), custom_encoder={BaseException: str}),
         )
 
     @app.exception_handler(Exception)

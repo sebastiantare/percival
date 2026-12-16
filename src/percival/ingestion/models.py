@@ -4,7 +4,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Any
 
-from sqlalchemy import JSON, Boolean, DateTime, Integer, String
+from sqlalchemy import JSON, BigInteger, Boolean, DateTime, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from percival.db.base import Base, TenantScopedModel, TimestampMixin
@@ -63,6 +63,16 @@ class ConsultationMode(StrEnum):
     REMOTE = "remote"
 
 
+class FailureStage(StrEnum):
+    """The pipeline stage a `failed` session failed in (Session.error_stage,
+    GET /v1/sessions/{id}, the session.failed webhook)."""
+
+    # The batch ASR job of an uploaded file (or queuing it).
+    TRANSCRIPTION = "transcription"
+    # Live transcription of a WebSocket stream.
+    REALTIME = "realtime"
+
+
 class Session(Base, TenantScopedModel, TimestampMixin):
     """The unit of work for a consultation -- specs/audio-ingestion."""
 
@@ -100,6 +110,48 @@ class Session(Base, TenantScopedModel, TimestampMixin):
         JSON, default=list, nullable=False
     )
     stream_interrupted: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    # Bytes of streamed audio accepted (acknowledged and stored, not
+    # duplicates, not discarded while paused) over every connection of the
+    # session. A reconnect's live transcriber starts its audio clock at 0;
+    # the bridge adds the duration of these bytes to its segment times so
+    # they continue from the audio already accepted (WP6).
+    stream_audio_bytes: Mapped[int] = mapped_column(
+        BigInteger, default=0, server_default="0", nullable=False
+    )
+    # Set when (part of) a stream is not transcribed live: the provider's
+    # realtime session failed to open or broke mid-stream, its credentials
+    # are not configured, or the stream's codec/sample rate is one the
+    # asr.realtime adapter does not take (api/v1/session_stream.py). Its
+    # audio is still stored, but no transcript covers it, so the session
+    # ends `failed` instead of `completed`, with realtime_unavailable_code
+    # as the error code (realtime_unavailable / stream_format_unsupported;
+    # null on rows from before the code existed = realtime_unavailable).
+    realtime_unavailable: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    realtime_unavailable_code: Mapped[str | None] = mapped_column(String(50), nullable=True)
+
+    # Why a `failed` session failed (WP6): a machine-readable code and the
+    # FailureStage, set by transcripts/finalize.py::fail_session -- the only
+    # path to FAILED. Codes only, never provider error text. Null on every
+    # other status, and on failed rows from before the columns existed (see
+    # failure_reason() for their fallback).
+    error_code: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    error_stage: Mapped[str | None] = mapped_column(String(30), nullable=True)
+
+    def failure_reason(self) -> tuple[str | None, str | None]:
+        """(error_code, error_stage) for a failed session, (None, None)
+        otherwise. A failed row from before WP6 has no stored code: if its
+        stream was flagged realtime_unavailable that flag is the cause (the
+        only failure such a row can carry a code for); otherwise unknown."""
+        if self.status != SessionStatus.FAILED.value:
+            return None, None
+        if self.error_code is not None:
+            return self.error_code, self.error_stage
+        if self.realtime_unavailable:
+            return (
+                self.realtime_unavailable_code or "realtime_unavailable",
+                FailureStage.REALTIME.value,
+            )
+        return None, None
 
     def status_enum(self) -> SessionStatus:
         return SessionStatus(self.status)

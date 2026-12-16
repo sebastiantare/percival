@@ -1,14 +1,18 @@
 """Transcript persistence -- specs/audio-ingestion: task 2.8 (real
 Postgres, no mocking the database layer)."""
 
+import httpx
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from percival.app import create_app
 from percival.asr.models import TranscriptResult, TranscriptSegment, TranscriptWord
 from percival.db.repository import TenantScopedRepository
 from percival.ingestion.models import Session as ClinicalSession
 from percival.ingestion.models import SessionStatus
+from percival.platform.auth import issue_api_key
 from percival.platform.models import Tenant
 from percival.transcripts.service import (
+    get_or_create_transcript,
     get_transcript_by_session,
     list_segments,
     persist_transcript,
@@ -126,3 +130,79 @@ async def test_transcript_isolated_across_tenants(db_session: AsyncSession) -> N
         db_session, tenant_id=tenant_b.id, session_id=clinical_session.id
     )
     assert fetched is None
+
+
+async def test_timing_source_is_persisted(db_session: AsyncSession) -> None:
+    tenant = await _make_tenant(db_session, "transcript-timing-estimated")
+    clinical_session = await _make_clinical_session(db_session, tenant.id)
+    await db_session.commit()
+
+    result = _sample_result().model_copy(update={"timing_source": "estimated"})
+    await persist_transcript(
+        db_session, tenant_id=tenant.id, session_id=clinical_session.id, result=result
+    )
+    await db_session.commit()
+
+    fetched = await get_transcript_by_session(
+        db_session, tenant_id=tenant.id, session_id=clinical_session.id
+    )
+    assert fetched is not None
+    assert fetched.timing_source == "estimated"
+
+
+async def test_timing_source_defaults_to_provider(db_session: AsyncSession) -> None:
+    tenant = await _make_tenant(db_session, "transcript-timing-default")
+    clinical_session = await _make_clinical_session(db_session, tenant.id)
+    await db_session.commit()
+
+    transcript = await persist_transcript(
+        db_session, tenant_id=tenant.id, session_id=clinical_session.id, result=_sample_result()
+    )
+    await db_session.commit()
+
+    assert transcript.timing_source == "provider"
+
+
+async def test_realtime_transcript_records_audio_clock(db_session: AsyncSession) -> None:
+    tenant = await _make_tenant(db_session, "transcript-timing-realtime")
+    clinical_session = await _make_clinical_session(db_session, tenant.id)
+    await db_session.commit()
+
+    await get_or_create_transcript(
+        db_session,
+        tenant_id=tenant.id,
+        session_id=clinical_session.id,
+        provider="test-realtime",
+        model="test-model",
+        timing_source="audio_clock",
+    )
+    await db_session.commit()
+
+    fetched = await get_transcript_by_session(
+        db_session, tenant_id=tenant.id, session_id=clinical_session.id
+    )
+    assert fetched is not None
+    assert fetched.timing_source == "audio_clock"
+
+
+async def test_transcript_api_exposes_timing_source(db_session: AsyncSession) -> None:
+    tenant = await _make_tenant(db_session, "transcript-timing-api")
+    issued = await issue_api_key(db_session, tenant_id=tenant.id, scopes=["sessions:read"])
+    clinical_session = await _make_clinical_session(db_session, tenant.id)
+    await db_session.commit()
+
+    result = _sample_result().model_copy(update={"timing_source": "estimated"})
+    await persist_transcript(
+        db_session, tenant_id=tenant.id, session_id=clinical_session.id, result=result
+    )
+    await db_session.commit()
+
+    transport = httpx.ASGITransport(app=create_app())
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        resp = await client.get(
+            f"/v1/sessions/{clinical_session.id}/transcript",
+            headers={"Authorization": f"Bearer {issued.raw_key}"},
+        )
+
+    assert resp.status_code == 200
+    assert resp.json()["timing_source"] == "estimated"

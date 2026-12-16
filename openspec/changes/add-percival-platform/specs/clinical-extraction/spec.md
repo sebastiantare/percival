@@ -37,11 +37,30 @@ The system SHALL annotate extracted diagnoses/assessments with CIE-10 (ICD-10) c
 - **THEN** the extraction annotates it with the corresponding CIE-10 candidate code (K21) and a confidence score
 
 ### Requirement: Extraction quality flags
-The system SHALL flag extracted fields derived from `low_confidence` transcript segments and expose an overall extraction confidence so consumers can route sessions to more careful human review.
+The system SHALL flag extracted fields derived from `low_confidence` transcript segments and expose an overall extraction confidence so consumers can route sessions to more careful human review. Because an ASR model may supply no confidence at all, the system SHALL also flag a field `needs_review` when the field's own extraction confidence is below a configurable threshold or when the grounding check finds only weak support for its value in the cited segments.
 
 #### Scenario: Low-confidence propagation
 - **WHEN** a medication name is extracted from a segment flagged `low_confidence`
 - **THEN** the extracted field carries a `needs_review` flag
+
+#### Scenario: Review flag without ASR confidence
+- **WHEN** the transcript's segments carry no confidence and a field is extracted with low extraction confidence
+- **THEN** the extracted field carries a `needs_review` flag
+
+### Requirement: Transcript review warnings
+Alongside each extraction the system SHALL review the transcript for passages that are probably wrong or inconsistent — an answer that does not fit the question it follows, words that make no sense in context, statements that contradict each other, a value that cannot be right — whether or not any extracted field cites them, and SHALL return them with the extraction version as warnings: the transcript segments involved, the kind of problem, a one-sentence message for the professional and a confidence between 0 and 1. Warnings below a configurable confidence threshold SHALL NOT be reported (they are counted). A warning never changes the transcript, the extracted fields or their flags, and never states what was actually said: it asks the professional to confirm. The review is best effort: when it cannot be made, the extraction SHALL still complete and say that the review is unavailable. The review's model, prompt version and usage SHALL be recorded and its cost included in the session's usage.
+
+#### Scenario: An answer that does not fit its question
+- **WHEN** the professional confirms the patient's age and the transcribed answer is "Sí, 24 horas"
+- **THEN** the extraction version carries a warning citing both segments, with a message asking to confirm the answer and the system's confidence, even though no extracted field cites those segments
+
+#### Scenario: Warning below the confidence threshold
+- **WHEN** the review reports a passage with a confidence below the configured threshold
+- **THEN** the warning is not listed and the count of suppressed warnings increases by one
+
+#### Scenario: The review cannot be made
+- **WHEN** the model that reviews the transcript refuses, fails or times out
+- **THEN** the extraction version is stored as completed with its fields intact, and its transcript review reports a failed status with an error code
 
 ### Requirement: Regenerable extraction
 Extraction SHALL be re-runnable against the same transcript (e.g. after segment reclassification or model upgrade), producing a new immutable extraction version; prior versions remain retrievable.

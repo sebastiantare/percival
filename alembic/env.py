@@ -7,9 +7,12 @@ from percival.compliance import models as compliance_models  # noqa: F401
 from percival.config import get_settings
 from percival.db.base import Base
 from percival.db.session import get_engine
+from percival.extraction import models as extraction_models  # noqa: F401
 from percival.ingestion import models as ingestion_models  # noqa: F401
+from percival.notes import models as note_models  # noqa: F401
 from percival.platform import models as platform_models  # noqa: F401
 from percival.platform import webhook_models  # noqa: F401
+from percival.templates import models as template_models  # noqa: F401
 from percival.transcripts import models as transcript_models  # noqa: F401
 
 config = context.config

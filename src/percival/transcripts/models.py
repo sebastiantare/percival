@@ -32,6 +32,15 @@ class Transcript(Base, TenantScopedModel, TimestampMixin):
     # run, and whether it was the requested locale or the es-base fallback.
     locale_pack_used: Mapped[str | None] = mapped_column(String(20), nullable=True)
     locale_pack_fallback: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    # Where segment start/end came from: provider | audio_clock | estimated
+    # (asr.models.TimingSource; plan decision V4).
+    timing_source: Mapped[str] = mapped_column(String(20), default="provider", nullable=False)
+    # The catalog profile that transcribed the audio and its list price per
+    # audio minute at that moment -- what usage metering prices this
+    # transcript with (usage/service.py). Null on transcripts written before
+    # 2026-11-23 (reported as unpriced, never guessed).
+    profile_key: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    price_per_minute_usd: Mapped[float | None] = mapped_column(Float, nullable=True)
 
 
 class TranscriptSegment(Base, TenantScopedModel, TimestampMixin):

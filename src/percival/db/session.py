@@ -16,7 +16,14 @@ _session_factory: async_sessionmaker[AsyncSession] | None = None
 def get_engine() -> AsyncEngine:
     global _engine
     if _engine is None:
-        _engine = create_async_engine(get_settings().database_url, pool_pre_ping=True)
+        # hide_parameters: a SQLAlchemy error's text otherwise lists the
+        # statement's bound values -- transcript text, extracted facts, note
+        # text, i.e. PHI -- and that text reaches logs (ARQ logs the message
+        # of a failed job; tracebacks print it). specs/compliance-security:
+        # PHI minimization.
+        _engine = create_async_engine(
+            get_settings().database_url, pool_pre_ping=True, hide_parameters=True
+        )
     return _engine
 
 

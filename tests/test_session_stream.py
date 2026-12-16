@@ -163,7 +163,15 @@ async def test_handshake_then_first_chunk(
     async with aconnect_ws(ws_url(session_id), ws_client, headers=headers) as ws:
         await ws.send_json({"type": "start", "codec": "pcm16", "sample_rate": 16000})
         started = await ws.receive_json()
-        assert started == {"type": "started", "session_id": session_id, "resumed_from": None}
+        # 16 kHz is stored but not live-transcribed (only pcm16 @ 24 kHz is):
+        # the client is told up front, and the session will end failed.
+        assert started == {
+            "type": "started",
+            "session_id": session_id,
+            "resumed_from": None,
+            "live_transcription": False,
+            "live_transcription_error": "stream_format_unsupported",
+        }
 
         await ws.send_bytes(encode_chunk_frame(0, b"first-chunk-audio"))
         ack = await ws.receive_json()
@@ -277,9 +285,12 @@ async def test_pause_discards_chunks_resume_re_enables(
     assert await audio_exists(key) is True  # only the post-resume chunk landed
 
 
-async def test_end_transitions_session_to_processing(
+async def test_end_of_an_untranscribable_stream_fails_the_session_explicitly(
     client: httpx.AsyncClient, ws_client: httpx.AsyncClient, db_session: AsyncSession
 ) -> None:
+    """WP4b loose end (a): a stream the realtime adapter cannot transcribe
+    (here pcm16 @ 16 kHz) used to end in `processing` forever. Now `end`
+    goes processing -> failed with error code stream_format_unsupported."""
     tenant = await _make_tenant(db_session, "stream-end")
     issued = await issue_api_key(
         db_session, tenant_id=tenant.id, scopes=["sessions:write", "sessions:read"]
@@ -292,11 +303,11 @@ async def test_end_transitions_session_to_processing(
         await ws.send_json({"type": "start", "codec": "pcm16", "sample_rate": 16000})
         await ws.receive_json()
         await ws.send_json({"type": "end"})
-        state = await ws.receive_json()
-        assert state == {"type": "state", "status": "processing"}
+        assert await ws.receive_json() == {"type": "state", "status": "processing"}
+        assert await ws.receive_json() == {"type": "state", "status": "failed"}
 
     get_resp = await client.get(f"/v1/sessions/{session_id}", headers=headers)
-    assert get_resp.json()["status"] == "processing"
+    assert get_resp.json()["status"] == "failed"
 
 
 # --- reconnect / resume -----------------------------------------------------
@@ -362,8 +373,10 @@ async def test_idle_timeout_finalizes_session_after_disconnect(
 
         await asyncio.sleep(0.5)  # > the 0.2s timeout, real asyncio time
 
+        # Not live-transcribable (16 kHz): the idle finalization fails it
+        # explicitly (it used to leave it `processing` forever).
         resp = await client.get(f"/v1/sessions/{session_id}", headers=headers)
-        assert resp.json()["status"] == "processing"
+        assert resp.json()["status"] == "failed"
     finally:
         get_settings.cache_clear()
 

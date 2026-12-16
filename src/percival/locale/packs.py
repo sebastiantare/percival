@@ -67,10 +67,10 @@ def load_locale_pack(locale: str) -> LoadedLocalePack:
 def build_boost_prompt(
     pack: LocalePack, *, max_chars: int = DEFAULT_BOOST_PROMPT_MAX_CHARS
 ) -> str:
-    """For whisper-1 (batch path, openai_provider.py): per the OpenAI SDK's
-    own field docs, "For whisper-1, the prompt is a list of keywords" -- a
-    bare comma-separated glossary is the officially correct shape for this
-    model specifically.
+    """For profiles with prompt_style = "glossary" (whisper-1 today): per the
+    OpenAI SDK's own field docs, "For whisper-1, the prompt is a list of
+    keywords" -- a bare comma-separated glossary is the officially correct
+    shape for that model specifically.
 
     Drug brand names first (highest clinical/ASR-error stakes -- a
     misheard dosage or drug name is a patient-safety issue in a way a
@@ -92,12 +92,21 @@ DEFAULT_BOOST_INSTRUCTION_MAX_EXAMPLES = 10
 
 
 def build_boost_instruction(
-    pack: LocalePack, *, max_examples: int = DEFAULT_BOOST_INSTRUCTION_MAX_EXAMPLES
+    pack: LocalePack,
+    *,
+    max_examples: int = DEFAULT_BOOST_INSTRUCTION_MAX_EXAMPLES,
+    include_brand_examples: bool = True,
 ) -> str:
-    """For gpt-4o-transcribe / gpt-4o-mini-transcribe (realtime path,
-    openai_realtime.py): the SAME field docs say "For gpt-4o-transcribe
-    models... the prompt is a free text string, for example 'expect words
-    related to technology'" -- a different shape entirely from whisper-1's.
+    """For profiles with prompt_style = "instruction" (the gpt-4o-transcribe
+    family and its successors): the SAME field docs say "For
+    gpt-4o-transcribe models... the prompt is a free text string, for
+    example 'expect words related to technology'" -- a different shape
+    entirely from the glossary style.
+
+    include_brand_examples=False is for profiles that also take native
+    `keywords` (build_boost_keywords): once the brands travel there, the
+    prompt is only the scene-setting sentence and carries no echoable term
+    list at all.
 
     Feeding these models the raw keyword dump built by build_boost_prompt()
     was a real bug, confirmed live: with a quiet/uncertain audio segment,
@@ -107,11 +116,45 @@ def build_boost_instruction(
     matches the documented prompt style for this model family and gives
     the model far less raw text to regurgitate if it does fall back on the
     prompt during a low-signal segment."""
-    brand_examples = ", ".join(b.brand for b in pack.drug_brands[:max_examples])
     sentence = (
         f"This is a clinical consultation in {pack.locale}. Expect Spanish medical "
         f"terminology and dosages."
     )
+    if not include_brand_examples:
+        return sentence
+    brand_examples = ", ".join(b.brand for b in pack.drug_brands[:max_examples])
     if brand_examples:
         sentence += f" Local pharmacy brand names may include: {brand_examples}."
     return sentence
+
+
+DEFAULT_BOOST_KEYWORDS_MAX = 60
+# "Keep each keyword on one line and don't include <, >, a carriage return,
+# or a line feed" -- OpenAI speech-to-text guide, keywords field.
+_FORBIDDEN_KEYWORD_CHARS = ("<", ">", "\r", "\n")
+
+
+def build_boost_keywords(
+    pack: LocalePack, *, max_keywords: int = DEFAULT_BOOST_KEYWORDS_MAX
+) -> list[str]:
+    """For profiles with keywords = true: the native literal-term field.
+    Drug brand names first (same patient-safety ordering as
+    build_boost_prompt), then general medical terms; deduplicated
+    case-insensitively (first spelling wins), terms the provider forbids
+    dropped, capped at max_keywords. This is the structural fix for the
+    prompt-echo bug: terms in `keywords` guide recognition without being
+    text the model can regurgitate as speech."""
+    out: list[str] = []
+    seen: set[str] = set()
+    for raw in [b.brand for b in pack.drug_brands] + pack.medical_terms:
+        if len(out) >= max_keywords:
+            break
+        if any(ch in raw for ch in _FORBIDDEN_KEYWORD_CHARS):
+            continue
+        term = raw.strip()
+        folded = term.casefold()
+        if not term or folded in seen:
+            continue
+        seen.add(folded)
+        out.append(term)
+    return out

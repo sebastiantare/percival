@@ -1,23 +1,27 @@
-"""ASR provider interface -- specs/audio-ingestion: ASR adapter interface
+"""ASR provider interfaces -- specs/audio-ingestion: ASR adapter interface
 (design.md D4: provider independence so cost/quality can be tuned per
 tenant without API changes).
 
-Only `transcribe_file` (batch) is defined for now. A `stream` method for
-Deepgram's real-time path is deferred: no Deepgram credentials exist in
-this environment yet, and designing a streaming-provider interface well
-means reasoning through partial-result semantics, reconnect/resume
-against a live provider connection (distinct from our own WS resume
-protocol in ingestion/streaming.py), and per-word interim-vs-final
-timing -- exactly the kind of design work that deserves a fresh full-
-capability pass rather than a rushed guess. Revisit once Deepgram access
-exists."""
+Two shapes: `ASRProvider` (batch: one audio file in, one transcript out) and
+`RealtimeASRSession` (one live streaming connection per clinical session,
+used as an async context manager). Callers never construct adapters
+directly: percival.asr.registry's get_asr_batch() / get_asr_realtime()
+resolve the pipeline role through the model catalog (percival.aimodels) and
+build the adapter registered for that profile's provider. Adapters read
+their behaviour from the profile's capability fields, not from the model
+name."""
 
+from collections.abc import Awaitable, Callable
+from types import TracebackType
 from typing import Protocol
 
 from fastapi import status
 
-from percival.asr.models import TranscriptResult
+from percival.asr.models import TimingSource, TranscriptResult, TranscriptSegment
 from percival.errors import PercivalError
+
+OnInterim = Callable[[str, str], Awaitable[None]]  # (item_id, delta_text)
+OnFinalSegment = Callable[[TranscriptSegment], Awaitable[None]]
 
 
 class ASRProviderError(PercivalError):
@@ -25,8 +29,18 @@ class ASRProviderError(PercivalError):
     code = "asr_provider_error"
 
 
+class ASRTransientError(ASRProviderError):
+    """Rate limiting, a timeout, a dropped connection or a provider 5xx:
+    worth another attempt later (the transcription stage retries it)."""
+
+    code = "asr_provider_unavailable"
+
+
 class ASRProvider(Protocol):
     name: str
+
+    @property
+    def model(self) -> str: ...
 
     async def transcribe_file(
         self,
@@ -43,3 +57,31 @@ class ASRProvider(Protocol):
         since a provider may support boosting without needing a
         country-level distinction for language detection itself."""
         ...
+
+
+class RealtimeASRSession(Protocol):
+    """One live transcription connection. Entering opens it; append_pcm16()
+    feeds audio; final segments arrive through the on_final_segment callback
+    given at construction, in turn order; exiting flushes the last turn and
+    closes the connection."""
+
+    name: str
+    timing_source: TimingSource
+    locale_pack_used: str | None
+    locale_pack_fallback: bool
+
+    @property
+    def model(self) -> str: ...
+
+    async def __aenter__(self) -> "RealtimeASRSession": ...
+
+    async def __aexit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: TracebackType | None,
+    ) -> None: ...
+
+    async def append_pcm16(self, audio: bytes) -> None: ...
+
+    def build_result(self) -> TranscriptResult: ...

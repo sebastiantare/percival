@@ -1,0 +1,132 @@
+{
+  "name": "informe-consulta-ambulatoria",
+  "locale": "es-CL",
+  "description": "Informe de atención ambulatoria de medicina general (formato propio de la clínica, antes una ficha en papel).",
+  "accept_low_confidence": false,
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Informe de atención ambulatoria",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "fecha_atencion",
+      "motivo_consulta",
+      "anamnesis",
+      "alergias",
+      "examen_fisico",
+      "diagnostico",
+      "indicaciones",
+      "examenes_solicitados",
+      "antecedentes_familiares_diabetes",
+      "proximo_control"
+    ],
+    "properties": {
+      "fecha_atencion": {
+        "type": "string",
+        "description": "Fecha de la atención.",
+        "x-percival-source": "session.date",
+        "x-percival-format": { "date": "DD-MM-YYYY" }
+      },
+      "motivo_consulta": {
+        "type": "string",
+        "description": "Motivo de consulta, en palabras del paciente.",
+        "x-percival-source": "chief_complaint"
+      },
+      "anamnesis": {
+        "type": "string",
+        "description": "Anamnesis próxima: cómo empezó y cómo ha evolucionado el cuadro actual, con los síntomas presentes y los que el paciente niega, en prosa breve."
+      },
+      "alergias": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Alergias del paciente (sustancia o medicamento).",
+        "x-percival-source": "allergies[].substance"
+      },
+      "examen_fisico": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["presion_arterial", "frecuencia_cardiaca", "hallazgos"],
+        "properties": {
+          "presion_arterial": {
+            "type": ["string", "null"],
+            "description": "Presión arterial medida en la consulta (sistólica/diastólica).",
+            "x-percival-source": "vital_signs.blood_pressure[0]"
+          },
+          "frecuencia_cardiaca": {
+            "type": ["integer", "null"],
+            "description": "Frecuencia cardíaca medida en la consulta, en latidos por minuto.",
+            "x-percival-source": "vital_signs.heart_rate[0]",
+            "x-percival-format": { "unit": "bpm" }
+          },
+          "hallazgos": {
+            "type": "string",
+            "description": "Hallazgos del examen físico segmentario (por ejemplo, del abdomen), tanto positivos como negativos."
+          }
+        }
+      },
+      "diagnostico": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["principal", "otros"],
+        "properties": {
+          "principal": {
+            "type": "string",
+            "description": "Diagnóstico principal o hipótesis diagnóstica más probable planteada por el médico."
+          },
+          "otros": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Otros diagnósticos o sospechas diagnósticas planteadas por el médico, distintas del principal."
+          }
+        }
+      },
+      "indicaciones": {
+        "type": "array",
+        "description": "Medicamentos indicados en esta consulta.",
+        "x-percival-source": "plan.prescribed_medications",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["medicamento", "dosis", "frecuencia", "duracion"],
+          "properties": {
+            "medicamento": {
+              "type": "string",
+              "description": "Nombre del medicamento.",
+              "x-percival-source": "name"
+            },
+            "dosis": {
+              "type": ["string", "null"],
+              "description": "Dosis por toma.",
+              "x-percival-source": "dose"
+            },
+            "frecuencia": {
+              "type": ["string", "null"],
+              "description": "Frecuencia de administración.",
+              "x-percival-source": "frequency"
+            },
+            "duracion": {
+              "type": ["string", "null"],
+              "description": "Duración del tratamiento.",
+              "x-percival-source": "duration"
+            }
+          }
+        }
+      },
+      "examenes_solicitados": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Exámenes de laboratorio o imágenes solicitados en esta consulta.",
+        "x-percival-source": "plan.tests_ordered"
+      },
+      "antecedentes_familiares_diabetes": {
+        "type": ["string", "null"],
+        "description": "Antecedentes familiares de diabetes mellitus: qué familiar la tiene y de qué tipo."
+      },
+      "proximo_control": {
+        "type": ["string", "null"],
+        "enum": ["1_semana", "2_semanas", "1_mes", "3_meses", "sin_control", null],
+        "description": "Plazo del próximo control indicado por el médico."
+      }
+    }
+  }
+}

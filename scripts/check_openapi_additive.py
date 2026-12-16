@@ -24,6 +24,7 @@ upgrading to a dedicated tool like `openapi-diff` is a reasonable future
 step if the contract surface grows complex enough to need it.
 """
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -71,12 +72,28 @@ def _check_schemas(old: dict[str, Any], new: dict[str, Any], violations: list[st
             violations.append(f"new required field on existing schema: {name}.{added}")
 
 
-def main() -> int:
-    if not BASELINE_PATH.exists():
-        print(f"No baseline at {BASELINE_PATH} yet -- nothing to compare, treating as pass.")
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Additive-only OpenAPI contract check.")
+    parser.add_argument(
+        "--baseline",
+        type=Path,
+        default=BASELINE_PATH,
+        help=(
+            "Schema to compare the current app against (default: the committed "
+            "openapi.json). CI passes the base branch's copy, so a pull request "
+            "that regenerates the baseline cannot approve its own breaking change."
+        ),
+    )
+    args = parser.parse_args([] if argv is None else argv)
+    baseline_path: Path = args.baseline
+
+    if not baseline_path.exists():
+        print(f"No baseline at {baseline_path} yet -- nothing to compare, treating as pass.")
         return 0
 
-    old = json.loads(BASELINE_PATH.read_text(encoding="utf-8"))
+    # utf-8-sig: tolerate a byte-order mark, which Windows shells add when a
+    # baseline is produced with `git show ... > file`.
+    old = json.loads(baseline_path.read_text(encoding="utf-8-sig"))
     new = _load_current_schema()
 
     violations: list[str] = []
@@ -99,4 +116,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

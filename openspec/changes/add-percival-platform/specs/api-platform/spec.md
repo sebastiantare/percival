@@ -12,7 +12,7 @@ Every resource (session, transcript, extraction, note, template, output) SHALL b
 - **THEN** the API returns 404 (not 403), revealing nothing about the resource's existence
 
 ### Requirement: API-key authentication
-The system SHALL authenticate clients via per-tenant API keys presented as bearer credentials. Keys SHALL be scoped (e.g. `sessions:write`, `templates:manage`, `analytics:read`), individually revocable, stored only as salted hashes, and rotatable without downtime (multiple concurrent active keys per tenant).
+The system SHALL authenticate clients via per-tenant API keys presented as bearer credentials. Keys SHALL be scoped (e.g. `sessions:write`, `templates:write`, `analytics:read`), individually revocable, stored only as salted hashes, and rotatable without downtime (multiple concurrent active keys per tenant).
 
 #### Scenario: Revoked key rejected
 - **WHEN** a request uses a key revoked moments earlier

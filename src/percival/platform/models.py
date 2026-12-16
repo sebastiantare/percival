@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import ARRAY, Boolean, DateTime, ForeignKey, String
+from sqlalchemy import ARRAY, Boolean, DateTime, ForeignKey, String, false
 from sqlalchemy.orm import Mapped, mapped_column
 
 from percival.db.base import Base, IdMixin, TenantScopedModel, TimestampMixin
@@ -15,6 +15,12 @@ class Tenant(Base, IdMixin, TimestampMixin):
 
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    # specs/compliance-security: Patient-consent tracking. When set, audio
+    # is refused (batch upload, stream handshake) for a session without a
+    # consent attestation -- compliance/consent.py. Off by default.
+    consent_required: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=false(), nullable=False
+    )
 
 
 class ApiKey(Base, TenantScopedModel, TimestampMixin):

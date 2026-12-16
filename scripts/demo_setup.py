@@ -1,0 +1,194 @@
+"""Demo tenant, API key and clinic template for the browser demo
+(web/consulta.html) -- called by scripts/demo.ps1 once the API is up. Dev only.
+
+Idempotent across runs:
+- the tenant (consent_required: audio is refused without a consent
+  attestation, so the demo shows the product enforcing it) and its API key
+  are created once, by scripts/create_tenant.py's create_tenant(), and kept
+  in the state file (gitignored; the raw key cannot be recovered from the
+  database). Later runs reuse them while the key still authenticates, has
+  the scopes the page needs and its tenant still requires consent;
+- the clinic's report format (docs/examples/informe-consulta-ambulatoria
+  .template.json) is registered through the running API, which answers 200
+  with the existing version when the content is unchanged;
+- web/demo.local.js (gitignored) is rewritten with the connection settings
+  the page reads (window.PERCIVAL_DEMO).
+
+Prints what it reused or created, never the key.
+
+Usage (scripts/demo.ps1 runs it):
+    .venv\\Scripts\\python.exe scripts\\demo_setup.py --api-base http://127.0.0.1:8040
+"""
+
+import argparse
+import asyncio
+import importlib.util
+import json
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+import httpx  # noqa: E402
+
+from percival.config import get_settings  # noqa: E402
+from percival.db.session import get_engine, get_session_factory  # noqa: E402
+from percival.platform.auth import authenticate  # noqa: E402
+from percival.platform.models import Tenant  # noqa: E402
+
+TENANT_NAME = "demo-consulta (local)"
+SCOPES = ["sessions:write", "sessions:read", "templates:write", "usage:read", "audit:read"]
+TEMPLATE_FILE = ROOT / "docs" / "examples" / "informe-consulta-ambulatoria.template.json"
+BUILTIN_TEMPLATE = "soap-json"
+PROFESSIONAL_NAME = "Dr. Andrés Soto"
+SAMPLE_RECORDING_URL = "assets/consulta-ejemplo.wav"
+SAMPLE_RECORDING = ROOT / "web" / SAMPLE_RECORDING_URL
+DEFAULT_STATE = ROOT / ".demo" / "state.json"
+DEFAULT_OUT = ROOT / "web" / "demo.local.js"
+
+
+def _create_tenant_module() -> Any:
+    path = ROOT / "scripts" / "create_tenant.py"
+    spec = importlib.util.spec_from_file_location("create_tenant_for_demo", path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _load_state(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        return {}
+    try:
+        state: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        return {}
+    return state
+
+
+async def _usable(raw_key: str, tenant_id: str) -> str | None:
+    """None when the stored key can serve the demo; otherwise why not."""
+    async with get_session_factory()() as db:
+        record = await authenticate(db, raw_key)
+        if record is None:
+            return "the stored key no longer authenticates"
+        if record.tenant_id != tenant_id:
+            return "the stored key belongs to another tenant"
+        missing = [scope for scope in SCOPES if scope not in record.scopes]
+        if missing:
+            return f"the stored key lacks {', '.join(missing)}"
+        tenant = await db.get(Tenant, tenant_id)
+        await db.commit()
+    if tenant is None or not tenant.is_active:
+        return "the stored tenant is gone or inactive"
+    if not tenant.consent_required:
+        return "the stored tenant does not require consent"
+    return None
+
+
+async def _tenant_and_key(state: dict[str, Any]) -> tuple[str, str, bool]:
+    raw_key = state.get("api_key")
+    tenant_id = state.get("tenant_id")
+    if isinstance(raw_key, str) and isinstance(tenant_id, str):
+        problem = await _usable(raw_key, tenant_id)
+        if problem is None:
+            return tenant_id, raw_key, False
+        print(f"[demo] {problem}; creating a new demo tenant.")
+    module = _create_tenant_module()
+    tenant, issued = await module.create_tenant(
+        name=TENANT_NAME, scopes=list(SCOPES), consent_required=True
+    )
+    return str(tenant.id), str(issued.raw_key), True
+
+
+def _register_template(api_base: str, raw_key: str) -> tuple[str, int, bool]:
+    body = json.loads(TEMPLATE_FILE.read_text(encoding="utf-8"))
+    response = httpx.post(
+        f"{api_base}/v1/templates",
+        json=body,
+        headers={"Authorization": f"Bearer {raw_key}"},
+        timeout=30.0,
+    )
+    if response.status_code not in (200, 201):
+        raise SystemExit(
+            f"[demo] Registering the clinic template failed: HTTP {response.status_code} "
+            f"{response.text[:300]}"
+        )
+    registered = response.json()
+    created = bool(registered.get("created", response.status_code == 201))
+    return str(registered["name"]), int(registered["version"]), created
+
+
+def _write_config(path: Path, config: dict[str, Any]) -> None:
+    text = (
+        "// Generated by scripts/demo.ps1 (scripts/demo_setup.py): connection settings of the\n"
+        "// local demo for web/consulta.html. Holds a dev API key -- gitignored, never commit.\n"
+        f"window.PERCIVAL_DEMO = {json.dumps(config, ensure_ascii=False, indent=2)};\n"
+    )
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+async def run(args: argparse.Namespace) -> None:
+    if get_settings().is_production:
+        raise SystemExit("[demo] Refusing to set up the demo tenant with PERCIVAL_ENV=prod.")
+    state = _load_state(args.state)
+    tenant_id, raw_key, created = await _tenant_and_key(state)
+    await get_engine().dispose()
+    print(f"[demo] tenant {tenant_id} ({'created' if created else 'reused'}, consent required)")
+
+    template, version, registered = _register_template(args.api_base, raw_key)
+    print(
+        f"[demo] clinic template {template} v{version} "
+        f"({'registered' if registered else 'already registered, unchanged'})"
+    )
+
+    state.update(
+        {
+            "tenant_id": tenant_id,
+            "api_key": raw_key,
+            "scopes": SCOPES,
+            "template": template,
+            "template_version": version,
+        }
+    )
+    args.state.parent.mkdir(parents=True, exist_ok=True)
+    args.state.write_text(json.dumps(state, indent=2), encoding="utf-8")
+
+    _write_config(
+        args.out,
+        {
+            "apiBase": args.api_base,
+            "apiKey": raw_key,
+            "mode": args.mode,
+            "templateId": template,
+            "templateVersion": version,
+            "builtinTemplate": BUILTIN_TEMPLATE,
+            "professionalName": PROFESSIONAL_NAME,
+            # A real recording to offer in real mode, only if one was added
+            # (the page never probes for it: a 404 would log a console error).
+            "sampleRecording": SAMPLE_RECORDING_URL if SAMPLE_RECORDING.exists() else None,
+            "generatedAt": datetime.now(UTC).isoformat(timespec="seconds"),
+        },
+    )
+    shown = args.out.relative_to(ROOT) if args.out.is_relative_to(ROOT) else args.out
+    print(f"[demo] wrote {shown}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Demo tenant, key and template (dev only).")
+    parser.add_argument("--api-base", required=True, help="e.g. http://127.0.0.1:8040")
+    parser.add_argument("--mode", choices=("scripted", "real"), default="scripted")
+    parser.add_argument("--state", type=Path, default=DEFAULT_STATE)
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    args = parser.parse_args()
+    args.api_base = args.api_base.rstrip("/")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    asyncio.run(run(args))
+
+
+if __name__ == "__main__":
+    main()

@@ -79,6 +79,7 @@ def _load_pcm16_24k() -> bytes:
         return w.readframes(10_000_000)
 
 
+@pytest.mark.live
 @pytest.mark.skipif(not get_settings().openai_api_key, reason="requires OPENAI_API_KEY")
 async def test_realtime_bridge_produces_live_transcript_and_completes_session(
     client: httpx.AsyncClient, ws_client: httpx.AsyncClient, db_session: AsyncSession

@@ -41,8 +41,12 @@ For live sessions the system SHALL produce interim transcript segments while aud
 - **THEN** the client receives interim segments marked `partial: true` and subsequently final segments for the same time range marked `partial: false`
 
 ### Requirement: Segment metadata
-Every final transcript segment SHALL carry: start/end timestamps, speaker label, per-segment confidence score, and word-level timings when the provider supplies them. Segments with confidence below a configurable threshold SHALL be flagged `low_confidence`.
+Every final transcript segment SHALL carry start/end timestamps and a speaker label, and — when the provider supplies them — a per-segment confidence score and word-level timings. The transcript SHALL record where its timestamps came from (`timing_source`: `provider` when the ASR engine returned them, `audio_clock` when the system measured them from the streamed audio, `estimated` when the system approximated them from the text). Segments whose provider-supplied confidence falls below a configurable threshold SHALL be flagged `low_confidence`; a segment with no provider confidence carries a null confidence and is never flagged on that basis.
 
 #### Scenario: Low-confidence flag
 - **WHEN** the ASR engine returns a segment with confidence below the threshold
 - **THEN** the stored segment carries `low_confidence: true` so downstream consumers and reviewers can treat it cautiously
+
+#### Scenario: Provider without timestamps or confidence
+- **WHEN** the configured ASR model returns plain text with no timestamps and no confidence
+- **THEN** the transcript is still segmented, its `timing_source` is `audio_clock` or `estimated`, and each segment's confidence is null rather than a fabricated value

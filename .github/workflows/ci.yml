@@ -52,7 +52,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+          pip install -c constraints.txt -e ".[dev]"
 
       - name: Lint (ruff)
         run: ruff check .
@@ -66,11 +66,46 @@ jobs:
       - name: Apply database migrations
         run: alembic upgrade head
 
+      # The test suite's session fixture creates the audio bucket, so object
+      # storage must be up. MinIO needs a `server` command, which a `services:`
+      # entry cannot pass, hence a plain `docker run`. Credentials and port
+      # match the defaults in src/percival/config.py.
+      - name: Start MinIO
+        run: |
+          docker run -d --name minio -p 59000:9000 \
+            -e MINIO_ROOT_USER=percival \
+            -e MINIO_ROOT_PASSWORD=percival-dev-secret \
+            minio/minio server /data
+          for attempt in $(seq 1 30); do
+            if curl -sf http://localhost:59000/minio/health/ready; then exit 0; fi
+            sleep 1
+          done
+          echo "MinIO did not become ready" >&2
+          exit 1
+
+      # Live provider tests are opt-in (`pytest -m live`) and never run here.
       - name: Run tests
         run: pytest
 
-      - name: Export OpenAPI schema
-        run: python scripts/export_openapi.py
-
+      # Compare against the BASE branch's baseline on pull requests: a PR that
+      # regenerates openapi.json must not be able to approve its own breaking
+      # change. (Exporting first and then checking, as this workflow used to,
+      # compared the schema with itself and could never fail.)
       - name: Check additive-only OpenAPI contract
-        run: python scripts/check_openapi_additive.py
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch --depth=1 origin "${{ github.base_ref }}"
+            if git show "origin/${{ github.base_ref }}:openapi.json" > /tmp/openapi-base.json 2>/dev/null; then
+              python scripts/check_openapi_additive.py --baseline /tmp/openapi-base.json
+            else
+              echo "No baseline on the base branch yet; checking against the committed one."
+              python scripts/check_openapi_additive.py
+            fi
+          else
+            python scripts/check_openapi_additive.py
+          fi
+
+      - name: Committed OpenAPI baseline is up to date
+        run: |
+          python scripts/export_openapi.py
+          git diff --exit-code openapi.json

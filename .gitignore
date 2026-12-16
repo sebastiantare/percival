@@ -13,9 +13,15 @@ htmlcov/
 .env
 .env.*
 !.env.example
+!.env.prod.example
 
 # Portable dev stack (downloaded binaries + data)
 .devstack/
+
+# Browser demo launcher (scripts/demo.ps1): logs, PIDs, demo tenant state and
+# the generated page config, which holds a dev API key
+.demo/
+web/demo.local.js
 
 # Raw source data (large)
 asrOutput.json

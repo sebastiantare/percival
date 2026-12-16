@@ -36,6 +36,7 @@ async def client() -> httpx.AsyncClient:
     return httpx.AsyncClient(transport=transport, base_url="http://test")
 
 
+@pytest.mark.live
 @pytest.mark.skipif(not get_settings().openai_api_key, reason="requires OPENAI_API_KEY")
 async def test_batch_upload_pipeline_produces_transcript_and_completes_session(
     client: httpx.AsyncClient, db_session: AsyncSession

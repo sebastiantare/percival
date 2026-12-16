@@ -1,6 +1,130 @@
 {
   "components": {
     "schemas": {
+      "AddendumRequest": {
+        "properties": {
+          "content": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "professional_ref": {
+            "description": "The client's reference for the professional acting (decision B7: trusted under the tenant's API key; the backend does not authenticate professionals).",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Professional Ref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "content",
+          "professional_ref"
+        ],
+        "title": "AddendumRequest",
+        "type": "object"
+      },
+      "AddendumResponse": {
+        "properties": {
+          "author_ref": {
+            "title": "Author Ref",
+            "type": "string"
+          },
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "note_id": {
+            "title": "Note Id",
+            "type": "string"
+          },
+          "sequence": {
+            "title": "Sequence",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "note_id",
+          "sequence",
+          "content",
+          "author_ref",
+          "created_at"
+        ],
+        "title": "AddendumResponse",
+        "type": "object"
+      },
+      "Allergy": {
+        "additionalProperties": false,
+        "properties": {
+          "reaction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Sourced_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "substance": {
+            "$ref": "#/components/schemas/Sourced_str_"
+          }
+        },
+        "required": [
+          "substance"
+        ],
+        "title": "Allergy",
+        "type": "object"
+      },
+      "BloodPressure": {
+        "additionalProperties": false,
+        "properties": {
+          "diastolic": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Diastolic"
+          },
+          "systolic": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Systolic"
+          },
+          "unit": {
+            "const": "mmHg",
+            "default": "mmHg",
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "systolic",
+          "diastolic"
+        ],
+        "title": "BloodPressure",
+        "type": "object"
+      },
       "Body_upload_session_audio_v1_sessions__session_id__audio_post": {
         "properties": {
           "file": {
@@ -15,6 +139,185 @@
         "title": "Body_upload_session_audio_v1_sessions__session_id__audio_post",
         "type": "object"
       },
+      "CitedFact": {
+        "additionalProperties": false,
+        "description": "One extraction fact a section draws on.",
+        "properties": {
+          "needs_review": {
+            "title": "Needs Review",
+            "type": "boolean"
+          },
+          "path": {
+            "description": "Path of the fact in the extraction payload, e.g. \"plan.prescribed_medications[0].dose\".",
+            "title": "Path",
+            "type": "string"
+          },
+          "spans": {
+            "description": "Transcript segment ids the fact cites.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Spans",
+            "type": "array"
+          }
+        },
+        "required": [
+          "path",
+          "spans",
+          "needs_review"
+        ],
+        "title": "CitedFact",
+        "type": "object"
+      },
+      "ClinicalExtraction": {
+        "additionalProperties": false,
+        "description": "The canonical structured representation of one consultation.",
+        "properties": {
+          "allergies": {
+            "items": {
+              "$ref": "#/components/schemas/Allergy"
+            },
+            "title": "Allergies",
+            "type": "array"
+          },
+          "assessment": {
+            "items": {
+              "$ref": "#/components/schemas/Diagnosis"
+            },
+            "title": "Assessment",
+            "type": "array"
+          },
+          "chief_complaint": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Sourced_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "current_medications": {
+            "items": {
+              "$ref": "#/components/schemas/Medication"
+            },
+            "title": "Current Medications",
+            "type": "array"
+          },
+          "family_history": {
+            "items": {
+              "$ref": "#/components/schemas/FamilyHistoryItem"
+            },
+            "title": "Family History",
+            "type": "array"
+          },
+          "history_of_present_illness": {
+            "items": {
+              "$ref": "#/components/schemas/Sourced_str_"
+            },
+            "title": "History Of Present Illness",
+            "type": "array"
+          },
+          "no_known_allergies": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Sourced_bool_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "patient_education": {
+            "items": {
+              "$ref": "#/components/schemas/Sourced_str_"
+            },
+            "title": "Patient Education",
+            "type": "array"
+          },
+          "personal_pathological_history": {
+            "items": {
+              "$ref": "#/components/schemas/Sourced_str_"
+            },
+            "title": "Personal Pathological History",
+            "type": "array"
+          },
+          "physical_examination": {
+            "items": {
+              "$ref": "#/components/schemas/Sourced_str_"
+            },
+            "title": "Physical Examination",
+            "type": "array"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/Plan"
+          },
+          "symptoms": {
+            "items": {
+              "$ref": "#/components/schemas/Symptom"
+            },
+            "title": "Symptoms",
+            "type": "array"
+          },
+          "vital_signs": {
+            "$ref": "#/components/schemas/VitalSigns"
+          }
+        },
+        "title": "ClinicalExtraction",
+        "type": "object"
+      },
+      "CodeCandidate": {
+        "additionalProperties": false,
+        "description": "Advisory classification candidate (CIE-10 coding, task 3.7 -- not\nimplemented yet; see extraction/coding.py).",
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "display": {
+            "title": "Display",
+            "type": "string"
+          },
+          "system": {
+            "const": "CIE-10",
+            "default": "CIE-10",
+            "title": "System",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "display",
+          "confidence"
+        ],
+        "title": "CodeCandidate",
+        "type": "object"
+      },
+      "ConsentAttestationRequest": {
+        "properties": {
+          "consent_method": {
+            "anyOf": [
+              {
+                "maxLength": 50,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How consent was obtained, e.g. `verbal` or `written` (your label).",
+            "title": "Consent Method"
+          }
+        },
+        "title": "ConsentAttestationRequest",
+        "type": "object"
+      },
       "ConsultationMode": {
         "enum": [
           "presential",
@@ -22,6 +325,39 @@
         ],
         "title": "ConsultationMode",
         "type": "string"
+      },
+      "CostBreakdown": {
+        "properties": {
+          "extraction": {
+            "title": "Extraction",
+            "type": "number"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "number"
+          },
+          "templates": {
+            "default": 0.0,
+            "title": "Templates",
+            "type": "number"
+          },
+          "total": {
+            "title": "Total",
+            "type": "number"
+          },
+          "transcription": {
+            "title": "Transcription",
+            "type": "number"
+          }
+        },
+        "required": [
+          "transcription",
+          "extraction",
+          "notes",
+          "total"
+        ],
+        "title": "CostBreakdown",
+        "type": "object"
       },
       "CreateSessionRequest": {
         "properties": {
@@ -76,6 +412,887 @@
         "title": "CreateSessionRequest",
         "type": "object"
       },
+      "Diagnosis": {
+        "additionalProperties": false,
+        "properties": {
+          "code_candidates": {
+            "items": {
+              "$ref": "#/components/schemas/CodeCandidate"
+            },
+            "title": "Code Candidates",
+            "type": "array"
+          },
+          "description": {
+            "$ref": "#/components/schemas/Sourced_str_"
+          }
+        },
+        "required": [
+          "description"
+        ],
+        "title": "Diagnosis",
+        "type": "object"
+      },
+      "DiscardedCitation": {
+        "additionalProperties": false,
+        "description": "A citation (or a section's unsupported text) the stage removed:\nwhere and why, never the text itself.",
+        "properties": {
+          "path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Path"
+          },
+          "reason": {
+            "enum": [
+              "unknown_fact_path",
+              "malformed_fact_path",
+              "unsupported_content"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "section": {
+            "title": "Section",
+            "type": "string"
+          }
+        },
+        "required": [
+          "section",
+          "reason"
+        ],
+        "title": "DiscardedCitation",
+        "type": "object"
+      },
+      "DroppedFactResponse": {
+        "description": "A fact the grounding check removed: where it was and why (never its value).",
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "reason"
+        ],
+        "title": "DroppedFactResponse",
+        "type": "object"
+      },
+      "DryRunError": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "DryRunError",
+        "type": "object"
+      },
+      "DryRunModelStatus": {
+        "properties": {
+          "calls": {
+            "default": 0,
+            "title": "Calls",
+            "type": "integer"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "role": {
+            "const": "llm.templates",
+            "default": "llm.templates",
+            "title": "Role",
+            "type": "string"
+          },
+          "status": {
+            "description": "not_needed: every field is bound (or a built-in); used: the mapper ran; unavailable: it could not be called and the fields it fills are listed as model_unavailable.",
+            "enum": [
+              "not_needed",
+              "used",
+              "skipped_no_facts",
+              "unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "DryRunModelStatus",
+        "type": "object"
+      },
+      "DryRunRequest": {
+        "properties": {
+          "draft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TemplateDraft"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A template definition to try without storing it."
+          },
+          "template": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A stored template's name (or a built-in's). Give this or `draft`.",
+            "title": "Template"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Stored version; latest if omitted.",
+            "title": "Version"
+          }
+        },
+        "title": "DryRunRequest",
+        "type": "object"
+      },
+      "DryRunResponse": {
+        "properties": {
+          "billable": {
+            "const": false,
+            "default": false,
+            "title": "Billable",
+            "type": "boolean"
+          },
+          "builtin": {
+            "title": "Builtin",
+            "type": "boolean"
+          },
+          "discarded_citations": {
+            "items": {
+              "$ref": "#/components/schemas/OutputDiscardedCitation"
+            },
+            "title": "Discarded Citations",
+            "type": "array"
+          },
+          "document": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The rendered document; null when it could not be produced (see `error`).",
+            "title": "Document"
+          },
+          "draft": {
+            "title": "Draft",
+            "type": "boolean"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DryRunError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "field_provenance": {
+            "items": {
+              "$ref": "#/components/schemas/FieldProvenance"
+            },
+            "title": "Field Provenance",
+            "type": "array"
+          },
+          "model": {
+            "$ref": "#/components/schemas/DryRunModelStatus"
+          },
+          "sample": {
+            "$ref": "#/components/schemas/SampleSessionResponse"
+          },
+          "stored": {
+            "const": false,
+            "default": false,
+            "title": "Stored",
+            "type": "boolean"
+          },
+          "template": {
+            "title": "Template",
+            "type": "string"
+          },
+          "unmapped_fields": {
+            "items": {
+              "$ref": "#/components/schemas/UnmappedField"
+            },
+            "title": "Unmapped Fields",
+            "type": "array"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null for a draft.",
+            "title": "Version"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/TemplateProblem"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "template",
+          "builtin",
+          "draft",
+          "document",
+          "unmapped_fields",
+          "field_provenance",
+          "discarded_citations",
+          "warnings",
+          "model",
+          "sample"
+        ],
+        "title": "DryRunResponse",
+        "type": "object"
+      },
+      "ExtractionProvenance": {
+        "description": "Which model and prompt produced the version (absent when no model\nwas called, e.g. an empty transcript).",
+        "properties": {
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "profile_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile Key"
+          },
+          "prompt_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Name"
+          },
+          "prompt_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Version"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider"
+          },
+          "requested_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Model"
+          }
+        },
+        "title": "ExtractionProvenance",
+        "type": "object"
+      },
+      "ExtractionRerunResponse": {
+        "properties": {
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "status": {
+            "const": "queued",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "status",
+          "job_id"
+        ],
+        "title": "ExtractionRerunResponse",
+        "type": "object"
+      },
+      "ExtractionResponse": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "dropped_facts": {
+            "items": {
+              "$ref": "#/components/schemas/DroppedFactResponse"
+            },
+            "title": "Dropped Facts",
+            "type": "array"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClinicalExtraction"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ExtractionProvenance"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/ExtractionSummary"
+          },
+          "transcript_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transcript Id"
+          },
+          "transcript_review": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TranscriptReviewResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "trigger": {
+            "enum": [
+              "auto",
+              "rerun"
+            ],
+            "title": "Trigger",
+            "type": "string"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/ExtractionUsage"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "session_id",
+          "version",
+          "status",
+          "trigger",
+          "created_at",
+          "summary",
+          "provenance",
+          "dropped_facts",
+          "usage"
+        ],
+        "title": "ExtractionResponse",
+        "type": "object"
+      },
+      "ExtractionSummary": {
+        "properties": {
+          "dropped_count": {
+            "title": "Dropped Count",
+            "type": "integer"
+          },
+          "fact_count": {
+            "title": "Fact Count",
+            "type": "integer"
+          },
+          "needs_review_count": {
+            "title": "Needs Review Count",
+            "type": "integer"
+          },
+          "overall_confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overall Confidence"
+          },
+          "transcript_issue_count": {
+            "default": 0,
+            "title": "Transcript Issue Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "fact_count",
+          "needs_review_count",
+          "dropped_count"
+        ],
+        "title": "ExtractionSummary",
+        "type": "object"
+      },
+      "ExtractionUsage": {
+        "properties": {
+          "cache_creation_input_tokens": {
+            "title": "Cache Creation Input Tokens",
+            "type": "integer"
+          },
+          "cache_read_input_tokens": {
+            "title": "Cache Read Input Tokens",
+            "type": "integer"
+          },
+          "cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Usd"
+          },
+          "input_tokens": {
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "latency_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Seconds"
+          },
+          "llm_attempts": {
+            "title": "Llm Attempts",
+            "type": "integer"
+          },
+          "output_tokens": {
+            "title": "Output Tokens",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "input_tokens",
+          "output_tokens",
+          "cache_read_input_tokens",
+          "cache_creation_input_tokens",
+          "llm_attempts"
+        ],
+        "title": "ExtractionUsage",
+        "type": "object"
+      },
+      "ExtractionVersionResponse": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ExtractionProvenance"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/ExtractionSummary"
+          },
+          "transcript_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transcript Id"
+          },
+          "trigger": {
+            "enum": [
+              "auto",
+              "rerun"
+            ],
+            "title": "Trigger",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "session_id",
+          "version",
+          "status",
+          "trigger",
+          "created_at",
+          "summary",
+          "provenance"
+        ],
+        "title": "ExtractionVersionResponse",
+        "type": "object"
+      },
+      "ExtractionVersionsResponse": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/ExtractionVersionResponse"
+            },
+            "title": "Versions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "session_id",
+          "versions"
+        ],
+        "title": "ExtractionVersionsResponse",
+        "type": "object"
+      },
+      "FamilyHistoryItem": {
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "$ref": "#/components/schemas/Sourced_str_"
+          },
+          "relative": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Sourced_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "condition"
+        ],
+        "title": "FamilyHistoryItem",
+        "type": "object"
+      },
+      "FeatureCounts": {
+        "properties": {
+          "extraction": {
+            "description": "Completed extraction versions (re-runs included).",
+            "title": "Extraction",
+            "type": "integer"
+          },
+          "extraction_failed": {
+            "description": "Extraction versions stored as failed.",
+            "title": "Extraction Failed",
+            "type": "integer"
+          },
+          "note_generated": {
+            "description": "Notes generated (one AI draft each).",
+            "title": "Note Generated",
+            "type": "integer"
+          },
+          "note_signed": {
+            "description": "Notes signed in the period.",
+            "title": "Note Signed",
+            "type": "integer"
+          },
+          "template_output": {
+            "default": 0,
+            "description": "Template outputs produced (built-ins included).",
+            "title": "Template Output",
+            "type": "integer"
+          },
+          "transcription": {
+            "description": "Transcripts produced.",
+            "title": "Transcription",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "transcription",
+          "extraction",
+          "extraction_failed",
+          "note_generated",
+          "note_signed"
+        ],
+        "title": "FeatureCounts",
+        "type": "object"
+      },
+      "FieldCitation": {
+        "additionalProperties": false,
+        "description": "One extraction fact a field was built from.",
+        "properties": {
+          "needs_review": {
+            "title": "Needs Review",
+            "type": "boolean"
+          },
+          "path": {
+            "description": "Fact path in the extraction payload, e.g. \"allergies[0].substance\".",
+            "title": "Path",
+            "type": "string"
+          },
+          "spans": {
+            "description": "Transcript segment ids the fact cites.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Spans",
+            "type": "array"
+          }
+        },
+        "required": [
+          "path",
+          "spans",
+          "needs_review"
+        ],
+        "title": "FieldCitation",
+        "type": "object"
+      },
+      "FieldProvenance": {
+        "additionalProperties": false,
+        "properties": {
+          "binding": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The field's x-percival-source, when it has one.",
+            "title": "Binding"
+          },
+          "cited_facts": {
+            "items": {
+              "$ref": "#/components/schemas/FieldCitation"
+            },
+            "title": "Cited Facts",
+            "type": "array"
+          },
+          "needs_review": {
+            "title": "Needs Review",
+            "type": "boolean"
+          },
+          "path": {
+            "description": "Template field path.",
+            "title": "Path",
+            "type": "string"
+          },
+          "review_reasons": {
+            "items": {
+              "enum": [
+                "fact_needs_review",
+                "number_not_in_cited_facts",
+                "citations_discarded"
+              ],
+              "type": "string"
+            },
+            "title": "Review Reasons",
+            "type": "array"
+          },
+          "source": {
+            "enum": [
+              "binding",
+              "session",
+              "note",
+              "model",
+              "builtin"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "spans": {
+            "description": "Transcript segment ids supporting the field: the union of its cited facts' spans.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Spans",
+            "type": "array"
+          }
+        },
+        "required": [
+          "path",
+          "source",
+          "cited_facts",
+          "spans",
+          "needs_review",
+          "review_reasons"
+        ],
+        "title": "FieldProvenance",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -87,6 +1304,1593 @@
           }
         },
         "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "LensResponse": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/LensSectionResponse"
+            },
+            "title": "Sections",
+            "type": "array"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "version",
+          "name",
+          "description",
+          "sections"
+        ],
+        "title": "LensResponse",
+        "type": "object"
+      },
+      "LensSectionResponse": {
+        "properties": {
+          "heading": {
+            "title": "Heading",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "heading"
+        ],
+        "title": "LensSectionResponse",
+        "type": "object"
+      },
+      "LensesResponse": {
+        "properties": {
+          "default": {
+            "title": "Default",
+            "type": "string"
+          },
+          "lenses": {
+            "items": {
+              "$ref": "#/components/schemas/LensResponse"
+            },
+            "title": "Lenses",
+            "type": "array"
+          }
+        },
+        "required": [
+          "default",
+          "lenses"
+        ],
+        "title": "LensesResponse",
+        "type": "object"
+      },
+      "Measurement": {
+        "additionalProperties": false,
+        "description": "A single numeric vital sign with its unit (e.g. 63 bpm, 36.8 \u00b0C).",
+        "properties": {
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ],
+        "title": "Measurement",
+        "type": "object"
+      },
+      "Medication": {
+        "additionalProperties": false,
+        "properties": {
+          "dose": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Sourced_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Sourced_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "frequency": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Sourced_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "$ref": "#/components/schemas/Sourced_str_"
+          },
+          "normalization": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MedicationNormalization"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "route": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Sourced_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "Medication",
+        "type": "object"
+      },
+      "MedicationNormalization": {
+        "additionalProperties": false,
+        "description": "Advisory: the stated name matched the session's locale pack.",
+        "properties": {
+          "generic_name": {
+            "title": "Generic Name",
+            "type": "string"
+          },
+          "match_type": {
+            "enum": [
+              "brand",
+              "generic"
+            ],
+            "title": "Match Type",
+            "type": "string"
+          },
+          "matched_term": {
+            "title": "Matched Term",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "generic_name",
+          "matched_term",
+          "match_type",
+          "source"
+        ],
+        "title": "MedicationNormalization",
+        "type": "object"
+      },
+      "ModelRun": {
+        "description": "One stored artifact produced by an LLM stage: an extraction version,\na note's AI draft, or a template output.",
+        "properties": {
+          "artifact_id": {
+            "description": "The extraction id, the note id, or the output id.",
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "cache_creation_input_tokens": {
+            "title": "Cache Creation Input Tokens",
+            "type": "integer"
+          },
+          "cache_read_input_tokens": {
+            "title": "Cache Read Input Tokens",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "estimated_cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Cost Usd"
+          },
+          "input_tokens": {
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "lens": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Notes only: the lens of the note.",
+            "title": "Lens"
+          },
+          "llm_attempts": {
+            "title": "Llm Attempts",
+            "type": "integer"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "model_called": {
+            "description": "False when the stage stored its artifact without calling a model.",
+            "title": "Model Called",
+            "type": "boolean"
+          },
+          "output_tokens": {
+            "title": "Output Tokens",
+            "type": "integer"
+          },
+          "priced": {
+            "title": "Priced",
+            "type": "boolean"
+          },
+          "profile_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile Key"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider"
+          },
+          "status": {
+            "description": "extraction: completed | failed; note: draft | signed; output: ready.",
+            "title": "Status",
+            "type": "string"
+          },
+          "step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Extraction only: 'transcript_review' for the transcript review call stored with the version (its own model and cost); absent for the extraction call.",
+            "title": "Step"
+          },
+          "template": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Template outputs only: the template name.",
+            "title": "Template"
+          },
+          "version": {
+            "description": "Extraction or note version; template version for outputs.",
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "version",
+          "status",
+          "created_at",
+          "model_called",
+          "input_tokens",
+          "output_tokens",
+          "cache_read_input_tokens",
+          "cache_creation_input_tokens",
+          "llm_attempts",
+          "estimated_cost_usd",
+          "priced"
+        ],
+        "title": "ModelRun",
+        "type": "object"
+      },
+      "NoteGenerationRequest": {
+        "properties": {
+          "lens": {
+            "anyOf": [
+              {
+                "maxLength": 50,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Lens key (GET /v1/note-lenses). The default lens (soap) when omitted.",
+            "title": "Lens"
+          }
+        },
+        "title": "NoteGenerationRequest",
+        "type": "object"
+      },
+      "NoteGenerationResponse": {
+        "properties": {
+          "extraction_id": {
+            "title": "Extraction Id",
+            "type": "string"
+          },
+          "extraction_version": {
+            "title": "Extraction Version",
+            "type": "integer"
+          },
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          },
+          "lens": {
+            "title": "Lens",
+            "type": "string"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "status": {
+            "const": "queued",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "status",
+          "job_id",
+          "lens",
+          "extraction_id",
+          "extraction_version"
+        ],
+        "title": "NoteGenerationResponse",
+        "type": "object"
+      },
+      "NoteProvenance": {
+        "description": "Which model and prompt produced the AI draft (absent for edits and\nfor a draft built without a model call).",
+        "properties": {
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "profile_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile Key"
+          },
+          "prompt_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Name"
+          },
+          "prompt_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Version"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider"
+          },
+          "requested_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Model"
+          }
+        },
+        "title": "NoteProvenance",
+        "type": "object"
+      },
+      "NoteResponse": {
+        "properties": {
+          "addenda": {
+            "items": {
+              "$ref": "#/components/schemas/AddendumResponse"
+            },
+            "title": "Addenda",
+            "type": "array"
+          },
+          "author": {
+            "$ref": "#/components/schemas/NoteVersionAuthor"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "current_version": {
+            "title": "Current Version",
+            "type": "integer"
+          },
+          "discarded_citations": {
+            "items": {
+              "$ref": "#/components/schemas/DiscardedCitation"
+            },
+            "title": "Discarded Citations",
+            "type": "array"
+          },
+          "extraction_id": {
+            "title": "Extraction Id",
+            "type": "string"
+          },
+          "extraction_version": {
+            "title": "Extraction Version",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "lens": {
+            "title": "Lens",
+            "type": "string"
+          },
+          "lens_version": {
+            "title": "Lens Version",
+            "type": "integer"
+          },
+          "needs_review_count": {
+            "title": "Needs Review Count",
+            "type": "integer"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/NoteProvenance"
+          },
+          "review_section_keys": {
+            "description": "Sections that should be checked before signing (needs_review).",
+            "items": {
+              "type": "string"
+            },
+            "title": "Review Section Keys",
+            "type": "array"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/NoteSection"
+            },
+            "title": "Sections",
+            "type": "array"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "signed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signed At"
+          },
+          "signed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signed By"
+          },
+          "signed_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signed Version"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "signed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "trigger": {
+            "enum": [
+              "auto",
+              "request"
+            ],
+            "title": "Trigger",
+            "type": "string"
+          },
+          "uncited_facts": {
+            "description": "Paths of extraction facts that no section of the AI draft cites.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Uncited Facts",
+            "type": "array"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/NoteUsage"
+          },
+          "version": {
+            "description": "The version shown (the current one unless ?version=).",
+            "title": "Version",
+            "type": "integer"
+          },
+          "version_created_at": {
+            "format": "date-time",
+            "title": "Version Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "session_id",
+          "lens",
+          "lens_version",
+          "title",
+          "status",
+          "trigger",
+          "extraction_id",
+          "extraction_version",
+          "current_version",
+          "needs_review_count",
+          "created_at",
+          "updated_at",
+          "version",
+          "version_created_at",
+          "author",
+          "review_section_keys",
+          "sections",
+          "addenda",
+          "discarded_citations",
+          "uncited_facts",
+          "provenance",
+          "usage"
+        ],
+        "title": "NoteResponse",
+        "type": "object"
+      },
+      "NoteSection": {
+        "additionalProperties": false,
+        "properties": {
+          "authorship": {
+            "enum": [
+              "ai",
+              "human_edited",
+              "human_added"
+            ],
+            "title": "Authorship",
+            "type": "string"
+          },
+          "cited_facts": {
+            "items": {
+              "$ref": "#/components/schemas/CitedFact"
+            },
+            "title": "Cited Facts",
+            "type": "array"
+          },
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "heading": {
+            "title": "Heading",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "needs_review": {
+            "title": "Needs Review",
+            "type": "boolean"
+          },
+          "needs_review_count": {
+            "description": "Cited facts flagged needs_review by the extraction.",
+            "title": "Needs Review Count",
+            "type": "integer"
+          },
+          "provenance_spans": {
+            "description": "Transcript segment ids supporting the section: the union of its cited facts' spans.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Provenance Spans",
+            "type": "array"
+          },
+          "review_reasons": {
+            "items": {
+              "enum": [
+                "fact_needs_review",
+                "number_not_in_cited_facts",
+                "citations_discarded"
+              ],
+              "type": "string"
+            },
+            "title": "Review Reasons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "key",
+          "heading",
+          "content",
+          "authorship",
+          "provenance_spans",
+          "cited_facts",
+          "needs_review",
+          "needs_review_count",
+          "review_reasons"
+        ],
+        "title": "NoteSection",
+        "type": "object"
+      },
+      "NoteSummary": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "current_version": {
+            "title": "Current Version",
+            "type": "integer"
+          },
+          "extraction_id": {
+            "title": "Extraction Id",
+            "type": "string"
+          },
+          "extraction_version": {
+            "title": "Extraction Version",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "lens": {
+            "title": "Lens",
+            "type": "string"
+          },
+          "lens_version": {
+            "title": "Lens Version",
+            "type": "integer"
+          },
+          "needs_review_count": {
+            "title": "Needs Review Count",
+            "type": "integer"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "signed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signed At"
+          },
+          "signed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signed By"
+          },
+          "signed_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signed Version"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "signed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "trigger": {
+            "enum": [
+              "auto",
+              "request"
+            ],
+            "title": "Trigger",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "session_id",
+          "lens",
+          "lens_version",
+          "title",
+          "status",
+          "trigger",
+          "extraction_id",
+          "extraction_version",
+          "current_version",
+          "needs_review_count",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "NoteSummary",
+        "type": "object"
+      },
+      "NoteUsage": {
+        "properties": {
+          "cache_creation_input_tokens": {
+            "title": "Cache Creation Input Tokens",
+            "type": "integer"
+          },
+          "cache_read_input_tokens": {
+            "title": "Cache Read Input Tokens",
+            "type": "integer"
+          },
+          "cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Usd"
+          },
+          "input_tokens": {
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "latency_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Seconds"
+          },
+          "llm_attempts": {
+            "title": "Llm Attempts",
+            "type": "integer"
+          },
+          "output_tokens": {
+            "title": "Output Tokens",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "input_tokens",
+          "output_tokens",
+          "cache_read_input_tokens",
+          "cache_creation_input_tokens",
+          "llm_attempts"
+        ],
+        "title": "NoteUsage",
+        "type": "object"
+      },
+      "NoteVersionAuthor": {
+        "description": "Who produced a version: the AI draft, or a professional's edit.",
+        "properties": {
+          "change_kind": {
+            "enum": [
+              "generated",
+              "section_edited",
+              "section_added"
+            ],
+            "title": "Change Kind",
+            "type": "string"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref"
+          },
+          "section_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Key"
+          },
+          "type": {
+            "enum": [
+              "ai",
+              "professional"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "change_kind"
+        ],
+        "title": "NoteVersionAuthor",
+        "type": "object"
+      },
+      "NoteVersionSummary": {
+        "properties": {
+          "author": {
+            "$ref": "#/components/schemas/NoteVersionAuthor"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "needs_review_count": {
+            "title": "Needs Review Count",
+            "type": "integer"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/NoteProvenance"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "created_at",
+          "author",
+          "needs_review_count",
+          "provenance"
+        ],
+        "title": "NoteVersionSummary",
+        "type": "object"
+      },
+      "NoteVersionsResponse": {
+        "properties": {
+          "current_version": {
+            "title": "Current Version",
+            "type": "integer"
+          },
+          "note_id": {
+            "title": "Note Id",
+            "type": "string"
+          },
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/NoteVersionSummary"
+            },
+            "title": "Versions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "note_id",
+          "current_version",
+          "versions"
+        ],
+        "title": "NoteVersionsResponse",
+        "type": "object"
+      },
+      "OutputDiscardedCitation": {
+        "additionalProperties": false,
+        "description": "A citation the mapper made that names no extraction fact: where, and\nthe path when it is well-formed (never free text).",
+        "properties": {
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Path"
+          },
+          "reason": {
+            "enum": [
+              "unknown_fact_path",
+              "malformed_fact_path"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "reason"
+        ],
+        "title": "OutputDiscardedCitation",
+        "type": "object"
+      },
+      "OutputLLMProvenance": {
+        "description": "Which model and prompt filled the mapper fields (absent when no model\nwas called).",
+        "properties": {
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "profile_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile Key"
+          },
+          "prompt_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Name"
+          },
+          "prompt_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Version"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider"
+          },
+          "requested_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Model"
+          }
+        },
+        "title": "OutputLLMProvenance",
+        "type": "object"
+      },
+      "OutputProvenanceResponse": {
+        "properties": {
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field"
+          },
+          "fields": {
+            "description": "Provenance of the filled fields selected.",
+            "items": {
+              "$ref": "#/components/schemas/FieldProvenance"
+            },
+            "title": "Fields",
+            "type": "array"
+          },
+          "output_id": {
+            "title": "Output Id",
+            "type": "string"
+          },
+          "segments": {
+            "description": "The transcript segments behind the selected fields, in transcript order.",
+            "items": {
+              "$ref": "#/components/schemas/TranscriptSegmentResponse"
+            },
+            "title": "Segments",
+            "type": "array"
+          },
+          "unmapped_fields": {
+            "description": "Empty fields selected, with why they are empty.",
+            "items": {
+              "$ref": "#/components/schemas/UnmappedField"
+            },
+            "title": "Unmapped Fields",
+            "type": "array"
+          }
+        },
+        "required": [
+          "output_id",
+          "fields",
+          "unmapped_fields",
+          "segments"
+        ],
+        "title": "OutputProvenanceResponse",
+        "type": "object"
+      },
+      "OutputQueuedResponse": {
+        "properties": {
+          "extraction_id": {
+            "title": "Extraction Id",
+            "type": "string"
+          },
+          "extraction_version": {
+            "title": "Extraction Version",
+            "type": "integer"
+          },
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          },
+          "output_id": {
+            "description": "The id the output will have once stored.",
+            "title": "Output Id",
+            "type": "string"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "status": {
+            "const": "queued",
+            "title": "Status",
+            "type": "string"
+          },
+          "template": {
+            "title": "Template",
+            "type": "string"
+          },
+          "template_version": {
+            "title": "Template Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "session_id",
+          "output_id",
+          "status",
+          "job_id",
+          "template",
+          "template_version",
+          "extraction_id",
+          "extraction_version"
+        ],
+        "title": "OutputQueuedResponse",
+        "type": "object"
+      },
+      "OutputRequest": {
+        "properties": {
+          "template": {
+            "description": "A built-in (soap-json, note-text, full-extraction) or one of your templates.",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Template",
+            "type": "string"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Default: the latest version.",
+            "title": "Version"
+          }
+        },
+        "required": [
+          "template"
+        ],
+        "title": "OutputRequest",
+        "type": "object"
+      },
+      "OutputResponse": {
+        "properties": {
+          "builtin": {
+            "title": "Builtin",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "discarded_citations": {
+            "items": {
+              "$ref": "#/components/schemas/OutputDiscardedCitation"
+            },
+            "title": "Discarded Citations",
+            "type": "array"
+          },
+          "document": {
+            "additionalProperties": true,
+            "description": "Conforms to the template's JSON Schema.",
+            "title": "Document",
+            "type": "object"
+          },
+          "extraction_id": {
+            "title": "Extraction Id",
+            "type": "string"
+          },
+          "extraction_version": {
+            "title": "Extraction Version",
+            "type": "integer"
+          },
+          "filled_field_count": {
+            "title": "Filled Field Count",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "inline",
+              "queued"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "needs_review_count": {
+            "title": "Needs Review Count",
+            "type": "integer"
+          },
+          "note_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Id"
+          },
+          "note_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Version"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/OutputLLMProvenance"
+          },
+          "review_fields": {
+            "description": "Filled fields a professional should check (provenance needs_review).",
+            "items": {
+              "type": "string"
+            },
+            "title": "Review Fields",
+            "type": "array"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "status": {
+            "const": "ready",
+            "default": "ready",
+            "title": "Status",
+            "type": "string"
+          },
+          "template": {
+            "title": "Template",
+            "type": "string"
+          },
+          "template_version": {
+            "title": "Template Version",
+            "type": "integer"
+          },
+          "unmapped_field_count": {
+            "title": "Unmapped Field Count",
+            "type": "integer"
+          },
+          "unmapped_fields": {
+            "items": {
+              "$ref": "#/components/schemas/UnmappedField"
+            },
+            "title": "Unmapped Fields",
+            "type": "array"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/OutputUsage"
+          }
+        },
+        "required": [
+          "id",
+          "session_id",
+          "template",
+          "template_version",
+          "builtin",
+          "extraction_id",
+          "extraction_version",
+          "mode",
+          "created_at",
+          "filled_field_count",
+          "unmapped_field_count",
+          "needs_review_count",
+          "document",
+          "unmapped_fields",
+          "review_fields",
+          "discarded_citations",
+          "provenance",
+          "usage"
+        ],
+        "title": "OutputResponse",
+        "type": "object"
+      },
+      "OutputSummary": {
+        "properties": {
+          "builtin": {
+            "title": "Builtin",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "extraction_id": {
+            "title": "Extraction Id",
+            "type": "string"
+          },
+          "extraction_version": {
+            "title": "Extraction Version",
+            "type": "integer"
+          },
+          "filled_field_count": {
+            "title": "Filled Field Count",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "inline",
+              "queued"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "needs_review_count": {
+            "title": "Needs Review Count",
+            "type": "integer"
+          },
+          "note_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Id"
+          },
+          "note_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Version"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "template": {
+            "title": "Template",
+            "type": "string"
+          },
+          "template_version": {
+            "title": "Template Version",
+            "type": "integer"
+          },
+          "unmapped_field_count": {
+            "title": "Unmapped Field Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "session_id",
+          "template",
+          "template_version",
+          "builtin",
+          "extraction_id",
+          "extraction_version",
+          "mode",
+          "created_at",
+          "filled_field_count",
+          "unmapped_field_count",
+          "needs_review_count"
+        ],
+        "title": "OutputSummary",
+        "type": "object"
+      },
+      "OutputUsage": {
+        "properties": {
+          "cache_creation_input_tokens": {
+            "title": "Cache Creation Input Tokens",
+            "type": "integer"
+          },
+          "cache_read_input_tokens": {
+            "title": "Cache Read Input Tokens",
+            "type": "integer"
+          },
+          "cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Usd"
+          },
+          "input_tokens": {
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "latency_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Seconds"
+          },
+          "llm_attempts": {
+            "title": "Llm Attempts",
+            "type": "integer"
+          },
+          "llm_calls": {
+            "title": "Llm Calls",
+            "type": "integer"
+          },
+          "output_tokens": {
+            "title": "Output Tokens",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "input_tokens",
+          "output_tokens",
+          "cache_read_input_tokens",
+          "cache_creation_input_tokens",
+          "llm_attempts",
+          "llm_calls"
+        ],
+        "title": "OutputUsage",
+        "type": "object"
+      },
+      "Plan": {
+        "additionalProperties": false,
+        "properties": {
+          "follow_up": {
+            "items": {
+              "$ref": "#/components/schemas/Sourced_str_"
+            },
+            "title": "Follow Up",
+            "type": "array"
+          },
+          "non_pharmacological": {
+            "items": {
+              "$ref": "#/components/schemas/Sourced_str_"
+            },
+            "title": "Non Pharmacological",
+            "type": "array"
+          },
+          "prescribed_medications": {
+            "items": {
+              "$ref": "#/components/schemas/Medication"
+            },
+            "title": "Prescribed Medications",
+            "type": "array"
+          },
+          "tests_ordered": {
+            "items": {
+              "$ref": "#/components/schemas/Sourced_str_"
+            },
+            "title": "Tests Ordered",
+            "type": "array"
+          }
+        },
+        "title": "Plan",
         "type": "object"
       },
       "RegisterWebhookRequest": {
@@ -111,16 +2915,295 @@
         "title": "RegisterWebhookRequest",
         "type": "object"
       },
+      "SampleSegmentResponse": {
+        "properties": {
+          "end_seconds": {
+            "title": "End Seconds",
+            "type": "number"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "low_confidence": {
+            "title": "Low Confidence",
+            "type": "boolean"
+          },
+          "start_seconds": {
+            "title": "Start Seconds",
+            "type": "number"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "index",
+          "text",
+          "start_seconds",
+          "end_seconds",
+          "low_confidence"
+        ],
+        "title": "SampleSegmentResponse",
+        "type": "object"
+      },
+      "SampleSessionResponse": {
+        "properties": {
+          "consultation_time": {
+            "format": "date-time",
+            "title": "Consultation Time",
+            "type": "string"
+          },
+          "locale": {
+            "title": "Locale",
+            "type": "string"
+          },
+          "note_title": {
+            "title": "Note Title",
+            "type": "string"
+          },
+          "segments": {
+            "description": "The sample transcript: provenance spans in the response point at these ids.",
+            "items": {
+              "$ref": "#/components/schemas/SampleSegmentResponse"
+            },
+            "title": "Segments",
+            "type": "array"
+          },
+          "synthetic": {
+            "const": true,
+            "default": true,
+            "title": "Synthetic",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "locale",
+          "consultation_time",
+          "note_title",
+          "segments"
+        ],
+        "title": "SampleSessionResponse",
+        "type": "object"
+      },
+      "SectionEditRequest": {
+        "properties": {
+          "content": {
+            "description": "The section's new text.",
+            "maxLength": 20000,
+            "title": "Content",
+            "type": "string"
+          },
+          "expected_version": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When given, the edit is refused (409) unless this is the current version.",
+            "title": "Expected Version"
+          },
+          "heading": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Required to add a section the note does not have; optional otherwise.",
+            "title": "Heading"
+          },
+          "professional_ref": {
+            "description": "The client's reference for the professional acting (decision B7: trusted under the tenant's API key; the backend does not authenticate professionals).",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Professional Ref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "content",
+          "professional_ref"
+        ],
+        "title": "SectionEditRequest",
+        "type": "object"
+      },
+      "SectionProvenanceResponse": {
+        "properties": {
+          "authorship": {
+            "enum": [
+              "ai",
+              "human_edited",
+              "human_added"
+            ],
+            "title": "Authorship",
+            "type": "string"
+          },
+          "cited_facts": {
+            "items": {
+              "$ref": "#/components/schemas/CitedFact"
+            },
+            "title": "Cited Facts",
+            "type": "array"
+          },
+          "heading": {
+            "title": "Heading",
+            "type": "string"
+          },
+          "note_id": {
+            "title": "Note Id",
+            "type": "string"
+          },
+          "provenance_spans": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Provenance Spans",
+            "type": "array"
+          },
+          "section_key": {
+            "title": "Section Key",
+            "type": "string"
+          },
+          "segments": {
+            "description": "The transcript segments behind the section (or behind the facts selected with ?fact=), in transcript order.",
+            "items": {
+              "$ref": "#/components/schemas/TranscriptSegmentResponse"
+            },
+            "title": "Segments",
+            "type": "array"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "note_id",
+          "version",
+          "section_key",
+          "heading",
+          "authorship",
+          "provenance_spans",
+          "cited_facts",
+          "segments"
+        ],
+        "title": "SectionProvenanceResponse",
+        "type": "object"
+      },
+      "SessionNotesResponse": {
+        "properties": {
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/NoteSummary"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "notes"
+        ],
+        "title": "SessionNotesResponse",
+        "type": "object"
+      },
+      "SessionOutputsResponse": {
+        "properties": {
+          "outputs": {
+            "items": {
+              "$ref": "#/components/schemas/OutputSummary"
+            },
+            "title": "Outputs",
+            "type": "array"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "outputs"
+        ],
+        "title": "SessionOutputsResponse",
+        "type": "object"
+      },
       "SessionResponse": {
         "properties": {
           "consent_attested": {
             "title": "Consent Attested",
             "type": "boolean"
           },
+          "consent_attested_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Consent Attested At"
+          },
+          "consent_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Consent Method"
+          },
           "created_at": {
             "format": "date-time",
             "title": "Created At",
             "type": "string"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set when status is `failed`: a machine-readable reason, e.g. stream_format_unsupported, realtime_unavailable, no_speech_detected, transcription_enqueue_failed, or an ASR error code such as asr_provider_unavailable. Null otherwise (and on failed sessions from before the field existed whose cause was not recorded).",
+            "title": "Error Code"
+          },
+          "error_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set when status is `failed`: the stage that failed -- `transcription` (the batch ASR job of an upload) or `realtime` (live transcription of a stream).",
+            "title": "Error Stage"
           },
           "id": {
             "title": "Id",
@@ -165,6 +3248,968 @@
           "created_at"
         ],
         "title": "SessionResponse",
+        "type": "object"
+      },
+      "SessionUsage": {
+        "properties": {
+          "currency": {
+            "const": "USD",
+            "default": "USD",
+            "title": "Currency",
+            "type": "string"
+          },
+          "estimate": {
+            "const": true,
+            "default": true,
+            "title": "Estimate",
+            "type": "boolean"
+          },
+          "extraction": {
+            "items": {
+              "$ref": "#/components/schemas/ModelRun"
+            },
+            "title": "Extraction",
+            "type": "array"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/ModelRun"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "pricing": {
+            "default": "Estimated cost in USD from the model catalog's list prices at the time each artifact was produced; not an invoice. Excludes provider discounts and taxes, and attempts that failed without storing an artifact.",
+            "title": "Pricing",
+            "type": "string"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "session_status": {
+            "title": "Session Status",
+            "type": "string"
+          },
+          "stages": {
+            "$ref": "#/components/schemas/StageTotals"
+          },
+          "templates": {
+            "items": {
+              "$ref": "#/components/schemas/ModelRun"
+            },
+            "title": "Templates",
+            "type": "array"
+          },
+          "total": {
+            "$ref": "#/components/schemas/UsageTotals"
+          },
+          "transcription": {
+            "items": {
+              "$ref": "#/components/schemas/TranscriptionRun"
+            },
+            "title": "Transcription",
+            "type": "array"
+          }
+        },
+        "required": [
+          "session_id",
+          "session_status",
+          "transcription",
+          "extraction",
+          "notes",
+          "stages",
+          "total"
+        ],
+        "title": "SessionUsage",
+        "type": "object"
+      },
+      "SignRequest": {
+        "properties": {
+          "expected_version": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The version the professional reviewed; the signature is refused (409) if the note has changed since.",
+            "title": "Expected Version"
+          },
+          "professional_ref": {
+            "description": "The client's reference for the professional acting (decision B7: trusted under the tenant's API key; the backend does not authenticate professionals).",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Professional Ref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "professional_ref"
+        ],
+        "title": "SignRequest",
+        "type": "object"
+      },
+      "Sourced_BloodPressure_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "flags": {
+            "items": {
+              "enum": [
+                "needs_review",
+                "uncertain",
+                "weak_grounding",
+                "low_asr_confidence",
+                "low_extraction_confidence"
+              ],
+              "type": "string"
+            },
+            "title": "Flags",
+            "type": "array"
+          },
+          "spans": {
+            "description": "Transcript segment ULIDs.",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Spans",
+            "type": "array"
+          },
+          "value": {
+            "$ref": "#/components/schemas/BloodPressure"
+          }
+        },
+        "required": [
+          "value",
+          "spans",
+          "confidence"
+        ],
+        "title": "Sourced[BloodPressure]",
+        "type": "object"
+      },
+      "Sourced_Measurement_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "flags": {
+            "items": {
+              "enum": [
+                "needs_review",
+                "uncertain",
+                "weak_grounding",
+                "low_asr_confidence",
+                "low_extraction_confidence"
+              ],
+              "type": "string"
+            },
+            "title": "Flags",
+            "type": "array"
+          },
+          "spans": {
+            "description": "Transcript segment ULIDs.",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Spans",
+            "type": "array"
+          },
+          "value": {
+            "$ref": "#/components/schemas/Measurement"
+          }
+        },
+        "required": [
+          "value",
+          "spans",
+          "confidence"
+        ],
+        "title": "Sourced[Measurement]",
+        "type": "object"
+      },
+      "Sourced_bool_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "flags": {
+            "items": {
+              "enum": [
+                "needs_review",
+                "uncertain",
+                "weak_grounding",
+                "low_asr_confidence",
+                "low_extraction_confidence"
+              ],
+              "type": "string"
+            },
+            "title": "Flags",
+            "type": "array"
+          },
+          "spans": {
+            "description": "Transcript segment ULIDs.",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Spans",
+            "type": "array"
+          },
+          "value": {
+            "title": "Value",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "value",
+          "spans",
+          "confidence"
+        ],
+        "title": "Sourced[bool]",
+        "type": "object"
+      },
+      "Sourced_str_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "flags": {
+            "items": {
+              "enum": [
+                "needs_review",
+                "uncertain",
+                "weak_grounding",
+                "low_asr_confidence",
+                "low_extraction_confidence"
+              ],
+              "type": "string"
+            },
+            "title": "Flags",
+            "type": "array"
+          },
+          "spans": {
+            "description": "Transcript segment ULIDs.",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Spans",
+            "type": "array"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "spans",
+          "confidence"
+        ],
+        "title": "Sourced[str]",
+        "type": "object"
+      },
+      "StageTotals": {
+        "properties": {
+          "extraction": {
+            "$ref": "#/components/schemas/UsageTotals"
+          },
+          "notes": {
+            "$ref": "#/components/schemas/UsageTotals"
+          },
+          "templates": {
+            "$ref": "#/components/schemas/UsageTotals"
+          },
+          "transcription": {
+            "$ref": "#/components/schemas/UsageTotals"
+          }
+        },
+        "required": [
+          "transcription",
+          "extraction",
+          "notes"
+        ],
+        "title": "StageTotals",
+        "type": "object"
+      },
+      "Symptom": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/Sourced_str_"
+          },
+          "negated": {
+            "default": false,
+            "title": "Negated",
+            "type": "boolean"
+          },
+          "onset": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Sourced_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "severity": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Sourced_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "Symptom",
+        "type": "object"
+      },
+      "TemplateDraft": {
+        "properties": {
+          "accept_low_confidence": {
+            "default": false,
+            "description": "Accept values whose every supporting fact is flagged needs_review (default: such fields are left empty and reported as low_confidence).",
+            "title": "Accept Low Confidence",
+            "type": "boolean"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the document is, for the mapper.",
+            "title": "Description"
+          },
+          "locale": {
+            "default": "es-CL",
+            "description": "e.g. es-CL.",
+            "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+            "title": "Locale",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "description": "Lowercase letters, digits, '-' and '_' (2-64 characters). Built-in names (soap-json, note-text, full-extraction) are reserved.",
+                "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional; not stored.",
+            "title": "Name"
+          },
+          "schema": {
+            "additionalProperties": true,
+            "description": "The JSON Schema of the target document. Every leaf field (and every list) needs a `description` saying what clinical information it expects; optional `x-percival-format` (formatting rules) and `x-percival-source` (deterministic binding to the canonical model). See docs/templates-onboarding.md.",
+            "title": "Schema",
+            "type": "object"
+          }
+        },
+        "required": [
+          "schema"
+        ],
+        "title": "TemplateDraft",
+        "type": "object"
+      },
+      "TemplateFieldResponse": {
+        "description": "How Percival reads one field of the template.",
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "filled_by": {
+            "description": "binding: copied through x-percival-source; model: the mapper; item: a property of list items, filled with its list.",
+            "enum": [
+              "binding",
+              "model",
+              "item"
+            ],
+            "title": "Filled By",
+            "type": "string"
+          },
+          "has_empty_value": {
+            "description": "Whether the field has a valid empty value (null, \"\" or []).",
+            "title": "Has Empty Value",
+            "type": "boolean"
+          },
+          "kind": {
+            "enum": [
+              "array",
+              "string",
+              "number",
+              "integer",
+              "boolean"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "nullable": {
+            "title": "Nullable",
+            "type": "boolean"
+          },
+          "path": {
+            "description": "Field path (\"a.b\"; \"list[].x\" for list item properties).",
+            "title": "Path",
+            "type": "string"
+          },
+          "required": {
+            "title": "Required",
+            "type": "boolean"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          }
+        },
+        "required": [
+          "path",
+          "kind",
+          "required",
+          "nullable",
+          "has_empty_value",
+          "filled_by"
+        ],
+        "title": "TemplateFieldResponse",
+        "type": "object"
+      },
+      "TemplateProblem": {
+        "additionalProperties": false,
+        "description": "A registration error or warning, naming the field and the construct.",
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "path": {
+            "description": "Template field path (\"\" for the schema root).",
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "code",
+          "message"
+        ],
+        "title": "TemplateProblem",
+        "type": "object"
+      },
+      "TemplateRegistrationRequest": {
+        "properties": {
+          "accept_low_confidence": {
+            "default": false,
+            "description": "Accept values whose every supporting fact is flagged needs_review (default: such fields are left empty and reported as low_confidence).",
+            "title": "Accept Low Confidence",
+            "type": "boolean"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the document is, for the mapper.",
+            "title": "Description"
+          },
+          "locale": {
+            "default": "es-CL",
+            "description": "e.g. es-CL.",
+            "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+            "title": "Locale",
+            "type": "string"
+          },
+          "name": {
+            "description": "Lowercase letters, digits, '-' and '_' (2-64 characters). Built-in names (soap-json, note-text, full-extraction) are reserved.",
+            "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$",
+            "title": "Name",
+            "type": "string"
+          },
+          "schema": {
+            "additionalProperties": true,
+            "description": "The JSON Schema of the target document. Every leaf field (and every list) needs a `description` saying what clinical information it expects; optional `x-percival-format` (formatting rules) and `x-percival-source` (deterministic binding to the canonical model). See docs/templates-onboarding.md.",
+            "title": "Schema",
+            "type": "object"
+          }
+        },
+        "required": [
+          "schema",
+          "name"
+        ],
+        "title": "TemplateRegistrationRequest",
+        "type": "object"
+      },
+      "TemplateRegistrationResponse": {
+        "properties": {
+          "bound_field_count": {
+            "title": "Bound Field Count",
+            "type": "integer"
+          },
+          "created": {
+            "description": "False when the content equals the latest version (no new version made).",
+            "title": "Created",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "field_count": {
+            "title": "Field Count",
+            "type": "integer"
+          },
+          "locale": {
+            "title": "Locale",
+            "type": "string"
+          },
+          "model_field_count": {
+            "title": "Model Field Count",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/TemplateProblem"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "created",
+          "locale",
+          "field_count",
+          "bound_field_count",
+          "model_field_count",
+          "warnings",
+          "created_at"
+        ],
+        "title": "TemplateRegistrationResponse",
+        "type": "object"
+      },
+      "TemplateResponse": {
+        "properties": {
+          "accept_low_confidence": {
+            "title": "Accept Low Confidence",
+            "type": "boolean"
+          },
+          "bound_field_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bound Field Count"
+          },
+          "builtin": {
+            "title": "Builtin",
+            "type": "boolean"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "field_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Fields a value is produced for (scalars and lists).",
+            "title": "Field Count"
+          },
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/TemplateFieldResponse"
+            },
+            "title": "Fields",
+            "type": "array"
+          },
+          "locale": {
+            "title": "Locale",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "output_count": {
+            "description": "Outputs this version has produced.",
+            "title": "Output Count",
+            "type": "integer"
+          },
+          "schema": {
+            "additionalProperties": true,
+            "title": "Schema",
+            "type": "object"
+          },
+          "used": {
+            "description": "Whether this version has produced outputs (it never changes).",
+            "title": "Used",
+            "type": "boolean"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/TemplateProblem"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "builtin",
+          "locale",
+          "schema",
+          "accept_low_confidence",
+          "warnings",
+          "fields",
+          "output_count",
+          "used"
+        ],
+        "title": "TemplateResponse",
+        "type": "object"
+      },
+      "TemplateSummary": {
+        "properties": {
+          "bound_field_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bound Field Count"
+          },
+          "builtin": {
+            "title": "Builtin",
+            "type": "boolean"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "field_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Fields a value is produced for (scalars and lists).",
+            "title": "Field Count"
+          },
+          "locale": {
+            "title": "Locale",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "builtin",
+          "locale"
+        ],
+        "title": "TemplateSummary",
+        "type": "object"
+      },
+      "TemplateVersionSummary": {
+        "properties": {
+          "bound_field_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bound Field Count"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "field_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field Count"
+          },
+          "output_count": {
+            "title": "Output Count",
+            "type": "integer"
+          },
+          "used": {
+            "title": "Used",
+            "type": "boolean"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "warning_count": {
+            "title": "Warning Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "warning_count",
+          "output_count",
+          "used"
+        ],
+        "title": "TemplateVersionSummary",
+        "type": "object"
+      },
+      "TemplateVersionsResponse": {
+        "properties": {
+          "builtin": {
+            "title": "Builtin",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/TemplateVersionSummary"
+            },
+            "title": "Versions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "builtin",
+          "versions"
+        ],
+        "title": "TemplateVersionsResponse",
+        "type": "object"
+      },
+      "TemplatesResponse": {
+        "properties": {
+          "templates": {
+            "items": {
+              "$ref": "#/components/schemas/TemplateSummary"
+            },
+            "title": "Templates",
+            "type": "array"
+          }
+        },
+        "required": [
+          "templates"
+        ],
+        "title": "TemplatesResponse",
+        "type": "object"
+      },
+      "TokenTotals": {
+        "properties": {
+          "cache_creation_input": {
+            "title": "Cache Creation Input",
+            "type": "integer"
+          },
+          "cache_read_input": {
+            "title": "Cache Read Input",
+            "type": "integer"
+          },
+          "input": {
+            "title": "Input",
+            "type": "integer"
+          },
+          "output": {
+            "title": "Output",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "input",
+          "output",
+          "cache_read_input",
+          "cache_creation_input"
+        ],
+        "title": "TokenTotals",
+        "type": "object"
+      },
+      "TranscriptIssueResponse": {
+        "description": "One passage of the transcript to confirm before relying on it.",
+        "properties": {
+          "confidence": {
+            "title": "Confidence",
+            "type": "number"
+          },
+          "kind": {
+            "enum": [
+              "answer_mismatch",
+              "unintelligible",
+              "contradiction",
+              "implausible_value"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "segment_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Segment Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "segment_ids",
+          "kind",
+          "message",
+          "confidence"
+        ],
+        "title": "TranscriptIssueResponse",
         "type": "object"
       },
       "TranscriptResponse": {
@@ -214,6 +4259,17 @@
             "title": "Model",
             "type": "string"
           },
+          "profile_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile Key"
+          },
           "provider": {
             "title": "Provider",
             "type": "string"
@@ -232,6 +4288,16 @@
           "text": {
             "title": "Text",
             "type": "string"
+          },
+          "timing_source": {
+            "default": "provider",
+            "enum": [
+              "provider",
+              "audio_clock",
+              "estimated"
+            ],
+            "title": "Timing Source",
+            "type": "string"
           }
         },
         "required": [
@@ -247,6 +4313,61 @@
           "segments"
         ],
         "title": "TranscriptResponse",
+        "type": "object"
+      },
+      "TranscriptReviewResponse": {
+        "description": "The review of the transcript made alongside this extraction version:\nthe passages a professional should confirm. `failed` means the review\ncould not be made (the extraction itself is unaffected).",
+        "properties": {
+          "confidence_threshold": {
+            "title": "Confidence Threshold",
+            "type": "number"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/TranscriptIssueResponse"
+            },
+            "title": "Issues",
+            "type": "array"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/ExtractionProvenance"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "suppressed_count": {
+            "title": "Suppressed Count",
+            "type": "integer"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/ExtractionUsage"
+          }
+        },
+        "required": [
+          "status",
+          "confidence_threshold",
+          "issues",
+          "suppressed_count",
+          "provenance",
+          "usage"
+        ],
+        "title": "TranscriptReviewResponse",
         "type": "object"
       },
       "TranscriptSegmentResponse": {
@@ -311,6 +4432,184 @@
         "title": "TranscriptSegmentResponse",
         "type": "object"
       },
+      "TranscriptionRun": {
+        "properties": {
+          "audio_minutes": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Minutes"
+          },
+          "audio_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Seconds"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "estimated_cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "audio_minutes x price_per_minute_usd; null when unpriced.",
+            "title": "Estimated Cost Usd"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "price_per_minute_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The profile's list price when the audio was transcribed.",
+            "title": "Price Per Minute Usd"
+          },
+          "priced": {
+            "title": "Priced",
+            "type": "boolean"
+          },
+          "profile_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Catalog profile that transcribed the audio.",
+            "title": "Profile Key"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "transcript_id": {
+            "title": "Transcript Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "transcript_id",
+          "created_at",
+          "provider",
+          "model",
+          "profile_key",
+          "audio_seconds",
+          "audio_minutes",
+          "price_per_minute_usd",
+          "estimated_cost_usd",
+          "priced"
+        ],
+        "title": "TranscriptionRun",
+        "type": "object"
+      },
+      "UnmappedField": {
+        "additionalProperties": false,
+        "description": "A field the output leaves empty (null or the empty value of its type,\nor absent when the schema makes it optional and gives it no empty value).",
+        "properties": {
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A code refining the reason (e.g. 'schema:enum', 'format:date', 'no_valid_citation', 'no_note'); never a value.",
+            "title": "Detail"
+          },
+          "path": {
+            "description": "Template field path, e.g. \"diagnostico.principal\".",
+            "title": "Path",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "not_mentioned",
+              "ambiguous",
+              "low_confidence",
+              "invalid",
+              "model_unavailable"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "source": {
+            "description": "Who decided the field stays empty.",
+            "enum": [
+              "binding",
+              "session",
+              "note",
+              "model",
+              "builtin"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "reason",
+          "source"
+        ],
+        "title": "UnmappedField",
+        "type": "object"
+      },
+      "UnpricedCounts": {
+        "properties": {
+          "extraction": {
+            "title": "Extraction",
+            "type": "integer"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "integer"
+          },
+          "templates": {
+            "default": 0,
+            "title": "Templates",
+            "type": "integer"
+          },
+          "transcription": {
+            "title": "Transcription",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "transcription",
+          "extraction",
+          "notes"
+        ],
+        "title": "UnpricedCounts",
+        "type": "object"
+      },
       "UploadAudioResponse": {
         "properties": {
           "session_id": {
@@ -327,6 +4626,133 @@
           "status"
         ],
         "title": "UploadAudioResponse",
+        "type": "object"
+      },
+      "UsageSummary": {
+        "properties": {
+          "audio_minutes": {
+            "title": "Audio Minutes",
+            "type": "number"
+          },
+          "audio_seconds": {
+            "title": "Audio Seconds",
+            "type": "number"
+          },
+          "consultations": {
+            "description": "Sessions with a transcript produced in the period (processed consultations).",
+            "title": "Consultations",
+            "type": "integer"
+          },
+          "currency": {
+            "const": "USD",
+            "default": "USD",
+            "title": "Currency",
+            "type": "string"
+          },
+          "estimate": {
+            "const": true,
+            "default": true,
+            "title": "Estimate",
+            "type": "boolean"
+          },
+          "estimated_cost_usd": {
+            "$ref": "#/components/schemas/CostBreakdown"
+          },
+          "features": {
+            "$ref": "#/components/schemas/FeatureCounts"
+          },
+          "period_end": {
+            "description": "Exclusive.",
+            "format": "date-time",
+            "title": "Period End",
+            "type": "string"
+          },
+          "period_start": {
+            "description": "Inclusive.",
+            "format": "date-time",
+            "title": "Period Start",
+            "type": "string"
+          },
+          "pricing": {
+            "default": "Estimated cost in USD from the model catalog's list prices at the time each artifact was produced; not an invoice. Excludes provider discounts and taxes, and attempts that failed without storing an artifact.",
+            "title": "Pricing",
+            "type": "string"
+          },
+          "tokens": {
+            "$ref": "#/components/schemas/TokenTotals"
+          },
+          "unpriced": {
+            "$ref": "#/components/schemas/UnpricedCounts",
+            "description": "Runs counted but without a recorded price."
+          }
+        },
+        "required": [
+          "period_start",
+          "period_end",
+          "consultations",
+          "audio_seconds",
+          "audio_minutes",
+          "tokens",
+          "estimated_cost_usd",
+          "features",
+          "unpriced"
+        ],
+        "title": "UsageSummary",
+        "type": "object"
+      },
+      "UsageTotals": {
+        "properties": {
+          "audio_minutes": {
+            "title": "Audio Minutes",
+            "type": "number"
+          },
+          "audio_seconds": {
+            "title": "Audio Seconds",
+            "type": "number"
+          },
+          "cache_creation_input_tokens": {
+            "title": "Cache Creation Input Tokens",
+            "type": "integer"
+          },
+          "cache_read_input_tokens": {
+            "title": "Cache Read Input Tokens",
+            "type": "integer"
+          },
+          "estimated_cost_usd": {
+            "description": "Sum over the priced runs only.",
+            "title": "Estimated Cost Usd",
+            "type": "number"
+          },
+          "input_tokens": {
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "output_tokens": {
+            "title": "Output Tokens",
+            "type": "integer"
+          },
+          "runs": {
+            "title": "Runs",
+            "type": "integer"
+          },
+          "unpriced_runs": {
+            "description": "Runs with no recorded price (not in the cost).",
+            "title": "Unpriced Runs",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "runs",
+          "audio_seconds",
+          "audio_minutes",
+          "input_tokens",
+          "output_tokens",
+          "cache_read_input_tokens",
+          "cache_creation_input_tokens",
+          "estimated_cost_usd",
+          "unpriced_runs"
+        ],
+        "title": "UsageTotals",
         "type": "object"
       },
       "ValidationError": {
@@ -367,6 +4793,69 @@
           "type"
         ],
         "title": "ValidationError",
+        "type": "object"
+      },
+      "VitalSigns": {
+        "additionalProperties": false,
+        "properties": {
+          "blood_glucose": {
+            "items": {
+              "$ref": "#/components/schemas/Sourced_Measurement_"
+            },
+            "title": "Blood Glucose",
+            "type": "array"
+          },
+          "blood_pressure": {
+            "items": {
+              "$ref": "#/components/schemas/Sourced_BloodPressure_"
+            },
+            "title": "Blood Pressure",
+            "type": "array"
+          },
+          "heart_rate": {
+            "items": {
+              "$ref": "#/components/schemas/Sourced_Measurement_"
+            },
+            "title": "Heart Rate",
+            "type": "array"
+          },
+          "height": {
+            "items": {
+              "$ref": "#/components/schemas/Sourced_Measurement_"
+            },
+            "title": "Height",
+            "type": "array"
+          },
+          "oxygen_saturation": {
+            "items": {
+              "$ref": "#/components/schemas/Sourced_Measurement_"
+            },
+            "title": "Oxygen Saturation",
+            "type": "array"
+          },
+          "respiratory_rate": {
+            "items": {
+              "$ref": "#/components/schemas/Sourced_Measurement_"
+            },
+            "title": "Respiratory Rate",
+            "type": "array"
+          },
+          "temperature": {
+            "items": {
+              "$ref": "#/components/schemas/Sourced_Measurement_"
+            },
+            "title": "Temperature",
+            "type": "array"
+          },
+          "weight": {
+            "items": {
+              "$ref": "#/components/schemas/Sourced_Measurement_"
+            },
+            "title": "Weight",
+            "type": "array"
+          }
+        },
+        "title": "VitalSigns",
         "type": "object"
       },
       "WebhookEndpointResponse": {
@@ -499,6 +4988,684 @@
           }
         },
         "summary": "Health"
+      }
+    },
+    "/v1/note-lenses": {
+      "get": {
+        "description": "The built-in note formats (lenses) and their sections.",
+        "operationId": "list_note_lenses_v1_note_lenses_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LensesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Note Lenses",
+        "tags": [
+          "notes"
+        ]
+      }
+    },
+    "/v1/notes/{note_id}": {
+      "get": {
+        "description": "The note with its sections, per-section provenance and review flags,\nand its addenda once signed. Status and signature are the note's\ncurrent ones; the sections are those of the version shown.",
+        "operationId": "read_note_v1_notes__note_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "note_id",
+            "required": true,
+            "schema": {
+              "title": "Note Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "A specific version.",
+            "in": "query",
+            "name": "version",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "A specific version.",
+              "title": "Version"
+            }
+          },
+          {
+            "description": "json (default), or text / markdown for pasting into an EHR.",
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "default": "json",
+              "description": "json (default), or text / markdown for pasting into an EHR.",
+              "enum": [
+                "json",
+                "text",
+                "markdown"
+              ],
+              "title": "Format",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoteResponse"
+                }
+              },
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "The note as JSON, or rendered as plain text / Markdown with ?format=text or ?format=markdown."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Note",
+        "tags": [
+          "notes"
+        ]
+      }
+    },
+    "/v1/notes/{note_id}/addenda": {
+      "post": {
+        "description": "Adds a correction to a signed note, linked to it; the signed note\nitself never changes. A draft is refused with 409 (edit its sections\ninstead).",
+        "operationId": "add_note_addendum_v1_notes__note_id__addenda_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "note_id",
+            "required": true,
+            "schema": {
+              "title": "Note Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddendumRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddendumResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Note Addendum",
+        "tags": [
+          "notes"
+        ]
+      }
+    },
+    "/v1/notes/{note_id}/sections/{key}": {
+      "patch": {
+        "description": "Edits a section of a draft note (authorship becomes human_edited), or\nadds a section the lens did not produce (human_added; `heading`\nrequired). Each change is a new version; earlier versions stay\nreadable. A signed note is refused with 409 (the attempt is audited):\ncorrections to a signed note are addenda.",
+        "operationId": "edit_note_section_v1_notes__note_id__sections__key__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "note_id",
+            "required": true,
+            "schema": {
+              "title": "Note Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Section key.",
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "description": "Section key.",
+              "pattern": "^[a-z][a-z0-9_]{0,49}$",
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SectionEditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoteResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Edit Note Section",
+        "tags": [
+          "notes"
+        ]
+      }
+    },
+    "/v1/notes/{note_id}/sections/{key}/provenance": {
+      "get": {
+        "description": "Where a section's content was said: its cited facts and the\ntranscript segments they cite (specs/note-generation: Section-level\nprovenance).",
+        "operationId": "read_section_provenance_v1_notes__note_id__sections__key__provenance_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "note_id",
+            "required": true,
+            "schema": {
+              "title": "Note Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Section key.",
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "description": "Section key.",
+              "pattern": "^[a-z][a-z0-9_]{0,49}$",
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "description": "A specific version.",
+            "in": "query",
+            "name": "version",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "A specific version.",
+              "title": "Version"
+            }
+          },
+          {
+            "description": "Only the cited facts at or under this extraction path, e.g. 'allergies' or 'plan.prescribed_medications[0]'.",
+            "in": "query",
+            "name": "fact",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the cited facts at or under this extraction path, e.g. 'allergies' or 'plan.prescribed_medications[0]'.",
+              "title": "Fact"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SectionProvenanceResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Section Provenance",
+        "tags": [
+          "notes"
+        ]
+      }
+    },
+    "/v1/notes/{note_id}/sign": {
+      "post": {
+        "description": "Signs a draft note: records the signer reference and time, freezes\nthe note (later edits are refused with 409) and writes the audit event.\nEmits the note.signed webhook -- queued with the signature in one\ncommit and sent by the worker, so the response never waits on the\ntenant's endpoint.",
+        "operationId": "sign_note_endpoint_v1_notes__note_id__sign_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "note_id",
+            "required": true,
+            "schema": {
+              "title": "Note Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoteResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sign Note Endpoint",
+        "tags": [
+          "notes"
+        ]
+      }
+    },
+    "/v1/notes/{note_id}/versions": {
+      "get": {
+        "operationId": "list_versions_of_note_v1_notes__note_id__versions_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "note_id",
+            "required": true,
+            "schema": {
+              "title": "Note Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoteVersionsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Versions Of Note",
+        "tags": [
+          "notes"
+        ]
+      }
+    },
+    "/v1/outputs/{output_id}": {
+      "get": {
+        "description": "The document in the template's shape (keys in the order of the\ntemplate's JSON Schema properties), every empty field with its reason,\nthe fields to review, and the model/prompt/usage behind it.",
+        "operationId": "read_output_v1_outputs__output_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "output_id",
+            "required": true,
+            "schema": {
+              "title": "Output Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutputResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Output",
+        "tags": [
+          "outputs"
+        ]
+      }
+    },
+    "/v1/outputs/{output_id}/provenance": {
+      "get": {
+        "description": "Where each filled field was said: the extraction facts it was built\nfrom and the transcript segments they cite (specs/output-templates:\nPer-field provenance). An empty field is listed with its reason.",
+        "operationId": "read_output_provenance_v1_outputs__output_id__provenance_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "output_id",
+            "required": true,
+            "schema": {
+              "title": "Output Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only this field (and anything under it), e.g. 'diagnostico.principal' or 'indicaciones' or 'indicaciones[0].dosis'.",
+            "in": "query",
+            "name": "field",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 300,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only this field (and anything under it), e.g. 'diagnostico.principal' or 'indicaciones' or 'indicaciones[0].dosis'.",
+              "title": "Field"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutputProvenanceResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Output Provenance",
+        "tags": [
+          "outputs"
+        ]
       }
     },
     "/v1/sessions": {
@@ -744,6 +5911,550 @@
         ]
       }
     },
+    "/v1/sessions/{session_id}/consent": {
+      "post": {
+        "description": "Records the patient-consent attestation of a session created without\none (specs/compliance-security: Patient-consent tracking). Required\nbefore audio is accepted when the tenant is `consent_required`. Allowed\nwhile the session is `created` or `active`; 409 once it is processing\nor ended. Idempotent: a session already attested keeps its first\nattestation (method and time) and nothing new is recorded.",
+        "operationId": "attest_session_consent_v1_sessions__session_id__consent_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsentAttestationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Attest Session Consent",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/v1/sessions/{session_id}/extraction": {
+      "get": {
+        "description": "The latest extraction version of the session (completed or failed),\nor the one named by `version`.",
+        "operationId": "get_session_extraction_v1_sessions__session_id__extraction_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "A specific version.",
+            "in": "query",
+            "name": "version",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "A specific version.",
+              "title": "Version"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtractionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Session Extraction",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/v1/sessions/{session_id}/extraction/rerun": {
+      "post": {
+        "description": "Queues a new extraction of the session's finalized transcript (e.g.\nafter a model upgrade). Produces a new immutable version; earlier\nversions stay retrievable. Completion is signalled by the\nextraction.completed / extraction.failed webhooks.",
+        "operationId": "rerun_session_extraction_v1_sessions__session_id__extraction_rerun_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtractionRerunResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Rerun Session Extraction",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/v1/sessions/{session_id}/extraction/versions": {
+      "get": {
+        "operationId": "list_session_extraction_versions_v1_sessions__session_id__extraction_versions_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtractionVersionsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Session Extraction Versions",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/v1/sessions/{session_id}/notes": {
+      "get": {
+        "operationId": "list_notes_of_session_v1_sessions__session_id__notes_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionNotesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Notes Of Session",
+        "tags": [
+          "notes",
+          "sessions"
+        ]
+      },
+      "post": {
+        "description": "Queues a new note of the session in the requested lens, built from the\nsession's latest completed extraction. Every request creates a separate\nnote; existing notes are never changed. Completion is signalled by the\nnote.generated / note.failed webhooks; the note then appears in GET\n/v1/sessions/{id}/notes.",
+        "operationId": "request_session_note_v1_sessions__session_id__notes_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/NoteGenerationRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoteGenerationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Request Session Note",
+        "tags": [
+          "notes",
+          "sessions"
+        ]
+      }
+    },
+    "/v1/sessions/{session_id}/outputs": {
+      "get": {
+        "operationId": "list_outputs_of_session_v1_sessions__session_id__outputs_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionOutputsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Outputs Of Session",
+        "tags": [
+          "outputs",
+          "sessions"
+        ]
+      },
+      "post": {
+        "description": "The session's consultation in the requested template's format, built\nfrom its latest completed extraction (and its note, for templates that\nread one). 409 when that input does not exist yet; 422 for an unknown\ntemplate or version. Every request makes a new output; existing outputs\nnever change and keep the template version that produced them.",
+        "operationId": "request_session_output_v1_sessions__session_id__outputs_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutputRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutputResponse",
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/OutputResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/OutputQueuedResponse"
+                    }
+                  ],
+                  "title": "Response Request Session Output V1 Sessions  Session Id  Outputs Post"
+                }
+              }
+            },
+            "description": "Produced in the request (no model needed)."
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutputQueuedResponse"
+                }
+              }
+            },
+            "description": "Queued: the template has fields only the mapper model can fill."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Request Session Output",
+        "tags": [
+          "outputs",
+          "sessions"
+        ]
+      }
+    },
     "/v1/sessions/{session_id}/transcript": {
       "get": {
         "operationId": "get_session_transcript_v1_sessions__session_id__transcript_get",
@@ -799,6 +6510,468 @@
         "summary": "Get Session Transcript",
         "tags": [
           "sessions"
+        ]
+      }
+    },
+    "/v1/sessions/{session_id}/usage": {
+      "get": {
+        "description": "What one consultation used, stage by stage: audio minutes and the ASR\nprice for each transcript, tokens and cost for each extraction version,\neach note's AI draft and each template output, with per-stage and\noverall totals. Costs are estimates from catalog list prices (USD).",
+        "operationId": "get_session_usage_v1_sessions__session_id__usage_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionUsage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Session Usage",
+        "tags": [
+          "usage",
+          "sessions"
+        ]
+      }
+    },
+    "/v1/templates": {
+      "get": {
+        "description": "The built-in templates, then the tenant's own (latest version each).",
+        "operationId": "list_output_templates_v1_templates_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplatesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Output Templates",
+        "tags": [
+          "templates"
+        ]
+      },
+      "post": {
+        "description": "Registers a template, or a new version of an existing one (a version\nnever changes once stored). The schema is validated: a field without a\ndescription, or a construct Percival cannot fill, is a 422 naming the\nfield and the construct. Warnings (e.g. a required field with no valid\nempty value) do not block registration.",
+        "operationId": "register_output_template_v1_templates_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateRegistrationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateRegistrationResponse"
+                }
+              }
+            },
+            "description": "Identical to the latest version: no new version was made."
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateRegistrationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Register Output Template",
+        "tags": [
+          "templates"
+        ]
+      }
+    },
+    "/v1/templates/dry-run": {
+      "post": {
+        "description": "Renders a draft template (not stored) or a stored version against the\nbundled synthetic consultation. Returns the document, unmapped_fields and\nper-field provenance (spans point at the sample's segments, included).\nStores no output and creates no usage. Bound fields never need a model;\nif the mapper cannot be called, the fields it would fill are listed as\nmodel_unavailable and `model` says why.",
+        "operationId": "dry_run_output_template_v1_templates_dry_run_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DryRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DryRunResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Dry Run Output Template",
+        "tags": [
+          "templates"
+        ]
+      }
+    },
+    "/v1/templates/{name}": {
+      "get": {
+        "description": "A template version: its schema as registered, how each field is\nfilled, its warnings, and whether it has produced outputs.",
+        "operationId": "read_output_template_v1_templates__name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "description": "A specific version.",
+            "in": "query",
+            "name": "version",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "A specific version.",
+              "title": "Version"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Output Template",
+        "tags": [
+          "templates"
+        ]
+      }
+    },
+    "/v1/templates/{name}/versions": {
+      "get": {
+        "operationId": "list_output_template_versions_v1_templates__name__versions_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateVersionsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Output Template Versions",
+        "tags": [
+          "templates"
+        ]
+      }
+    },
+    "/v1/usage": {
+      "get": {
+        "description": "The tenant's usage over a period: processed consultations, audio\nminutes, tokens, estimated cost per stage and counts per feature. Each\nartifact counts in the period it was produced.",
+        "operationId": "get_usage_summary_v1_usage_get",
+        "parameters": [
+          {
+            "description": "Period start, inclusive: ISO date or date-time (no offset = UTC). Default: the first day of the current UTC month.",
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Period start, inclusive: ISO date or date-time (no offset = UTC). Default: the first day of the current UTC month.",
+              "title": "From"
+            }
+          },
+          {
+            "description": "Period end, exclusive: ISO date or date-time (no offset = UTC). Default: the first day of the next UTC month.",
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Period end, exclusive: ISO date or date-time (no offset = UTC). Default: the first day of the next UTC month.",
+              "title": "To"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsageSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Usage Summary",
+        "tags": [
+          "usage"
         ]
       }
     },

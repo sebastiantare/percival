@@ -40,7 +40,7 @@ Physicians in LatAm spend ~40% of clinical time on documentation. Existing AI sc
 ## Impact
 
 - New codebase: Python 3.12 / FastAPI / Pydantic v2, PostgreSQL, Redis, S3-compatible storage (MinIO).
-- External dependencies: ASR (Deepgram Nova-3 primary; OpenAI gpt-4o-mini-transcribe/Whisper batch fallback), LLM (Anthropic Claude, zero-data-retention workspace) — all behind adapters.
+- External dependencies: ASR (OpenAI only — `gpt-transcribe` batch, `gpt-live-transcribe` realtime), LLM (Anthropic Claude, zero-data-retention workspace) — all behind adapters.
 - New public API surface (REST + WebSocket + webhooks) that our frontend and third-party clients will build against; versioned from day one.
 - Deployment target: company VPS (Docker Compose stack behind TLS reverse proxy); cloud migration path kept open.
 - Handles PHI: infrastructure and processes must meet Chilean health-data protection norms first — Ley 21.719 (data protection, fully in force Dec 2026) / Ley 19.628 and Ley 20.584 (patient rights & clinical records) — extensible to other LatAm jurisdictions.

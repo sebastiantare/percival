@@ -1,0 +1,200 @@
+# Note lenses -- specs/note-generation: Specialty and format lenses.
+#
+# A lens is data, not code: the section layout of a note and the instruction
+# text the note model receives for the whole note and for each section.
+# Loaded and validated by notes/lenses.py; listed by GET /v1/note-lenses.
+#
+# Adding a lens: add a [lenses.<key>] table with at least one section. No
+# code change is needed. Changing a lens's wording or layout: bump its
+# `version` -- every note records the lens key and version it was built
+# with (like prompts and models), so a stored note can always say what
+# produced it.
+#
+# Section keys are ASCII snake_case (they become JSON property names in the
+# model-facing schema and URL segments in PATCH /v1/notes/{id}/sections/
+# {key}); headings are what a clinician reads. Instructions are written for
+# the model, in Spanish, and name the kinds of facts that belong in the
+# section -- the model still writes only what the extraction's facts say.
+
+default_lens = "soap"
+
+[lenses.soap]
+version = 1
+name = "Nota SOAP"
+description = "Nota clínica en formato SOAP: Subjetivo, Objetivo, Análisis y Plan."
+default_title = "Consulta médica"
+instruction = """\
+Nota clínica en formato SOAP (Subjetivo, Objetivo, Análisis, Plan), como la que \
+registra un médico en la ficha clínica al terminar la consulta."""
+
+[[lenses.soap.sections]]
+key = "subjetivo"
+heading = "Subjetivo"
+instruction = """\
+Lo que refiere el paciente: motivo de consulta, historia de la enfermedad actual, \
+síntomas referidos y síntomas negados, antecedentes mórbidos y quirúrgicos, \
+antecedentes familiares, medicamentos de uso habitual y alergias (o la ausencia de \
+alergias, si el paciente la declaró)."""
+
+[[lenses.soap.sections]]
+key = "objetivo"
+heading = "Objetivo"
+instruction = """\
+Lo medido u observado por el profesional durante la consulta: signos vitales y \
+hallazgos del examen físico."""
+
+[[lenses.soap.sections]]
+key = "analisis"
+heading = "Análisis"
+instruction = """\
+Diagnósticos, hipótesis diagnósticas o impresión clínica, tal como los formuló el \
+profesional (conserva calificativos como «sospecha de»)."""
+
+[[lenses.soap.sections]]
+key = "plan"
+heading = "Plan"
+instruction = """\
+Indicaciones de hoy: medicamentos indicados (con dosis, vía, frecuencia y duración \
+solo si fueron dichas), exámenes solicitados, medidas no farmacológicas, controles, \
+derivaciones, y educación o signos de alarma entregados al paciente."""
+
+
+[lenses.gastroenterology]
+version = 1
+name = "Nota de gastroenterología"
+description = "Consulta de gastroenterología: anamnesis y examen orientados a lo digestivo, estudio y tratamiento."
+default_title = "Consulta de gastroenterología"
+instruction = """\
+Nota de consulta de gastroenterología. Organiza la información según la evaluación \
+digestiva: destaca los síntomas digestivos, el hábito intestinal, el examen abdominal \
+y el estudio y tratamiento digestivo indicados."""
+
+[[lenses.gastroenterology.sections]]
+key = "motivo_consulta"
+heading = "Motivo de consulta"
+instruction = "El motivo principal de la consulta."
+
+[[lenses.gastroenterology.sections]]
+key = "anamnesis"
+heading = "Anamnesis próxima"
+instruction = """\
+Historia de la enfermedad actual y síntomas, con énfasis en los digestivos (dolor \
+abdominal y sus características, náuseas, vómitos, pirosis, disfagia, hábito \
+intestinal, características de las deposiciones, sangrado digestivo, baja de peso), \
+incluidos los síntomas negados."""
+
+[[lenses.gastroenterology.sections]]
+key = "antecedentes"
+heading = "Antecedentes"
+instruction = """\
+Antecedentes mórbidos, quirúrgicos y familiares (en especial patología digestiva o \
+cáncer digestivo en la familia), medicamentos de uso habitual y alergias (o su \
+ausencia, si el paciente la declaró)."""
+
+[[lenses.gastroenterology.sections]]
+key = "examen_fisico"
+heading = "Examen físico"
+instruction = """\
+Signos vitales y hallazgos del examen físico, con énfasis en el examen abdominal."""
+
+[[lenses.gastroenterology.sections]]
+key = "impresion_diagnostica"
+heading = "Impresión diagnóstica"
+instruction = "Diagnósticos o hipótesis diagnósticas tal como los formuló el profesional."
+
+[[lenses.gastroenterology.sections]]
+key = "plan"
+heading = "Plan"
+instruction = """\
+Estudio solicitado (endoscopía, colonoscopía, laboratorio, imágenes), tratamiento \
+indicado (con dosis, vía, frecuencia y duración solo si fueron dichas), indicaciones \
+dietarias y medidas generales, controles, derivaciones y signos de alarma."""
+
+
+[lenses.surgical_postop]
+version = 1
+name = "Nota de control postoperatorio"
+description = "Control o evolución postoperatoria: cirugía, evolución, herida operatoria y plan de cuidados."
+default_title = "Control postoperatorio"
+instruction = """\
+Nota de control o evolución postoperatoria. Organiza la información en torno a la \
+cirugía y la recuperación: evolución desde la operación, síntomas postoperatorios, \
+estado de la herida operatoria y plan de cuidados."""
+
+[[lenses.surgical_postop.sections]]
+key = "cirugia_antecedentes"
+heading = "Cirugía y antecedentes"
+instruction = """\
+La cirugía o el procedimiento realizado y su fecha o día postoperatorio si se dijeron, \
+antecedentes mórbidos y quirúrgicos, medicamentos de uso habitual y alergias (o su \
+ausencia, si el paciente la declaró)."""
+
+[[lenses.surgical_postop.sections]]
+key = "evolucion"
+heading = "Evolución"
+instruction = """\
+Motivo del control y evolución desde la cirugía según el paciente: dolor, tolerancia \
+oral, tránsito intestinal, diuresis, fiebre y otros síntomas, incluidos los negados."""
+
+[[lenses.surgical_postop.sections]]
+key = "examen"
+heading = "Examen físico y herida operatoria"
+instruction = """\
+Signos vitales, estado de la herida operatoria (aspecto, secreción, signos de \
+infección), drenajes y demás hallazgos del examen físico."""
+
+[[lenses.surgical_postop.sections]]
+key = "evaluacion"
+heading = "Evaluación"
+instruction = """\
+La evaluación del profesional: evolución esperada o complicaciones, y diagnósticos \
+tal como los formuló."""
+
+[[lenses.surgical_postop.sections]]
+key = "plan"
+heading = "Plan"
+instruction = """\
+Analgesia y otros medicamentos indicados (con dosis, vía, frecuencia y duración solo \
+si fueron dichas), curaciones, retiro de puntos, actividad física y reposo, dieta, \
+exámenes, controles y signos de alarma entregados al paciente."""
+
+
+[lenses.emergency]
+version = 1
+name = "Atención de urgencia"
+description = "Registro breve de atención de urgencia, orientado a decisiones."
+default_title = "Atención de urgencia"
+instruction = """\
+Registro de atención de urgencia, breve y orientado a decisiones: motivo de consulta, \
+hallazgos clave, hipótesis diagnósticas y manejo, incluido el destino del paciente si \
+se dijo."""
+
+[[lenses.emergency.sections]]
+key = "motivo_consulta"
+heading = "Motivo de consulta"
+instruction = "El motivo de consulta en urgencia y su tiempo de evolución, si se dijo."
+
+[[lenses.emergency.sections]]
+key = "anamnesis"
+heading = "Anamnesis"
+instruction = """\
+Historia del cuadro actual, síntomas referidos y negados, antecedentes relevantes, \
+medicamentos de uso habitual y alergias (o su ausencia, si el paciente la declaró)."""
+
+[[lenses.emergency.sections]]
+key = "examen_fisico"
+heading = "Examen físico"
+instruction = "Signos vitales primero, luego los hallazgos del examen físico."
+
+[[lenses.emergency.sections]]
+key = "hipotesis"
+heading = "Hipótesis diagnósticas"
+instruction = "Diagnósticos o hipótesis diagnósticas tal como los formuló el profesional."
+
+[[lenses.emergency.sections]]
+key = "manejo"
+heading = "Manejo y plan"
+instruction = """\
+Tratamiento indicado en urgencia (con dosis, vía y frecuencia solo si fueron dichas), \
+exámenes solicitados, destino del paciente (alta, observación, hospitalización o \
+derivación) si se dijo, indicaciones al alta, controles y signos de alarma."""

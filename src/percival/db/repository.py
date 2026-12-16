@@ -22,6 +22,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from percival.db.base import TenantScopedModel
 
+_OrderBy = ColumnExpressionArgument[object] | UnaryExpression[object]
+
 
 class TenantScopedRepository[ModelT: TenantScopedModel]:
     def __init__(self, session: AsyncSession, tenant_id: str, model: type[ModelT]) -> None:
@@ -54,17 +56,20 @@ class TenantScopedRepository[ModelT: TenantScopedModel]:
         self,
         *,
         where: ColumnExpressionArgument[bool] | None = None,
-        order_by: ColumnExpressionArgument[object] | UnaryExpression[object] | None = None,
+        order_by: _OrderBy | tuple[_OrderBy, ...] | None = None,
         limit: int | None = None,
     ) -> list[ModelT]:
         """`where` adds an extra filter (e.g. a parent foreign key, for the
         common "list children of a resource" pattern) -- tenant_id is always
         applied regardless, so this can never widen a query past the
-        repository's own tenant scope."""
+        repository's own tenant scope. `order_by` is one ordering or a
+        tuple of them (e.g. a tie-breaker)."""
         stmt = select(self._model).where(self._model.tenant_id == self._tenant_id)
         if where is not None:
             stmt = stmt.where(where)
-        if order_by is not None:
+        if isinstance(order_by, tuple):
+            stmt = stmt.order_by(*order_by)
+        elif order_by is not None:
             stmt = stmt.order_by(order_by)
         if limit is not None:
             stmt = stmt.limit(limit)

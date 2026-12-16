@@ -1,0 +1,261 @@
+# Percival model catalog -- docs/plans/2026-11-22-v1-plan.md section 3.
+#
+# Pipeline code asks for a ROLE; this file maps each role to a PROFILE, and
+# each profile declares the model's capabilities. Adapters branch on those
+# capability fields, never on the model name.
+#
+# Overrides (checked at startup):
+#   PERCIVAL_MODELS_FILE  path to a full replacement of this file
+#   PERCIVAL_MODEL_ROLES  JSON object overriding individual roles, e.g.
+#                         {"asr.realtime": "openai/gpt-live-transcribe"}
+#
+# Swapping a model: point the role at another profile, run
+#   python scripts/smoke_models.py --role <role>
+# with real keys, record the date in that profile's verified_live, restart
+# the API and worker.
+#
+# Dates are ISO strings; "" means "none announced" / "never verified".
+
+[roles]
+# Defaults stay on the last live-verified models (plan decision V3); the
+# successors below are ready but unverified until a funded smoke test passes.
+"asr.batch"        = "openai/whisper-1"
+"asr.realtime"     = "openai/gpt-4o-mini-transcribe"
+"llm.classifier"   = "anthropic/claude-haiku-5-5"
+"llm.extractor"    = "anthropic/claude-sonnet-5-5"
+"llm.notes"        = "anthropic/claude-sonnet-5-5"
+"llm.templates"    = "anthropic/claude-sonnet-5-5"
+"llm.prediagnosis" = "anthropic/claude-opus-5-5"
+
+# --- ASR -------------------------------------------------------------------
+#
+# timestamps     none | segment | word      (what the response carries)
+# confidence     none | segment_logprob | token_logprobs
+# keywords       true = native literal-term field (drug brands go there)
+# prompt_style   glossary | instruction | none
+# language_param language (one ISO-639-1 string) | languages (array)
+# turn_detection realtime only: server_vad | client_commit
+# vad_threshold  server_vad only: provider's 0-1 activation threshold
+# vad_silence_ms silence that ends a turn (client_commit default: 700)
+
+[asr."openai/whisper-1"]
+provider = "openai"
+model = "whisper-1"
+modes = ["batch"]
+timestamps = "word"
+confidence = "segment_logprob"
+keywords = false
+prompt_style = "glossary"
+language_param = "language"
+price_per_minute_usd = 0.006
+retires_on = "2027-02-26"
+verified_live = "2026-07-25"
+
+[asr."openai/gpt-4o-mini-transcribe"]
+provider = "openai"
+model = "gpt-4o-mini-transcribe"
+modes = ["realtime"]
+timestamps = "none"
+confidence = "token_logprobs"
+keywords = false
+prompt_style = "instruction"
+language_param = "language"
+turn_detection = "server_vad"
+# Defaults (0.5 / 500 ms) tripped on background noise and short pauses,
+# committing near-silent turns the model then hallucinated text for
+# (observed live, July 2026).
+vad_threshold = 0.6
+vad_silence_ms = 700
+# OpenAI's list price as last known; not re-checked on 2026-11-22.
+price_per_minute_usd = 0.003
+retires_on = "2027-02-26"
+verified_live = "2026-07-25"
+
+[asr."openai/gpt-transcribe"]
+provider = "openai"
+model = "gpt-transcribe"
+modes = ["batch", "realtime"]
+timestamps = "none"
+confidence = "none"
+keywords = true
+prompt_style = "instruction"
+language_param = "languages"
+turn_detection = "client_commit"
+price_per_minute_usd = 0.0045
+retires_on = ""
+verified_live = ""
+
+[asr."openai/gpt-live-transcribe"]
+provider = "openai"
+model = "gpt-live-transcribe"
+modes = ["realtime"]
+timestamps = "none"
+confidence = "none"
+keywords = true
+prompt_style = "instruction"
+language_param = "languages"
+# Its guide says it has no server-side VAD: the bridge detects end of
+# speech and commits each turn itself.
+turn_detection = "client_commit"
+price_per_minute_usd = 0.017
+retires_on = ""
+verified_live = ""
+
+# Development and tests only -- never a model. Returns the scripted synthetic
+# consultation (src/percival/fakes/consultation.py) whatever audio it gets,
+# so the whole stack runs without any API key:
+#   PERCIVAL_MODEL_ROLES={"asr.batch": "fake/scripted-transcript",
+#     "asr.realtime": "fake/scripted-transcript",
+#     "llm.extractor": "fake/scripted", "llm.notes": "fake/scripted"}
+# Refused at startup and at resolution when PERCIVAL_ENV=prod.
+[asr."fake/scripted-transcript"]
+provider = "fake"
+model = "fake-scripted-transcript"
+modes = ["batch", "realtime"]
+timestamps = "segment"
+confidence = "segment_logprob"
+keywords = false
+prompt_style = "none"
+language_param = "language"
+turn_detection = "client_commit"
+price_per_minute_usd = 0.0
+retires_on = ""
+verified_live = ""
+
+# --- LLM -------------------------------------------------------------------
+#
+# structured_output json_schema (native structured outputs) | strict_tool
+#                   (one strict tool, tool_choice auto) | forced_tool (same
+#                   tool, forced -- only where the model still allows it)
+# sampling_params   false = never send temperature / top_p / top_k
+# temperature       optional; only allowed with sampling_params = true
+# thinking          adaptive | disabled | between_tools | none (none = send
+#                   no thinking parameter at all)
+# effort            low | medium | high | xhigh | max (sent explicitly; the
+#                   OpenAI backend sends it as reasoning_effort)
+# max_output_tokens includes thinking tokens. Above ~21K the Anthropic SDK
+#                   requires streaming, which the adapter does not do yet.
+# refusal_fallback  off | default (server-side fallback on a policy decline)
+# Prices are USD per million tokens. Thinking bills as output. Cache prices
+# default to 0.1x (read) / 1.25x (write) the input price when not stated.
+# Adapters: src/percival/llm/ (anthropic, openai, fake).
+
+[llm."anthropic/claude-haiku-5-5"]
+provider = "anthropic"
+model = "claude-haiku-5-5"
+structured_output = "json_schema"
+sampling_params = false
+thinking = "adaptive"
+effort = "low"
+max_output_tokens = 16000
+# Haiku 5.5 has no server-side refusal fallback (a fallbacks list is a 400).
+refusal_fallback = "off"
+# Rate card for prompts of 100K tokens or fewer; longer prompts bill at
+# $0.50 / $2.50, which the cost estimate does not model.
+price_in_per_mtok_usd = 0.10
+price_out_per_mtok_usd = 0.50
+retires_on = ""
+verified_live = ""
+
+[llm."anthropic/claude-sonnet-5-5"]
+provider = "anthropic"
+model = "claude-sonnet-5-5"
+structured_output = "json_schema"
+sampling_params = false
+thinking = "adaptive"
+effort = "medium"
+max_output_tokens = 16000
+# "default" sends beta server-side-fallback-2026-07-01 with
+# fallbacks = "default" on the beta Messages endpoint, which the installed
+# anthropic SDK (2.12) accepts together with output_config.format. Declines
+# in the cyber / frontier_llm categories are re-run on the vendor's chosen
+# fallback model (other categories still come back as a refusal). Never
+# exercised live; if the org lacks the beta, every call 400s -- set "off".
+refusal_fallback = "default"
+price_in_per_mtok_usd = 2.0
+price_out_per_mtok_usd = 10.0
+# Cache reads are $0.10 on this model (not the usual 0.1x of input).
+price_cache_read_per_mtok_usd = 0.10
+retires_on = ""
+verified_live = ""
+
+[llm."anthropic/claude-opus-5-5"]
+provider = "anthropic"
+model = "claude-opus-5-5"
+structured_output = "json_schema"
+sampling_params = false
+# Thinking is always on for this model; "disabled" would be a 400.
+thinking = "adaptive"
+effort = "high"
+max_output_tokens = 16000
+# See the Sonnet 5.5 note above.
+refusal_fallback = "default"
+price_in_per_mtok_usd = 4.0
+price_out_per_mtok_usd = 20.0
+retires_on = ""
+verified_live = ""
+
+# OpenAI text models: an alternative to the Claude profiles above, so the
+# whole pipeline can run on one vendor account. No role points at them by
+# default; to use them set (the mapping chosen for the first test on
+# 2026-11-23: the stronger model extracts, the cheap one restates)
+#   PERCIVAL_MODEL_ROLES={"llm.classifier": "openai/gpt-6-luna",
+#     "llm.extractor": "openai/gpt-6.2-sol", "llm.notes": "openai/gpt-6-luna",
+#     "llm.templates": "openai/gpt-6-luna",
+#     "llm.prediagnosis": "openai/gpt-6.2-sol"}
+# Ids, prices and effort values read from OpenAI's pricing and models pages
+# on 2026-11-23 (standard tier, prompts of 272K tokens or fewer; longer
+# prompts bill at 2x input / 1.5x output, which the cost estimate does not
+# model). Never called live. The adapter sends max_output_tokens as
+# max_completion_tokens (reasoning tokens count against it) and never sends
+# temperature; `thinking` has no OpenAI equivalent.
+
+[llm."openai/gpt-6.2-sol"]
+provider = "openai"
+model = "gpt-6.2-sol"
+structured_output = "json_schema"
+sampling_params = false
+thinking = "none"
+effort = "medium"
+max_output_tokens = 16000
+refusal_fallback = "off"
+price_in_per_mtok_usd = 2.0
+price_out_per_mtok_usd = 10.0
+price_cache_read_per_mtok_usd = 0.10
+retires_on = ""
+verified_live = ""
+
+[llm."openai/gpt-6-luna"]
+provider = "openai"
+model = "gpt-6-luna"
+structured_output = "json_schema"
+sampling_params = false
+thinking = "none"
+# Medium, like the Claude profile the note and template stages were designed
+# on: at this model's output price the extra reasoning costs next to nothing.
+effort = "medium"
+max_output_tokens = 16000
+refusal_fallback = "off"
+price_in_per_mtok_usd = 0.10
+price_out_per_mtok_usd = 0.50
+price_cache_read_per_mtok_usd = 0.01
+retires_on = ""
+verified_live = ""
+
+# Development and tests only -- never a model. Answers the extraction and
+# note prompts with the scripted synthetic consultation's content
+# (src/percival/fakes/consultation.py): on any other transcript its
+# citations find nothing and the grounding check drops what it returns.
+# Token counts are estimated (4 characters per token); priced at zero.
+# Refused at startup and at resolution when PERCIVAL_ENV=prod.
+[llm."fake/scripted"]
+provider = "fake"
+model = "fake-scripted"
+structured_output = "json_schema"
+sampling_params = false
+thinking = "none"
+max_output_tokens = 16000
+price_in_per_mtok_usd = 0.0
+price_out_per_mtok_usd = 0.0
+retires_on = ""
+verified_live = ""

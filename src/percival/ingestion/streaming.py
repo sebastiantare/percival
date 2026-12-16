@@ -31,6 +31,45 @@ def validate_codec(codec: str) -> None:
         raise UnsupportedCodecError(codec)
 
 
+# Sample rates the handshake accepts per codec (WP6). Opus itself only
+# encodes at these five rates; for raw PCM, the standard capture rates.
+# Accepted is not the same as live-transcribed: the asr.realtime adapter
+# takes only some of these (today pcm16 @ 24000); the rest are stored and
+# end `failed` with stream_format_unsupported (api/v1/session_stream.py).
+SUPPORTED_SAMPLE_RATES: dict[str, tuple[int, ...]] = {
+    "pcm16": (8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000),
+    "opus": (8000, 12000, 16000, 24000, 48000),
+}
+
+
+class UnsupportedSampleRateError(ValueError):
+    """The handshake's sample_rate is missing, not an integer, or not one of
+    SUPPORTED_SAMPLE_RATES[codec]. The message never echoes the value sent."""
+
+    def __init__(self, codec: str) -> None:
+        self.codec = codec
+        self.supported = SUPPORTED_SAMPLE_RATES[codec]
+        super().__init__(
+            f"sample_rate must be an integer in Hz, one of {list(self.supported)} for codec "
+            f"{codec!r}."
+        )
+
+
+def validate_sample_rate(codec: str, sample_rate: object) -> int:
+    """`codec` must already be valid (validate_codec). Returns the rate as
+    an int (an integral float such as 44100.0 is accepted); raises
+    UnsupportedSampleRateError otherwise."""
+    if isinstance(sample_rate, float) and sample_rate.is_integer():
+        sample_rate = int(sample_rate)
+    if (
+        isinstance(sample_rate, bool)
+        or not isinstance(sample_rate, int)
+        or sample_rate not in SUPPORTED_SAMPLE_RATES[codec]
+    ):
+        raise UnsupportedSampleRateError(codec)
+    return sample_rate
+
+
 class MalformedChunkFrameError(ValueError):
     pass
 
@@ -72,6 +111,11 @@ def classify_chunk_sequence(last_ack_seq: int | None, seq: int) -> SequenceOutco
     if seq == expected:
         return SequenceOutcome(kind="accepted")
     return SequenceOutcome(kind="gap", expected=expected)
+
+
+def pcm16_seconds(byte_count: int, sample_rate: int) -> float:
+    """Duration of `byte_count` bytes of 16-bit mono PCM at `sample_rate`."""
+    return byte_count / (2 * sample_rate)
 
 
 def is_idle_timed_out(

@@ -60,6 +60,7 @@ def test_to_segment_handles_missing_avg_logprob() -> None:
     assert result.low_confidence is False
 
 
+@pytest.mark.live
 @pytest.mark.skipif(not get_settings().openai_api_key, reason="requires OPENAI_API_KEY")
 async def test_transcribe_file_against_real_openai_api() -> None:
     provider = OpenAIBatchASRProvider()
